@@ -57,7 +57,7 @@ Star schema in `dbt_project/models/marts/`:
 | Type | Tables |
 | --- | --- |
 | Dimensions | `dim_date`, `dim_country`, `dim_occupation`, `dim_role`, `dim_skill`, `dim_industry`, `dim_data_source` |
-| Facts | `fct_occupation_employment`, `fct_role_demand`, `fct_skill_demand`, `fct_labor_market_monthly`, `fct_country_context`, `fct_salary_observations`, `fct_mexico_employment`, `fct_country_occupation`, `fct_industry_ai_exposure` |
+| Facts | `fct_occupation_employment`, `fct_job_postings`, `fct_role_demand`, `fct_skill_demand`, `fct_labor_market_monthly`, `fct_country_context`, `fct_salary_observations`, `fct_mexico_employment`, `fct_country_occupation`, `fct_industry_ai_exposure` |
 | Marts | `mart_role_ai_exposure`, `mart_country_comparison`, `mart_skill_trends`, `mart_salary_benchmarks`, `mart_posting_trends`, `mart_displacement_risk`, `mart_ai_skill_adoption`, `mart_mexico_vs_us`, `mart_executive_kpis`, `mart_data_quality` |
 
 `mart_data_quality` is itself a data product: every row records a check, the

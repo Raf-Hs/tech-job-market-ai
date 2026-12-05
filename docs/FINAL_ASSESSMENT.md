@@ -16,9 +16,9 @@ of a portfolio-ready data engineering project.
 | Airflow | Implemented | DAG in `airflow/dags`; not run locally |
 | Docker | Implemented | Dockerfile + Compose; Docker daemon unavailable |
 | Git / GitHub / Actions | Met | Git repository + CI workflow; published to GitHub |
-| Pytest | Met | 52 tests pass |
-| Bronze/Silver/Gold | Met | 26 Gold tables |
-| Dimensions, facts, star schema | Met | 7 dimensions, 9 facts |
+| Pytest | Met | 71 tests pass |
+| Bronze/Silver/Gold | Met | 27 Gold tables |
+| Dimensions, facts, star schema | Met | 7 dimensions, 10 facts |
 | Incremental / idempotent | Met at snapshot level | Atomic latest pointer; dbt incremental models are on the roadmap |
 | Logging, lineage, quality tests | Met | Structured logs, lineage columns, dbt + Pytest + `mart_data_quality` |
 | US and Mexico priority | Met | BLS + ENOE, Mexico-US mart |

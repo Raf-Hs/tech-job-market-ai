@@ -6,6 +6,23 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Added
+
+- Posting-level fact `fct_job_postings` with grain and source-integrity tests.
+- Per-dataset Bronze `_manifest.json` and `scripts/check_freshness.py` with unit
+  tests.
+- Reusable `between_bounds` dbt generic test applied to bounded indices.
+- Data quality checks for salary plausibility, exposure coverage and posting
+  duplicates.
+- Dashboard snapshot/quality status and CSV downloads.
+- Architecture decision records, Makefile, CONTRIBUTING and CHANGELOG.
+- Unit tests for storage atomicity, freshness and the ingestion registry.
+
+### Fixed
+
+- Bronze reads are portable on Windows and no longer double count snapshots
+  plus the latest pointer.
+
 ## [1.0.0] - 2026-12-04
 
 ### Added
@@ -27,7 +44,6 @@ semantic versioning.
 
 ### Fixed
 
-- Bronze reads are portable on Windows and no longer double count snapshots.
 - Felten AIOE (2010 SOC) is crosswalked to 2018 SOC before joining.
 - AI-skill adoption counts distinct postings instead of skill mentions.
 - Implausible extracted salaries are flagged before computing medians.

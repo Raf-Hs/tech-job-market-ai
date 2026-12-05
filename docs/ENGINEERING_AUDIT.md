@@ -15,10 +15,10 @@ configuration file is not evidence that a service runs.
 | Sources ingested | 14 (13 validated + 1 with limits) | Bronze manifests |
 | Bronze datasets | 34 | `data/bronze/*/*/latest` |
 | Bronze rows | 824,963 | Parquet row counts |
-| dbt models | 61 | `dbt ls` |
-| dbt nodes (models, seeds, tests) | 111 | `dbt build` -- all pass |
-| Pytest tests | 52 | `pytest -q` -- all pass |
-| Gold tables | 26 | DuckDB `main_gold` |
+| dbt models | 62 | `dbt ls` |
+| dbt nodes (models, seeds, tests) | 120 | `dbt build` -- all pass |
+| Pytest tests | 71 | `pytest -q` -- all pass |
+| Gold tables | 27 | DuckDB `main_gold` |
 | Dashboard tabs | 7, containing the 9 required views | Streamlit AppTest |
 | Documentation pages | 8 + README | `docs/` |
 
@@ -33,7 +33,7 @@ configuration file is not evidence that a service runs.
   was not stable; the source hash is stored in the Bronze rows.
 
 ### Transformation
-- `dbt build` completed with **111/111 nodes passing**: 61 models, 13 seeds,
+- `dbt build` completed with **120/120 nodes passing**: 62 models, 13 seeds,
   schema tests and singular tests.
 - Grain uniqueness, referential integrity and exposure bounds are enforced both
   as dbt tests and as Pytest integration tests.
@@ -41,11 +41,12 @@ configuration file is not evidence that a service runs.
 ### Application
 - The Streamlit dashboard renders without exception under `AppTest`, with all
   seven tabs, four KPI cards and working filters.
-- The export script wrote 26 Gold tables to Parquet plus a manifest.
+- The export script wrote 27 Gold tables to Parquet plus a manifest.
 
 ### Tests
-- 52 Pytest tests pass: text classification, salary parsing, country mapping,
-  seed consistency, warehouse business rules and dashboard smoke tests.
+- 71 Pytest tests pass: text classification, salary parsing, country mapping,
+  seed consistency, storage atomicity, freshness evaluation, adapter registry,
+  warehouse business rules and dashboard smoke tests.
 
 ## 3. What was implemented but NOT executed
 

@@ -176,7 +176,7 @@ Source-by-source owners, URLs, licenses and limitations:
 
 ## Analytical outputs
 
-The Gold layer contains 7 dimensions, 9 facts and 10 analytics marts. The
+The Gold layer contains 7 dimensions, 10 facts and 10 analytics marts. The
 dashboard exposes the nine required views: AI exposure ranking, market overview,
 demand over time, salary comparison, skills evolution, automation vs augmentation
 matrix, country comparison, occupation growth forecast, and emerging/declining
@@ -195,6 +195,7 @@ Table and column definitions: [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md)
 - [Improvement roadmap](docs/IMPROVEMENT_ROADMAP.md)
 - [Final assessment](docs/FINAL_ASSESSMENT.md)
 - [Executive report: The State of the Technology Job Market](docs/EXECUTIVE_REPORT.md)
+- [Architecture decision records](docs/adr/README.md)
 
 ## Reproducibility notes
 
