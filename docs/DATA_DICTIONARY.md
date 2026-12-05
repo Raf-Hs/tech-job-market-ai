@@ -509,6 +509,24 @@ Postings, salaries, macro context, occupational structure and posting-weighted A
 | `mx_tech_median_income_mxn` | `DOUBLE` |
 | `mx_tech_median_income_usd` | `DOUBLE` |
 
+### `mart_country_skill_specialization`
+
+**Purpose:** Country skill specialisation mart  
+**Grain:** One row per country and skill (>= 10 postings).  
+**Rows in this build:** 141
+
+Location quotient of skill share versus the global share in the latest 12 months of postings.
+
+| column | type |
+| --- | --- |
+| `country_key` | `VARCHAR` |
+| `skill_key` | `VARCHAR` |
+| `postings_with_skill` | `HUGEINT` |
+| `country_share` | `DOUBLE` |
+| `global_share` | `DOUBLE` |
+| `specialization_lq` | `DOUBLE` |
+| `country_skill_rank` | `BIGINT` |
+
 ### `mart_data_quality`
 
 **Purpose:** Data quality mart  
@@ -575,6 +593,23 @@ Headline metrics used by the dashboard and the executive report. Every row carri
 | `metric_text` | `VARCHAR` |
 | `unit` | `VARCHAR` |
 | `description` | `VARCHAR` |
+
+### `mart_industry_wage_index`
+
+**Purpose:** Industry wage index mart  
+**Grain:** One row per CES wage series and month.  
+**Rows in this build:** 285
+
+Average hourly earnings indexed to the first month = 100, with YoY change.
+
+| column | type |
+| --- | --- |
+| `series_key` | `VARCHAR` |
+| `industry_name` | `VARCHAR` |
+| `period_date` | `DATE` |
+| `hourly_earnings_usd` | `DOUBLE` |
+| `wage_index` | `DOUBLE` |
+| `yoy_change` | `DOUBLE` |
 
 ### `mart_mexico_vs_us`
 
@@ -665,6 +700,30 @@ Blended exposure, automation, augmentation, salary and posting demand. Exposure 
 | `augmentation_rank_pct` | `DOUBLE` |
 | `pressure_tier` | `VARCHAR` |
 
+### `mart_role_momentum`
+
+**Purpose:** Role momentum mart  
+**Grain:** One row per technology role.  
+**Rows in this build:** 14
+
+Posting change, BLS projection, exposure and a heuristic momentum score (50% posting momentum, 50% projected growth) with a quadrant label.
+
+| column | type |
+| --- | --- |
+| `role_id` | `VARCHAR` |
+| `role_name` | `VARCHAR` |
+| `role_family` | `VARCHAR` |
+| `postings_last_12m` | `HUGEINT` |
+| `postings_prior_12m` | `HUGEINT` |
+| `posting_change` | `DOUBLE` |
+| `projected_change_pct` | `DOUBLE` |
+| `overall_exposure_index` | `DOUBLE` |
+| `automation_index` | `DOUBLE` |
+| `augmentation_index` | `DOUBLE` |
+| `momentum_score` | `DOUBLE` |
+| `momentum_quadrant` | `VARCHAR` |
+| `momentum_band` | `VARCHAR` |
+
 ### `mart_salary_benchmarks`
 
 **Purpose:** Salary benchmark mart  
@@ -687,6 +746,26 @@ Median and IQR in local currency and USD; plausible observations only.
 | `median_salary_usd` | `DOUBLE` |
 | `p25_salary_usd` | `DOUBLE` |
 | `p75_salary_usd` | `DOUBLE` |
+
+### `mart_salary_evolution`
+
+**Purpose:** Salary evolution mart  
+**Grain:** One row per role and year.  
+**Rows in this build:** 96
+
+Median, p25 and p75 explicit salary in USD with year-over-year change. Small samples are kept but should be read with the observations count.
+
+| column | type |
+| --- | --- |
+| `role_key` | `VARCHAR` |
+| `salary_year` | `INTEGER` |
+| `observations` | `BIGINT` |
+| `median_salary_usd` | `DOUBLE` |
+| `p25_salary_usd` | `DOUBLE` |
+| `p75_salary_usd` | `DOUBLE` |
+| `prior_median_salary_usd` | `DOUBLE` |
+| `prior_observations` | `BIGINT` |
+| `yoy_change` | `DOUBLE` |
 
 ### `mart_skill_trends`
 

@@ -121,3 +121,38 @@ models:
         tests:
           - not_null
           - unique
+  - name: mart_salary_evolution
+    columns:
+      - name: role_key
+        tests:
+          - not_null
+      - name: salary_year
+        tests:
+          - not_null
+  - name: mart_industry_wage_index
+    columns:
+      - name: series_key
+        tests:
+          - not_null
+      - name: period_date
+        tests:
+          - not_null
+  - name: mart_role_momentum
+    columns:
+      - name: role_id
+        tests:
+          - not_null
+          - unique
+      - name: momentum_score
+        tests:
+          - between_bounds:
+              lower: 0
+              upper: 1
+  - name: mart_country_skill_specialization
+    columns:
+      - name: country_key
+        tests:
+          - not_null
+      - name: skill_key
+        tests:
+          - not_null

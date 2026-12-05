@@ -98,6 +98,18 @@ TABLE_META = {
     "mart_executive_kpis": ("Executive KPI mart", "One row per metric_key.",
                             "Headline metrics used by the dashboard and the executive report. "
                             "Every row carries its definition in the description column."),
+    "mart_salary_evolution": ("Salary evolution mart", "One row per role and year.",
+                              "Median, p25 and p75 explicit salary in USD with year-over-year change. "
+                              "Small samples are kept but should be read with the observations count."),
+    "mart_industry_wage_index": ("Industry wage index mart", "One row per CES wage series and month.",
+                                 "Average hourly earnings indexed to the first month = 100, with YoY change."),
+    "mart_role_momentum": ("Role momentum mart", "One row per technology role.",
+                           "Posting change, BLS projection, exposure and a heuristic momentum score "
+                           "(50% posting momentum, 50% projected growth) with a quadrant label."),
+    "mart_country_skill_specialization": ("Country skill specialisation mart",
+                                          "One row per country and skill (>= 10 postings).",
+                                          "Location quotient of skill share versus the global share in "
+                                          "the latest 12 months of postings."),
     "mart_data_quality": ("Data quality mart", "One row per dataset and check.",
                           "Row counts, duplicate keys, null keys, freshness and coverage. "
                           "status is pass, warn, fail or info."),
