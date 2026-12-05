@@ -185,7 +185,11 @@ def main() -> None:
         else:
             year_range = (2019, 2026)
         st.divider()
+        snapshot_date = kpi_value(kpis, "data_snapshot_date")
+        failed_checks = int((quality["status"] == "fail").sum()) if not quality.empty else 0
         st.caption(
+            f"Snapshot: {snapshot_date}  \n"
+            f"Data quality: {failed_checks} failed checks  \n"
             "Sources: BLS OEWS/Projections/CES/JOLTS, O*NET 29.3, Eloundou et al. (2023), "
             "Felten et al. (2021), World Bank, ILOSTAT, INEGI ENOE 2026 Q2, "
             "Remotive, Arbeitnow, Remote OK and Hacker News Who is Hiring."
@@ -288,6 +292,12 @@ def main() -> None:
                 "pressure_tier"]
         st.dataframe(exposure_f[cols].sort_values("overall_exposure_index", ascending=False),
                      width='stretch', hide_index=True)
+        st.download_button(
+            "Download exposure CSV",
+            exposure_f[cols].to_csv(index=False).encode("utf-8"),
+            file_name="role_ai_exposure.csv",
+            mime="text/csv",
+        )
 
         st.subheader("Automation, augmentation and human judgment")
         melted = exposure_f.melt(
@@ -301,6 +311,12 @@ def main() -> None:
                          color_discrete_sequence=PALETTE)
             fig.update_layout(margin=dict(l=10, r=10, t=50, b=10), xaxis_tickangle=-35)
             st.plotly_chart(fig, width='stretch')
+            st.download_button(
+                "Download role demand CSV",
+                role_demand_f.to_csv(index=False).encode("utf-8"),
+                file_name="role_demand.csv",
+                mime="text/csv",
+            )
 
         st.subheader("Occupation-level detail")
         occ = get_data("fct_occupation_employment")
@@ -395,6 +411,12 @@ def main() -> None:
             fig.update_layout(margin=dict(l=10, r=10, t=50, b=10), xaxis_tickangle=-35,
                               yaxis_title="USD per year")
             st.plotly_chart(fig, width='stretch')
+            st.download_button(
+                "Download salary observations CSV",
+                salary_f.to_csv(index=False).encode("utf-8"),
+                file_name="salary_observations.csv",
+                mime="text/csv",
+            )
 
         st.subheader("Salary benchmarks")
         if not salaries.empty:
