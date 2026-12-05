@@ -28,6 +28,9 @@ semantic versioning.
 - Exposure-vs-outcomes analysis with bootstrap intervals, OLS robust standard
   errors and explicit confounders (`scripts/run_exposure_analysis.py`).
 - Statistical helpers in `src/tech_jobs/stats.py` with unit tests.
+- Forecast audit: MASE and sMAPE metrics, expanding/sliding-window backtests,
+  and `--with-forecast` / `--with-analysis` flags wired into the CLI and the
+  Airflow DAG.
 - Skill intelligence marts: skill co-occurrence (support, confidence, lift),
   skill-salary associations with sample thresholds, and a skill-role penetration
   matrix, with dashboard views.

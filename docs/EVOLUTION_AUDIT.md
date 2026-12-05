@@ -205,5 +205,5 @@ Each improvement is a separate commit with tests and documentation, validated by
 | 2 | CI builds the warehouse | **Done** | Zero-row Bronze from the committed schema manifest; `dbt build --empty` passes 137/137 in CI; dashboard smoke test in CI; ruff blocking |
 | 3 | Skill intelligence layer | **Done** | `mart_skill_cooccurrence`, `mart_skill_salary`, `mart_skill_role_matrix`; dashboard skill heatmap, combinations and salary views; dbt 151/151 |
 | 4 | Exposure vs outcomes evidence | **Done** | `mart_exposure_outcomes`, `mart_exposure_outcomes_ols`, `docs/EXPOSURE_EVIDENCE.md`; automation -18.4 pp vs augmentation +16.2 pp on projected growth |
-| 5 | Forecast audit and integration | Proposed | -- |
+| 5 | Forecast audit and integration | **Done** | MASE and sMAPE metrics, expanding/sliding-window backtests, `--with-forecast` / `--with-analysis` in the CLI, both tasks in the Airflow DAG; honest "baseline wins for 16/19 series" result retained |
 

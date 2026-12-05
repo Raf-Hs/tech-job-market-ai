@@ -24,44 +24,63 @@ The method with the lowest backtest MAE wins, but only if it beats `naive`.
 Otherwise `naive` is used. Intervals are approximate 95% bands from the backtest
 residual standard deviation, widened with the square root of the horizon.
 
+Error metrics:
+
+- **MAE**: mean absolute error in postings.
+- **MAPE / sMAPE**: relative error; sMAPE is symmetric and bounded, so it is
+  safer when counts are small.
+- **MASE**: MAE divided by the in-sample MAE of the naive one-step forecast
+  (mean absolute first difference). MASE < 1 beats that benchmark, but the
+  benchmark is a one-step random walk, not the 12-step naive forecast used for
+  model selection. A series can have MASE < 1 and still be best served by the
+  naive method.
+
+Backtesting is rolling-origin with an expanding training window by default
+(`--sliding-window N` caps it to the last N months).
+
 ## Results (12-month horizon)
 
-| Series | Method | Backtest MAE | Naive MAE | MAPE | Last actual | 12m forecast | Change |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| All technology postings | seasonal_naive | 42.2 | 53.3 | 18.0% | 180 | 180 | 0.0% |
-| Software development | seasonal_naive | 21.8 | 25.1 | 24.3% | 54 | 54 | 0.0% |
-| Other computer occupations | seasonal_naive | 8.3 | 9.3 | 18.0% | 37 | 37 | 0.0% |
-| ML and AI engineering | linear_seasonal | 6.3 | 12.4 | 19.1% | 30 | 25.5 | **-15.1%** |
-| Cybersecurity | seasonal_naive | 4.6 | 5.2 | 34.7% | 17 | 17 | 0.0% |
-| DevOps and cloud | naive | 4.2 | 4.2 | 33.6% | 13 | 13 | 0.0% |
-| IT management | ensemble | 2.9 | 4.2 | 25.0% | 12 | 12.1 | +1.2% |
-| Data engineering | naive | 3.3 | 3.3 | 58.1% | 7 | 7 | 0.0% |
-| Data analysis | naive | 2.4 | 2.4 | 51.2% | 3 | 3 | 0.0% |
-| Skill: AI mention (generic) | naive | 30.0 | 30.0 | 27.1% | 102 | 102 | 0.0% |
-| Skill: Python | naive | 11.9 | 11.9 | 20.4% | 47 | 47 | 0.0% |
-| Skill: TypeScript | seasonal_naive | 15.5 | 17.7 | 29.5% | 38 | 38 | 0.0% |
-| Skill: React | seasonal_naive | 13.6 | 13.7 | 25.1% | 37 | 37 | 0.0% |
-| Skill: API | seasonal_naive | 8.7 | 9.0 | 23.4% | 30 | 30 | 0.0% |
-| Skill: AWS | seasonal_naive | 11.2 | 12.0 | 29.8% | 27 | 27 | 0.0% |
-| Skill: PostgreSQL | naive | 8.1 | 8.1 | 21.6% | 26 | 26 | 0.0% |
-| Skill: JavaScript | seasonal_naive | 9.5 | 10.5 | 26.9% | 26 | 26 | 0.0% |
-| Skill: Machine learning | ensemble | 8.0 | 10.4 | 21.6% | 25 | 28.6 | **+14.3%** |
-| Skill: Kubernetes | naive | 4.9 | 4.9 | 19.4% | 16 | 16 | 0.0% |
+| Series | Method | MAE | Naive MAE | MASE | sMAPE | Last actual | 12m forecast | Change |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| All technology postings | seasonal_naive | 42.2 | 53.2 | 0.81 | 16.3% | 180 | 180 | +0.0% |
+| Cybersecurity | seasonal_naive | 4.6 | 5.2 | 0.80 | 30.4% | 17 | 17 | +0.0% |
+| Data and business analysis | naive | 2.4 | 2.4 | 0.61 | 39.7% | 3 | 3 | +0.0% |
+| Data engineering and database architecture | naive | 3.2 | 3.2 | 0.67 | 37.7% | 7 | 7 | +0.0% |
+| DevOps cloud and infrastructure | naive | 4.2 | 4.2 | 0.53 | 28.0% | 13 | 13 | +0.0% |
+| IT management | ensemble | 2.9 | 4.2 | 0.70 | 26.0% | 12 | 12 | +1.2% |
+| ML and AI engineering | linear_seasonal | 6.3 | 12.4 | 0.80 | 19.0% | 30 | 25 | -15.1% |
+| Other computer occupations | seasonal_naive | 8.2 | 9.3 | 0.88 | 19.1% | 37 | 37 | +0.0% |
+| Software development and engineering | seasonal_naive | 21.8 | 25.1 | 0.90 | 20.4% | 54 | 54 | +0.0% |
+| AI mention (generic) | naive | 30.0 | 30.0 | 3.79 | 24.7% | 102 | 102 | +0.0% |
+| APIs and microservices | seasonal_naive | 8.7 | 9.0 | 0.79 | 22.1% | 30 | 30 | +0.0% |
+| AWS | seasonal_naive | 11.2 | 12.0 | 0.85 | 26.8% | 27 | 27 | +0.0% |
+| JavaScript | seasonal_naive | 9.5 | 10.5 | 0.69 | 24.2% | 26 | 26 | +0.0% |
+| Kubernetes | naive | 4.9 | 4.9 | 0.54 | 20.5% | 16 | 16 | +0.0% |
+| Machine learning | ensemble | 8.0 | 10.4 | 0.84 | 20.1% | 25 | 29 | +14.3% |
+| PostgreSQL | naive | 8.1 | 8.1 | 0.90 | 18.9% | 26 | 26 | +0.0% |
+| Python | naive | 11.9 | 11.9 | 0.86 | 18.5% | 47 | 47 | +0.0% |
+| React | seasonal_naive | 13.6 | 13.7 | 0.76 | 21.8% | 37 | 37 | +0.0% |
+| TypeScript | seasonal_naive | 15.5 | 17.7 | 1.28 | 27.7% | 38 | 38 | +0.0% |
 
 Method selection: 9 seasonal naive, 7 naive, 2 ensemble, 1 linear seasonal.
 
 ## Interpretation
 
-1. **Posting counts are hard to beat with a naive baseline.** For 16 of 19
-   series, the best backtested method was naive or seasonal naive. That is a
-   result, not a failure: monthly posting counts are volatile and a trend model
-   would overfit. The honest forecast for most series is "similar to last year,
-   with a wide interval".
-2. **The only directional signals that survived backtesting** are a **decline
-   in ML/AI engineering postings** (-15% at 12 months, MAPE 19%) and a **rise in
-   machine-learning skill mentions** (+14%, MAPE 22%). Both come from the
-   linear/ensemble family; both should be treated as weak signals.
-3. **Uncertainty is large.** The total series' 95% interval 12 months out is
+1. **Posting counts are hard to beat with a simple baseline.** For 16 of 19
+   series, the selected method was naive or seasonal naive; only 3 series were
+   improved by a trend model (2 ensemble, 1 linear seasonal). That is a result,
+   not a failure: monthly posting counts are volatile and a trend model would
+   overfit. The honest forecast for most series is "similar to last year, with a
+   wide interval".
+2. **MASE mostly below 1, with one exception.** 18 of 19 selected methods beat
+   the one-step naive benchmark (MASE < 1). The generic AI mention has MASE 3.79:
+   its monthly count is so volatile that even the best method is far worse than a
+   one-step random walk. TypeScript (1.28) is the other series above 1.
+3. **The only directional signals that survived backtesting** are a **decline
+   in ML/AI engineering postings** (-15% at 12 months, sMAPE 19%) and a **rise in
+   machine-learning skill mentions** (+14%, sMAPE 20%). Both come from the
+   trend/ensemble family; both should be treated as weak signals.
+4. **Uncertainty is large.** The total series' 95% interval 12 months out is
    roughly 42-318 postings around a point forecast of 180. Point forecasts alone
    would be misleading.
 

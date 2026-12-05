@@ -130,7 +130,7 @@ streamlit run dashboard/app.py
 End-to-end with the CLI:
 
 ```bash
-python scripts/run_pipeline.py --source all --with-dbt --with-exports
+python scripts/run_pipeline.py --source all --with-dbt --with-forecast --with-analysis --with-exports
 ```
 
 Tests:

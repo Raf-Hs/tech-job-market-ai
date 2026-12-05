@@ -64,6 +64,16 @@ with DAG(
         bash_command=f"cd {PROJECT_DIR} && {PYTHON} scripts/export_outputs.py",
     )
 
+    run_forecast = BashOperator(
+        task_id="run_forecast",
+        bash_command=f"cd {PROJECT_DIR} && {PYTHON} scripts/run_forecasts.py",
+    )
+
+    run_exposure_analysis = BashOperator(
+        task_id="run_exposure_analysis",
+        bash_command=f"cd {PROJECT_DIR} && {PYTHON} scripts/run_exposure_analysis.py",
+    )
+
     def _quality_gate(**context) -> None:
         import duckdb
 
@@ -87,4 +97,4 @@ with DAG(
         python_callable=_quality_gate,
     )
 
-    ingest_bronze >> dbt_build >> export_marts >> quality_gate
+    ingest_bronze >> dbt_build >> run_forecast >> run_exposure_analysis >> export_marts >> quality_gate

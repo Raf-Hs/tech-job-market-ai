@@ -60,6 +60,12 @@ def _run_exports() -> int:
     return subprocess.call(cmd, cwd=PROJECT_ROOT)
 
 
+def _run_script(name: str) -> int:
+    cmd = [sys.executable, str(PROJECT_ROOT / "scripts" / name)]
+    LOG.info("Running %s: %s", name, " ".join(cmd))
+    return subprocess.call(cmd, cwd=PROJECT_ROOT)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Tech job market + AI data pipeline")
     parser.add_argument("--source", default="all", help="Comma-separated source ids, or 'all'")
@@ -71,6 +77,8 @@ def main(argv: list[str] | None = None) -> int:
         help="Record a failed source and continue with the remaining sources",
     )
     parser.add_argument("--with-dbt", action="store_true", help="Run dbt build after ingestion")
+    parser.add_argument("--with-forecast", action="store_true", help="Run backtested forecasts after dbt")
+    parser.add_argument("--with-analysis", action="store_true", help="Run the exposure-vs-outcomes analysis after dbt")
     parser.add_argument("--with-exports", action="store_true", help="Export dashboard marts after dbt")
     parser.add_argument("--json-report", help="Write a JSON run summary to this path")
     args = parser.parse_args(argv)
@@ -138,6 +146,14 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.with_dbt:
         code = _run_dbt()
+        if code != 0:
+            return code
+    if args.with_forecast:
+        code = _run_script("run_forecasts.py")
+        if code != 0:
+            return code
+    if args.with_analysis:
+        code = _run_script("run_exposure_analysis.py")
         if code != 0:
             return code
     if args.with_exports:

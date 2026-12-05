@@ -96,11 +96,12 @@ def _forecast_frame(
     series_id: str,
     series_name: str,
     horizon: int,
+    sliding_window: int | None = None,
 ) -> tuple[pd.DataFrame, dict]:
     clean = _complete_months(series.rename(columns={"n": "value"}))
     values = clean["value"].to_numpy(dtype=float)
     try:
-        result = forecast_series(values, horizon=horizon)
+        result = forecast_series(values, horizon=horizon, sliding_window=sliding_window)
     except ValueError:
         LOG.warning("Skipping %s/%s: not enough history (%s months)", series_type, series_id, len(values))
         return None, None
@@ -113,6 +114,8 @@ def _forecast_frame(
         "method": result.method,
         "backtest_mae": round(result.backtest_mae, 3),
         "backtest_mape": round(result.backtest_mape, 4) if result.backtest_mape == result.backtest_mape else None,
+        "backtest_smape": round(result.backtest_smape, 4) if result.backtest_smape == result.backtest_smape else None,
+        "backtest_mase": round(result.backtest_mase, 4) if result.backtest_mase == result.backtest_mase else None,
         "naive_mae": round(result.naive_mae, 3),
         "trained_through": last_month.date(),
     }
@@ -143,6 +146,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--horizon", type=int, default=12)
     parser.add_argument("--min-role-postings", type=int, default=300)
     parser.add_argument("--top-skills", type=int, default=10)
+    parser.add_argument("--sliding-window", type=int, default=None,
+                        help="Cap the training window in months (default: expanding window)")
     parser.add_argument("--out", default=str(settings.export_dir / "forecast_summary.csv"))
     args = parser.parse_args(argv)
 
@@ -152,7 +157,8 @@ def main(argv: list[str] | None = None) -> int:
         frames, summaries = [], []
         total = _complete_months(_monthly_totals(con).rename(columns={"n": "value"}))
         frame, summary = _forecast_frame(
-            total.rename(columns={"value": "n"}), "total", "tech_postings", "All technology postings", args.horizon
+            total.rename(columns={"value": "n"}), "total", "tech_postings", "All technology postings",
+            args.horizon, args.sliding_window,
         )
         frames.append(frame)
         summaries.append(summary)
@@ -162,7 +168,8 @@ def main(argv: list[str] | None = None) -> int:
         role_names = dict(zip(role_names["role_id"], role_names["role_name"], strict=True))
         for role_id, group in roles.groupby("role_key"):
             frame, summary = _forecast_frame(
-                group[["month", "n"]], "role", role_id, role_names.get(role_id, role_id), args.horizon
+                group[["month", "n"]], "role", role_id, role_names.get(role_id, role_id),
+                args.horizon, args.sliding_window,
             )
             if frame is not None:
                 frames.append(frame)
@@ -173,7 +180,8 @@ def main(argv: list[str] | None = None) -> int:
         skill_names = dict(zip(skill_names["skill_id"], skill_names["skill_name"], strict=True))
         for skill_id, group in skills.groupby("skill_id"):
             frame, summary = _forecast_frame(
-                group[["month", "n"]], "skill", skill_id, skill_names.get(skill_id, skill_id), args.horizon
+                group[["month", "n"]], "skill", skill_id, skill_names.get(skill_id, skill_id),
+                args.horizon, args.sliding_window,
             )
             if frame is not None:
                 frames.append(frame)
@@ -183,14 +191,15 @@ def main(argv: list[str] | None = None) -> int:
         forecast = forecast[[
             "series_type", "series_id", "series_name", "month", "actual", "forecast",
             "lower_95", "upper_95", "method", "backtest_mae", "backtest_mape",
-            "naive_mae", "trained_through",
+            "backtest_smape", "backtest_mase", "naive_mae", "trained_through",
         ]]
         con.execute("create or replace table main_gold.mart_posting_forecast as select * from forecast")
         summary_frame = pd.DataFrame(summaries)
         Path(args.out).parent.mkdir(parents=True, exist_ok=True)
         summary_frame.to_csv(args.out, index=False)
         print(summary_frame[["series_type", "series_id", "method", "backtest_mae",
-                             "naive_mae", "backtest_mape", "forecast_change"]].to_string(index=False))
+                             "naive_mae", "backtest_mase", "backtest_smape",
+                             "forecast_change"]].to_string(index=False))
         print(json.dumps({"series": len(summary_frame), "output": args.out}, indent=2))
     finally:
         con.close()

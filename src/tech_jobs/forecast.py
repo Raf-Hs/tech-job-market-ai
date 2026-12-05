@@ -30,6 +30,8 @@ class ForecastResult:
     upper: np.ndarray
     backtest_mae: float
     backtest_mape: float
+    backtest_smape: float
+    backtest_mase: float
     backtest_bias: float
     naive_mae: float
     folds: int
@@ -104,29 +106,54 @@ def backtest(
     horizon: int = PERIOD,
     folds: int = 3,
     min_train: int = 24,
+    sliding_window: int | None = None,
 ) -> dict:
-    """Rolling-origin backtest. Returns MAE, MAPE, bias and the error vector."""
+    """Rolling-origin backtest.
+
+    The training set expands by default; ``sliding_window`` caps it to the most
+    recent N months. Returns MAE, MAPE, sMAPE, MASE, bias and the error vector.
+
+    MASE divides the MAE by the in-sample MAE of the naive one-step forecast
+    (the mean absolute first difference of the training data). MASE < 1 means
+    the method beats that naive benchmark.
+    """
     y = _as_array(y)
     errors: list[np.ndarray] = []
+    actuals: list[np.ndarray] = []
+    mase_scales: list[float] = []
     for fold in range(folds):
         cutoff = len(y) - horizon * (fold + 1)
         if cutoff < min_train:
             break
-        prediction = METHODS[method](y[:cutoff], horizon)
+        start = max(0, cutoff - sliding_window) if sliding_window else 0
+        train = y[start:cutoff]
+        prediction = METHODS[method](train, horizon)
         actual = y[cutoff:cutoff + horizon]
         errors.append(prediction - actual)
+        actuals.append(actual)
+        scale = float(np.mean(np.abs(np.diff(train)))) if len(train) > 1 else np.nan
+        mase_scales.append(scale)
     if not errors:
-        return {"mae": np.nan, "mape": np.nan, "bias": np.nan, "errors": np.array([])}
+        empty = np.array([])
+        return {"mae": np.nan, "mape": np.nan, "smape": np.nan, "mase": np.nan,
+                "bias": np.nan, "errors": empty}
     stacked = np.concatenate(errors)
-    actuals = np.concatenate([
-        y[len(y) - horizon * (fold + 1): len(y) - horizon * fold]
-        for fold in range(len(errors))
-    ])
-    mask = actuals > 0
-    mape = float(np.mean(np.abs(stacked[mask]) / actuals[mask])) if mask.any() else np.nan
+    observed = np.concatenate(actuals)
+    mask = observed > 0
+    mape = float(np.mean(np.abs(stacked[mask]) / observed[mask])) if mask.any() else np.nan
+    denominator = np.abs(observed) + np.abs(observed + stacked)
+    smape_mask = denominator > 0
+    smape = (
+        float(np.mean(2 * np.abs(stacked[smape_mask]) / denominator[smape_mask]))
+        if smape_mask.any() else np.nan
+    )
+    scale = float(np.nanmean(mase_scales)) if mase_scales else np.nan
+    mase = float(np.mean(np.abs(stacked)) / scale) if scale and scale > 0 else np.nan
     return {
         "mae": float(np.mean(np.abs(stacked))),
         "mape": mape,
+        "smape": smape,
+        "mase": mase,
         "bias": float(np.mean(stacked)),
         "errors": stacked,
     }
@@ -137,6 +164,7 @@ def forecast_series(
     horizon: int = PERIOD,
     folds: int = 3,
     methods: tuple[str, ...] = ("naive", "seasonal_naive", "linear_seasonal", "ensemble"),
+    sliding_window: int | None = None,
 ) -> ForecastResult:
     """Select the best backtested method and return a forecast with intervals.
 
@@ -148,7 +176,10 @@ def forecast_series(
     if len(y) < 18:
         raise ValueError("At least 18 monthly observations are required")
 
-    scores = {method: backtest(y, method, horizon, folds) for method in methods}
+    scores = {
+        method: backtest(y, method, horizon, folds, sliding_window=sliding_window)
+        for method in methods
+    }
     naive_mae = scores["naive"]["mae"]
     eligible = {
         method: score for method, score in scores.items()
@@ -172,6 +203,8 @@ def forecast_series(
         upper=forecast + band,
         backtest_mae=scores[best]["mae"],
         backtest_mape=scores[best]["mape"],
+        backtest_smape=scores[best]["smape"],
+        backtest_mase=scores[best]["mase"],
         backtest_bias=scores[best]["bias"],
         naive_mae=naive_mae,
         folds=folds,

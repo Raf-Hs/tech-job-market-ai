@@ -694,6 +694,8 @@ Produced by scripts/run_forecasts.py, not dbt. Methods are backtested against a 
 | `method` | `VARCHAR` |
 | `backtest_mae` | `DOUBLE` |
 | `backtest_mape` | `DOUBLE` |
+| `backtest_smape` | `DOUBLE` |
+| `backtest_mase` | `DOUBLE` |
 | `naive_mae` | `DOUBLE` |
 | `trained_through` | `DATE` |
 

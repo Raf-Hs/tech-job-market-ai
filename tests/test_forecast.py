@@ -27,6 +27,28 @@ def test_backtest_returns_finite_metrics():
     assert np.isfinite(result["mae"])
     assert np.isfinite(result["bias"])
     assert len(result["errors"]) == 36
+    for metric in ("mape", "smape", "mase"):
+        assert np.isfinite(result[metric])
+    assert result["mase"] >= 0
+
+
+def test_mase_is_zero_for_a_perfect_forecast():
+    y = _series()
+    # Reuse the seasonal naive prediction as "actual" so the forecast is exact.
+    from tech_jobs.forecast import _fit_seasonal_naive
+
+    perfect = _fit_seasonal_naive(y[:-12], 12)
+    scores = backtest(np.concatenate([y[:-12], perfect]), "seasonal_naive", horizon=12, folds=1,
+                      min_train=24)
+    assert scores["mase"] == pytest.approx(0.0, abs=1e-9)
+    assert scores["smape"] == pytest.approx(0.0, abs=1e-9)
+
+
+def test_sliding_window_backtest_runs():
+    expanding = backtest(_series(), "linear_seasonal", horizon=12, folds=3)
+    sliding = backtest(_series(), "linear_seasonal", horizon=12, folds=3, sliding_window=24)
+    assert np.isfinite(sliding["mae"])
+    assert sliding["mae"] != expanding["mae"]
 
 
 def test_linear_seasonal_beats_naive_on_trending_seasonal_data():
