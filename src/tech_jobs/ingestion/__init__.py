@@ -6,7 +6,7 @@ and the Airflow DAG both use this registry so orchestration stays declarative.
 
 from __future__ import annotations
 
-from typing import Callable
+from collections.abc import Callable
 
 from tech_jobs.ingestion import (
     ai_exposure,

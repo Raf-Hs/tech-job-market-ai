@@ -159,7 +159,7 @@ def main(argv: list[str] | None = None) -> int:
 
         roles = _monthly_roles(con, args.min_role_postings)
         role_names = con.execute("select role_id, role_name from main_gold.dim_role").fetchdf()
-        role_names = dict(zip(role_names["role_id"], role_names["role_name"]))
+        role_names = dict(zip(role_names["role_id"], role_names["role_name"], strict=True))
         for role_id, group in roles.groupby("role_key"):
             frame, summary = _forecast_frame(
                 group[["month", "n"]], "role", role_id, role_names.get(role_id, role_id), args.horizon
@@ -170,7 +170,7 @@ def main(argv: list[str] | None = None) -> int:
 
         skills = _monthly_skills(con, args.top_skills)
         skill_names = con.execute("select skill_id, skill_name from main_gold.dim_skill").fetchdf()
-        skill_names = dict(zip(skill_names["skill_id"], skill_names["skill_name"]))
+        skill_names = dict(zip(skill_names["skill_id"], skill_names["skill_name"], strict=True))
         for skill_id, group in skills.groupby("skill_id"):
             frame, summary = _forecast_frame(
                 group[["month", "n"]], "skill", skill_id, skill_names.get(skill_id, skill_id), args.horizon

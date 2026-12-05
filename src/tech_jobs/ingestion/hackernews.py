@@ -10,8 +10,7 @@ representative of the whole labour market.
 from __future__ import annotations
 
 import re
-import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 import pandas as pd
@@ -44,7 +43,7 @@ def _thread_period(title: str, created_at_i: int) -> tuple[int, int]:
     match = MONTH_RE.search(title or "")
     if match and match.group(1).lower() in MONTHS:
         return int(match.group(2)), MONTHS[match.group(1).lower()]
-    dt = datetime.fromtimestamp(created_at_i, tz=timezone.utc)
+    dt = datetime.fromtimestamp(created_at_i, tz=UTC)
     return dt.year, dt.month
 
 
@@ -67,7 +66,7 @@ def _discover_threads(client: HttpClient, start_year: int, max_per_year: int) ->
             break
         hits.extend(page_hits)
         oldest = min(int(h.get("created_at_i", 0)) for h in page_hits)
-        if datetime.fromtimestamp(oldest, tz=timezone.utc).year < start_year:
+        if datetime.fromtimestamp(oldest, tz=UTC).year < start_year:
             break
         if page >= int(payload.get("nbPages", 1)) - 1:
             break

@@ -15,9 +15,9 @@ configuration file is not evidence that a service runs.
 | Sources ingested | 16 (15 validated + 1 with limits) | Bronze manifests |
 | Bronze datasets | 34 | `data/bronze/*/*/latest` |
 | Bronze rows | 824,963 | Parquet row counts |
-| dbt models | 66 | `dbt ls` |
-| dbt nodes (models, seeds, tests) | 133 | `dbt build` -- all pass |
-| Pytest tests | 77 | `pytest -q` -- all pass |
+| dbt models | 63 | `dbt ls` |
+| dbt nodes (models, seeds, tests) | 137 | `dbt build` -- all pass |
+| Pytest tests | 81 | `pytest -q` -- all pass |
 | Gold tables | 32 | DuckDB `main_gold` |
 | Dashboard tabs | 8, containing the 9 required views plus outlook | Streamlit AppTest |
 | Documentation pages | 8 + README | `docs/` |
@@ -34,7 +34,7 @@ configuration file is not evidence that a service runs.
   was not stable; the source hash is stored in the Bronze rows.
 
 ### Transformation
-- `dbt build` completed with **133/133 nodes passing**: 66 models, 13 seeds,
+- `dbt build` completed with **137/137 nodes passing**: 63 models, 12 seeds, 62 tests,
   schema tests and singular tests.
 - Grain uniqueness, referential integrity and exposure bounds are enforced both
   as dbt tests and as Pytest integration tests.
@@ -45,7 +45,7 @@ configuration file is not evidence that a service runs.
 - The export script wrote 32 Gold tables to Parquet plus a manifest.
 
 ### Tests
-- 77 Pytest tests pass: text classification, salary parsing, country mapping,
+- 81 Pytest tests pass: text classification, salary parsing, country mapping,
   seed consistency, storage atomicity, freshness evaluation, adapter registry,
   forecasting, warehouse business rules and dashboard smoke tests.
 

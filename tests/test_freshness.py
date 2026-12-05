@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 from tech_jobs.freshness import (
@@ -12,12 +12,12 @@ from tech_jobs.freshness import (
     parse_timestamp,
 )
 
-NOW = datetime(2026, 12, 4, 12, 0, tzinfo=timezone.utc)
+NOW = datetime(2026, 12, 4, 12, 0, tzinfo=UTC)
 
 
 def test_parse_timestamp_accepts_z_and_naive():
     assert parse_timestamp("2026-12-04T10:00:00Z") == datetime(
-        2026, 12, 4, 10, 0, tzinfo=timezone.utc
+        2026, 12, 4, 10, 0, tzinfo=UTC
     )
     naive = parse_timestamp("2026-12-04T10:00:00")
     assert naive is not None and naive.tzinfo is not None

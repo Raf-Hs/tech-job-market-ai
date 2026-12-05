@@ -14,8 +14,6 @@ and are combined transparently in the dbt marts.
 
 from __future__ import annotations
 
-from pathlib import Path
-
 import pandas as pd
 
 from tech_jobs.config import get_settings

@@ -1,0 +1,2782 @@
+{
+  "arbeitnow/posting_skills": [
+    {
+      "name": "posting_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "skill_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "arbeitnow/postings": [
+    {
+      "name": "posting_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "source",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "title",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "title_normalized",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "company",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "location_raw",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "country_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "role_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "is_tech",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "role_match_priority",
+      "type": "BIGINT"
+    },
+    {
+      "name": "role_match_pattern",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "is_remote",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "posted_at",
+      "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    {
+      "name": "posted_date",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "category",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "job_type",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "tags",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "description_text",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "description_chars",
+      "type": "BIGINT"
+    },
+    {
+      "name": "salary_raw",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "salary_currency",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "salary_period",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "salary_period_assumed",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "salary_min",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "salary_max",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "annual_salary_min",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "annual_salary_max",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "salary_confidence",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "bls_ces/timeseries": [
+    {
+      "name": "series_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "year",
+      "type": "BIGINT"
+    },
+    {
+      "name": "period",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "period_name",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "value",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "footnotes",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "period_month",
+      "type": "BIGINT"
+    },
+    {
+      "name": "period_date",
+      "type": "TIMESTAMP"
+    },
+    {
+      "name": "series_title",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "measure",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "unit",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "industry_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "industry_name",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "seasonal_adjustment",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "source_dataset",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "bls_jolts/timeseries": [
+    {
+      "name": "series_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "year",
+      "type": "BIGINT"
+    },
+    {
+      "name": "period",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "period_name",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "value",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "footnotes",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "period_month",
+      "type": "BIGINT"
+    },
+    {
+      "name": "period_date",
+      "type": "TIMESTAMP"
+    },
+    {
+      "name": "series_title",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "measure",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "unit",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "industry_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "industry_name",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "seasonal_adjustment",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "source_dataset",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "bls_oews/occupations": [
+    {
+      "name": "occupation_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "occupation_level",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "occupation_title",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "bls_oews/oews_national": [
+    {
+      "name": "series_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "year",
+      "type": "BIGINT"
+    },
+    {
+      "name": "period",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "occupation_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "datatype_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "datatype_name",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "value",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "footnote_codes",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "occupation_level",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "occupation_title",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "bls_oews/oews_wide": [
+    {
+      "name": "soc_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "occupation_title",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "occupation_level",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "year",
+      "type": "BIGINT"
+    },
+    {
+      "name": "annual_mean_wage",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "annual_median_wage",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "annual_p10_wage",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "annual_p25_wage",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "annual_p75_wage",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "annual_p90_wage",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "employment",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "employment_rse",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "hourly_mean_wage",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "hourly_median_wage",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "employment_per_1000_jobs",
+      "type": "\"NULL\""
+    },
+    {
+      "name": "location_quotient",
+      "type": "\"NULL\""
+    },
+    {
+      "name": "soc_code_dashed",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "is_tech_soc",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "bls_projections/projections": [
+    {
+      "name": "occupation_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "occupation_title",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "employment_2025",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "employment_2035",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "employment_change",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "employment_percent_change",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "annual_openings",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "median_annual_wage_2025",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "soc_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "soc_major_group",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "projection_base_year",
+      "type": "BIGINT"
+    },
+    {
+      "name": "projection_end_year",
+      "type": "BIGINT"
+    },
+    {
+      "name": "is_tech_soc",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "eloundou_gpt_exposure/exposure": [
+    {
+      "name": "O*NET-SOC Code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Title",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "dv_rating_alpha",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "dv_rating_beta",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "dv_rating_gamma",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "human_rating_alpha",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "human_rating_beta",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "human_rating_gamma",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "soc_code_dashed",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "soc_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "direct_exposure_e1",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "complementary_exposure_e2",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "eloundou_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "felten_aioe/aiie_industry": [
+    {
+      "name": "naics_code",
+      "type": "BIGINT"
+    },
+    {
+      "name": "industry_name",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "aiie",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "felten_aioe/aioe": [
+    {
+      "name": "soc_code_dashed",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "occupation_title",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "aioe",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "soc_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "aioe_percentile",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "aioe_zscore",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "hackernews/posting_skills": [
+    {
+      "name": "posting_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "skill_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "hackernews/postings": [
+    {
+      "name": "posting_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "source",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "comment_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "thread_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "thread_period",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "title",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "company",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "location_raw",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "country_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "role_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "is_tech",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "role_match_priority",
+      "type": "BIGINT"
+    },
+    {
+      "name": "role_match_pattern",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "is_remote",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "posted_at",
+      "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    {
+      "name": "posted_date",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "description_text",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "description_chars",
+      "type": "BIGINT"
+    },
+    {
+      "name": "salary_raw",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "salary_currency",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "salary_period",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "salary_period_assumed",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "salary_min",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "salary_max",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "annual_salary_min",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "annual_salary_max",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "salary_confidence",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "hackernews/threads": [
+    {
+      "name": "thread_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "thread_title",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "thread_year",
+      "type": "BIGINT"
+    },
+    {
+      "name": "thread_month",
+      "type": "BIGINT"
+    },
+    {
+      "name": "thread_period",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "created_at",
+      "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    {
+      "name": "num_comments",
+      "type": "BIGINT"
+    },
+    {
+      "name": "url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "himalayas/posting_skills": [
+    {
+      "name": "posting_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "skill_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "himalayas/postings": [
+    {
+      "name": "posting_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "source",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "title",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "title_normalized",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "company",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "location_raw",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "country_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "role_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "is_tech",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "role_match_priority",
+      "type": "BIGINT"
+    },
+    {
+      "name": "role_match_pattern",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "is_remote",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "posted_at",
+      "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    {
+      "name": "posted_date",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "category",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "job_type",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "tags",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "description_text",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "description_chars",
+      "type": "BIGINT"
+    },
+    {
+      "name": "salary_raw",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "salary_currency",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "salary_period",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "salary_period_assumed",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "salary_min",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "salary_max",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "annual_salary_min",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "annual_salary_max",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "salary_confidence",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "ilostat/employment_by_occupation": [
+    {
+      "name": "country_iso3",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "source",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "indicator",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "sex",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "occupation_group",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "year",
+      "type": "BIGINT"
+    },
+    {
+      "name": "employment_thousands",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "observation_status",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "note_classif",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "note_indicator",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "note_source",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "indicator_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "inegi_enoe/occupation_catalog": [
+    {
+      "name": "sinco_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "sinco_title",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "inegi_enoe/occupation_summary": [
+    {
+      "name": "sinco_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "employed",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "income_observed",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "monthly_income_mean_mxn",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "monthly_income_median_mxn",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "monthly_income_p25_mxn",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "monthly_income_p75_mxn",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "sample_persons",
+      "type": "BIGINT"
+    },
+    {
+      "name": "sinco_title",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "employment_share",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "period",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "source_sha256",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "inegi_enoe/state_summary": [
+    {
+      "name": "cve_ent",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "sinco_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "employed",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "income_observed",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "monthly_income_mean_mxn",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "monthly_income_median_mxn",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "monthly_income_p25_mxn",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "monthly_income_p75_mxn",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "sample_persons",
+      "type": "BIGINT"
+    },
+    {
+      "name": "period",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "jobicy/posting_skills": [
+    {
+      "name": "posting_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "skill_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "jobicy/postings": [
+    {
+      "name": "posting_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "source",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "title",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "title_normalized",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "company",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "location_raw",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "country_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "role_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "is_tech",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "role_match_priority",
+      "type": "BIGINT"
+    },
+    {
+      "name": "role_match_pattern",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "is_remote",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "posted_at",
+      "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    {
+      "name": "posted_date",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "category",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "job_type",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "tags",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "description_text",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "description_chars",
+      "type": "BIGINT"
+    },
+    {
+      "name": "salary_raw",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "salary_currency",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "salary_period",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "salary_period_assumed",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "salary_min",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "salary_max",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "annual_salary_min",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "annual_salary_max",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "salary_confidence",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "onet/alternate_titles": [
+    {
+      "name": "O*NET-SOC Code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Alternate Title",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Short Title",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Source(s)",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "soc_code_dashed",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "soc_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "onet_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "onet/emerging_tasks": [
+    {
+      "name": "O*NET-SOC Code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Task",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Category",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Original Task ID",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Original Task",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Date",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Domain Source",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "soc_code_dashed",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "soc_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "is_ai_or_sme_source",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "is_new_task",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "onet_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "onet/job_zones": [
+    {
+      "name": "O*NET-SOC Code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Job Zone",
+      "type": "BIGINT"
+    },
+    {
+      "name": "Date",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Domain Source",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "soc_code_dashed",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "soc_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "onet_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "onet/occupations": [
+    {
+      "name": "O*NET-SOC Code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Title",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Description",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "soc_code_dashed",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "soc_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "onet_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "onet/skills": [
+    {
+      "name": "O*NET-SOC Code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Element ID",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Element Name",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Scale ID",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Data Value",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "N",
+      "type": "BIGINT"
+    },
+    {
+      "name": "Standard Error",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Lower CI Bound",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Upper CI Bound",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Recommend Suppress",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Not Relevant",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Date",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Domain Source",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "soc_code_dashed",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "soc_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "onet_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "onet/tasks": [
+    {
+      "name": "O*NET-SOC Code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Task ID",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Task",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Task Type",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Incumbents Responding",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Date",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Domain Source",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "soc_code_dashed",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "soc_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "onet_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "onet/technology_skills": [
+    {
+      "name": "O*NET-SOC Code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Example",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Commodity Code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Commodity Title",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Hot Technology",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "In Demand",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "soc_code_dashed",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "soc_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "hot_technology",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "in_demand",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "onet_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "onet/tools_used": [
+    {
+      "name": "O*NET-SOC Code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Example",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Commodity Code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Commodity Title",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "soc_code_dashed",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "soc_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "onet_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "onet/work_activities": [
+    {
+      "name": "O*NET-SOC Code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Element ID",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Element Name",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Scale ID",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Data Value",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "N",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Standard Error",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Lower CI Bound",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Upper CI Bound",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Recommend Suppress",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Not Relevant",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Date",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Domain Source",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "soc_code_dashed",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "soc_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "onet_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "onet/work_context": [
+    {
+      "name": "O*NET-SOC Code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Element ID",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Element Name",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Scale ID",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Category",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Data Value",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "N",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Standard Error",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Lower CI Bound",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Upper CI Bound",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Recommend Suppress",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Not Relevant",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Date",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Domain Source",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "soc_code_dashed",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "soc_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "onet_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "remoteok/posting_skills": [
+    {
+      "name": "posting_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "skill_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "remoteok/postings": [
+    {
+      "name": "posting_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "source",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "title",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "title_normalized",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "company",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "location_raw",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "country_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "role_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "is_tech",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "role_match_priority",
+      "type": "BIGINT"
+    },
+    {
+      "name": "role_match_pattern",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "is_remote",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "posted_at",
+      "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    {
+      "name": "posted_date",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "category",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "job_type",
+      "type": "\"NULL\""
+    },
+    {
+      "name": "tags",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "description_text",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "description_chars",
+      "type": "BIGINT"
+    },
+    {
+      "name": "salary_raw",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "salary_currency",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "salary_period",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "salary_period_assumed",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "salary_min",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "salary_max",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "annual_salary_min",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "annual_salary_max",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "salary_confidence",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "remotive/posting_skills": [
+    {
+      "name": "posting_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "skill_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "remotive/postings": [
+    {
+      "name": "posting_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "source",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "title",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "title_normalized",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "company",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "location_raw",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "country_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "role_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "is_tech",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "role_match_priority",
+      "type": "BIGINT"
+    },
+    {
+      "name": "role_match_pattern",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "is_remote",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "posted_at",
+      "type": "TIMESTAMP WITH TIME ZONE"
+    },
+    {
+      "name": "posted_date",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "category",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "job_type",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "tags",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "description_text",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "description_chars",
+      "type": "BIGINT"
+    },
+    {
+      "name": "salary_raw",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "salary_currency",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "salary_period",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "salary_period_assumed",
+      "type": "BOOLEAN"
+    },
+    {
+      "name": "salary_min",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "salary_max",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "annual_salary_min",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "annual_salary_max",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "salary_confidence",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "worldbank/country_metadata": [
+    {
+      "name": "country_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "country_name",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "region",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "income_level",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "lending_type",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "capital_city",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "longitude",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "latitude",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "worldbank/indicators": [
+    {
+      "name": "country_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "country_name",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "indicator_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "indicator_name",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "year",
+      "type": "BIGINT"
+    },
+    {
+      "name": "value",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ]
+}

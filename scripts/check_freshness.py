@@ -13,7 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,7 +44,7 @@ def main(argv: list[str] | None = None) -> int:
         print("No Bronze snapshots found. Run the ingestion pipeline first.")
         return 0 if args.warn_only else 1
 
-    now = datetime.now(timezone.utc)
+    now = datetime.now(UTC)
     records = evaluate_freshness(entries, now, args.max_age_hours)
     counts = {status: sum(1 for r in records if r.status == status)
               for status in ("fresh", "stale", "unknown")}

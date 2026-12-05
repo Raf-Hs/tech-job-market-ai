@@ -15,9 +15,8 @@ from __future__ import annotations
 
 import re
 import time
-import uuid
-from datetime import datetime, timezone
-from typing import Any, Iterable
+from collections.abc import Iterable
+from typing import Any
 
 import pandas as pd
 
@@ -28,7 +27,6 @@ from tech_jobs.logging_utils import get_logger
 from tech_jobs.storage import WriteResult, source_run, write_bronze
 from tech_jobs.text import (
     classify_role_traced,
-    dedupe_text,
     extract_skills,
     is_remote,
     normalize_country,

@@ -22,7 +22,7 @@ import pandas as pd
 
 from tech_jobs.config import get_settings
 from tech_jobs.http import HttpClient
-from tech_jobs.ingestion.base import IngestionError, require
+from tech_jobs.ingestion.base import require
 from tech_jobs.logging_utils import get_logger
 from tech_jobs.storage import WriteResult, source_run, write_bronze
 

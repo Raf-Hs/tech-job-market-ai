@@ -183,7 +183,7 @@ def parse_enoe(zip_path: Path) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame
                 key = (key,)
             values = group_frame["monthly_income_mxn"].to_numpy(dtype=float)
             weights = group_frame["fac_tri"].to_numpy(dtype=float)
-            row = dict(zip(group, key))
+            row = dict(zip(group, key, strict=True))
             row.update(
                 {
                     "employed": float(np.nansum(weights)),

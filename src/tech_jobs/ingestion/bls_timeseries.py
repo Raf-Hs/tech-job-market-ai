@@ -100,7 +100,6 @@ def fetch_series(force: bool = False) -> pd.DataFrame:
 
 def run(force: bool = False) -> list[WriteResult]:
     with source_run("bls_ces", ["timeseries"]) as rec:
-        meta = _series_metadata()
         frame = fetch_series(force=force)
         ces = frame[frame["source_dataset"].eq("CES")].copy()
         require(len(ces) > 0, "No CES observations returned")

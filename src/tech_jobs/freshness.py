@@ -9,10 +9,10 @@ the CLI, Airflow and tests can share.
 from __future__ import annotations
 
 import json
+from collections.abc import Iterable
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
-from typing import Iterable
 
 
 @dataclass(frozen=True)
@@ -32,8 +32,8 @@ def parse_timestamp(value: object) -> datetime | None:
     except ValueError:
         return None
     if parsed.tzinfo is None:
-        parsed = parsed.replace(tzinfo=timezone.utc)
-    return parsed.astimezone(timezone.utc)
+        parsed = parsed.replace(tzinfo=UTC)
+    return parsed.astimezone(UTC)
 
 
 def evaluate_freshness(
@@ -47,8 +47,8 @@ def evaluate_freshness(
     without a parseable timestamp are unknown, never silently fresh.
     """
     if now.tzinfo is None:
-        now = now.replace(tzinfo=timezone.utc)
-    now = now.astimezone(timezone.utc)
+        now = now.replace(tzinfo=UTC)
+    now = now.astimezone(UTC)
 
     records: list[FreshnessRecord] = []
     for entry in entries:

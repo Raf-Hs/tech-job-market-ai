@@ -150,7 +150,6 @@ def main() -> None:
     salary_obs = get_data("fct_salary_observations")
     posting_trends = get_data("mart_posting_trends")
     role_demand = get_data("fct_role_demand")
-    skill_demand = get_data("fct_skill_demand")
     labor = get_data("fct_labor_market_monthly")
     mexico_us = get_data("mart_mexico_vs_us")
     kpis = get_data("mart_executive_kpis")

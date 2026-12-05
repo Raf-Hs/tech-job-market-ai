@@ -196,3 +196,14 @@ Ranked by analytical value, engineering value, feasibility and maintenance cost.
 
 Each improvement is a separate commit with tests and documentation, validated by
 `dbt build` and `pytest` before the next starts.
+
+## 6. Progress log
+
+| # | Improvement | Status | Evidence |
+| --- | --- | --- | --- |
+| 1 | FX fan-out fix and grain guarantees | **Done** | `int_fx_rates` unique; salary fact 4,099 rows = 4,099 postings; dbt 137/137; corrected AI-skill premium +13.2% |
+| 2 | CI builds the warehouse | **Done** | Zero-row Bronze from the committed schema manifest; `dbt build --empty` passes 137/137 in CI; dashboard smoke test in CI; ruff blocking |
+| 3 | Skill intelligence layer | Proposed | -- |
+| 4 | Exposure vs outcomes evidence | Proposed | -- |
+| 5 | Forecast audit and integration | Proposed | -- |
+
