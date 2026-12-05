@@ -156,7 +156,7 @@ docs/                  architecture, sources, methodology, audit, roadmap, repor
 
 ## Data coverage
 
-22 sources are catalogued: 13 validated, 1 validated with limits, 5 inaccessible
+24 sources are catalogued: 15 validated, 1 validated with limits, 5 inaccessible
 and 3 deliberately not used. Highlights:
 
 | Source | Type | Use |
@@ -167,7 +167,7 @@ and 3 deliberately not used. Highlights:
 | O*NET 29.3 | Official occupational database | Tasks, skills, technology skills, emerging tasks |
 | Eloundou et al. (2023) | Research estimate | GPT exposure (direct / complementary) |
 | Felten et al. (2021) | Research estimate | AIOE exposure percentile |
-| Remotive, Arbeitnow, Remote OK, HN Who is Hiring | Posting observations | Demand, skills, salaries (2019-2026) |
+| Remotive, Arbeitnow, Remote OK, Jobicy, Himalayas, HN Who is Hiring | Posting observations | Demand, skills, salaries (2019-2026) |
 | World Bank, ILOSTAT | Macro statistics | Country context and FX |
 | INEGI ENOE 2026 Q2 | Official survey microdata | Mexico employment and income |
 
@@ -176,7 +176,8 @@ Source-by-source owners, URLs, licenses and limitations:
 
 ## Analytical outputs
 
-The Gold layer contains 7 dimensions, 10 facts and 10 analytics marts. The
+The Gold layer contains 7 dimensions, 10 facts, 14 analytics marts and a
+backtested forecast table. The
 dashboard exposes the nine required views: AI exposure ranking, market overview,
 demand over time, salary comparison, skills evolution, automation vs augmentation
 matrix, country comparison, occupation growth forecast, and emerging/declining
@@ -194,6 +195,8 @@ Table and column definitions: [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md)
 - [Engineering audit](docs/ENGINEERING_AUDIT.md)
 - [Improvement roadmap](docs/IMPROVEMENT_ROADMAP.md)
 - [Final assessment](docs/FINAL_ASSESSMENT.md)
+- [Comparisons](docs/COMPARISONS.md)
+- [Forecasts](docs/FORECASTS.md)
 - [Executive report: The State of the Technology Job Market](docs/EXECUTIVE_REPORT.md)
 - [Architecture decision records](docs/adr/README.md)
 

@@ -8,6 +8,14 @@ semantic versioning.
 
 ### Added
 
+- Jobicy and Himalayas posting adapters (catalogue now 24 sources) and CES
+  average hourly earnings series.
+- Salary evolution, industry wage index, role momentum and country skill
+  specialisation marts.
+- Backtested forecasting module (`src/tech_jobs/forecast.py`) and
+  `scripts/run_forecasts.py`, writing `mart_posting_forecast`.
+- Outlook dashboard tab with forecast intervals, role momentum and wage index.
+- Comparisons and forecasts documentation.
 - Posting-level fact `fct_job_postings` with grain and source-integrity tests.
 - Per-dataset Bronze `_manifest.json` and `scripts/check_freshness.py` with unit
   tests.

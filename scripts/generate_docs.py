@@ -110,6 +110,9 @@ TABLE_META = {
                                           "One row per country and skill (>= 10 postings).",
                                           "Location quotient of skill share versus the global share in "
                                           "the latest 12 months of postings."),
+    "mart_posting_forecast": ("Posting forecast mart", "One row per series and month (history + 12-month forecast).",
+                              "Produced by scripts/run_forecasts.py, not dbt. Methods are backtested against "
+                              "a naive baseline; intervals are approximate 95% bands."),
     "mart_data_quality": ("Data quality mart", "One row per dataset and check.",
                           "Row counts, duplicate keys, null keys, freshness and coverage. "
                           "status is pass, warn, fail or info."),

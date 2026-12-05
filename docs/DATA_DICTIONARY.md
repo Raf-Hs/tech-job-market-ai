@@ -636,6 +636,30 @@ Employment, wage ratios and exposure. Mexico SINCO mapping is coarse.
 | `automation_index` | `DOUBLE` |
 | `augmentation_index` | `DOUBLE` |
 
+### `mart_posting_forecast`
+
+**Purpose:** Posting forecast mart  
+**Grain:** One row per series and month (history + 12-month forecast).  
+**Rows in this build:** 2,033
+
+Produced by scripts/run_forecasts.py, not dbt. Methods are backtested against a naive baseline; intervals are approximate 95% bands.
+
+| column | type |
+| --- | --- |
+| `series_type` | `VARCHAR` |
+| `series_id` | `VARCHAR` |
+| `series_name` | `VARCHAR` |
+| `month` | `TIMESTAMP` |
+| `actual` | `DOUBLE` |
+| `forecast` | `DOUBLE` |
+| `lower_95` | `DOUBLE` |
+| `upper_95` | `DOUBLE` |
+| `method` | `VARCHAR` |
+| `backtest_mae` | `DOUBLE` |
+| `backtest_mape` | `DOUBLE` |
+| `naive_mae` | `DOUBLE` |
+| `trained_through` | `DATE` |
+
 ### `mart_posting_trends`
 
 **Purpose:** Posting trend mart  
