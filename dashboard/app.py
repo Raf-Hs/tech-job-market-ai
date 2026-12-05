@@ -34,6 +34,10 @@ GOLD_TABLES = [
     "mart_mexico_vs_us",
     "mart_executive_kpis",
     "mart_data_quality",
+    "mart_posting_forecast",
+    "mart_role_momentum",
+    "mart_industry_wage_index",
+    "mart_salary_evolution",
     "fct_role_demand",
     "fct_skill_demand",
     "fct_salary_observations",
@@ -63,10 +67,15 @@ def load_table(table: str, db_path: str, mtime: float) -> pd.DataFrame:
         con.close()
 
 
-def get_data(table: str) -> pd.DataFrame:
+def get_data(table: str, optional: bool = False) -> pd.DataFrame:
     if not DB_PATH.exists():
         return pd.DataFrame()
-    return load_table(table, str(DB_PATH), DB_PATH.stat().st_mtime)
+    try:
+        return load_table(table, str(DB_PATH), DB_PATH.stat().st_mtime)
+    except Exception:
+        if optional:
+            return pd.DataFrame()
+        raise
 
 
 def fmt_int(value: float | None) -> str:
@@ -150,6 +159,10 @@ def main() -> None:
     industry_exposure = get_data("fct_industry_ai_exposure")
     country_occupation = get_data("fct_country_occupation")
     ai_adoption = get_data("mart_ai_skill_adoption")
+    forecasts = get_data("mart_posting_forecast", optional=True)
+    momentum = get_data("mart_role_momentum")
+    wage_index = get_data("mart_industry_wage_index")
+    salary_evolution = get_data("mart_salary_evolution")
 
     st.title("AI and the Technology Job Market")
     st.caption(
@@ -221,9 +234,9 @@ def main() -> None:
     role_demand_f = in_range(country_filter(role_filter(role_demand)))
 
     # ------------------------------------------------------------- overview tab
-    tab_overview, tab_exposure, tab_demand, tab_skills, tab_salary, tab_country, tab_quality = st.tabs(
+    tab_overview, tab_exposure, tab_demand, tab_skills, tab_salary, tab_country, tab_outlook, tab_quality = st.tabs(
         ["Overview", "AI exposure", "Demand & outlook", "Skills", "Salaries",
-         "Countries", "Data quality"]
+         "Countries", "Outlook", "Data quality"]
     )
 
     with tab_overview:
@@ -426,6 +439,15 @@ def main() -> None:
             bench = bench.sort_values("observations", ascending=False).head(25)
             st.dataframe(bench, width='stretch', hide_index=True)
 
+        st.subheader("Salary evolution by role")
+        if not salary_evolution.empty:
+            evolution = salary_evolution[
+                salary_evolution["role_key"].isin(selected_roles)
+                & (salary_evolution["observations"] >= 20)
+            ]
+            line_chart(evolution, "salary_year", "median_salary_usd", "role_key",
+                       "Median explicit salary by year (roles with >= 20 observations)")
+
         st.caption(
             "Only postings with an explicit salary are shown. This subset is not "
             "representative: salary disclosure varies by source, seniority and country."
@@ -474,6 +496,95 @@ def main() -> None:
             latest = prof.sort_values("year").groupby("country_key", as_index=False).tail(1)
             bar_chart(latest, "country_key", "employment_share",
                       "Professional occupations as share of employment", orientation="v")
+
+    # -------------------------------------------------------------- outlook tab
+    with tab_outlook:
+        st.subheader("12-month posting forecast")
+        st.caption(
+            "Backtested statistical extrapolation of Hacker News posting counts. "
+            "It is not a labour-market forecast; the backtest error is shown."
+        )
+        if not forecasts.empty:
+            total_fc = forecasts[forecasts["series_type"] == "total"]
+            if not total_fc.empty:
+                history = total_fc[total_fc["actual"].notna()]
+                future = total_fc[total_fc["forecast"].notna()]
+                fig = go.Figure()
+                fig.add_trace(go.Scatter(x=history["month"], y=history["actual"],
+                                         mode="lines", name="Actual"))
+                if not future.empty:
+                    fig.add_trace(go.Scatter(
+                        x=future["month"], y=future["upper_95"], mode="lines",
+                        line=dict(width=0), showlegend=False, hoverinfo="skip",
+                    ))
+                    fig.add_trace(go.Scatter(
+                        x=future["month"], y=future["lower_95"], mode="lines",
+                        fill="tonexty", line=dict(width=0), name="95% interval",
+                        hoverinfo="skip",
+                    ))
+                    fig.add_trace(go.Scatter(x=future["month"], y=future["forecast"],
+                                             mode="lines", name="Forecast"))
+                fig.update_layout(title="Technology postings per month",
+                                  margin=dict(l=10, r=10, t=50, b=10),
+                                  legend_title_text="")
+                st.plotly_chart(fig, width='stretch')
+                method = total_fc["method"].dropna()
+                mape = total_fc["backtest_mape"].dropna()
+                if not method.empty:
+                    st.caption(
+                        f"Selected method: {method.iloc[0]} · "
+                        f"backtest MAPE: {mape.iloc[0]:.1%}" if not mape.empty else
+                        f"Selected method: {method.iloc[0]}"
+                    )
+
+            st.subheader("Skill forecast, 12 months ahead")
+            skill_fc = forecasts[forecasts["series_type"] == "skill"]
+            if not skill_fc.empty:
+                last_actual = (skill_fc[skill_fc["actual"].notna()]
+                               .sort_values("month").groupby("series_name").tail(1))
+                last_forecast = (skill_fc[skill_fc["forecast"].notna()]
+                                 .sort_values("month").groupby("series_name").tail(1))
+                merged = last_actual[["series_name", "actual"]].merge(
+                    last_forecast[["series_name", "forecast", "lower_95", "upper_95"]],
+                    on="series_name", how="inner",
+                )
+                merged["change"] = merged["forecast"] / merged["actual"].replace(0, pd.NA) - 1
+                merged = merged.dropna(subset=["change"]).sort_values("change")
+                if not merged.empty:
+                    fig = px.bar(
+                        merged, x="change", y="series_name", orientation="h",
+                        title="Expected change vs last observed month",
+                        color="change", color_continuous_scale="RdYlGn",
+                        color_continuous_midpoint=0,
+                    )
+                    fig.update_layout(margin=dict(l=10, r=10, t=50, b=10),
+                                      coloraxis_showscale=False)
+                    st.plotly_chart(fig, width='stretch')
+
+        st.subheader("Role momentum")
+        if not momentum.empty:
+            scatter = momentum.dropna(subset=["posting_change", "projected_change_pct"])
+            fig = px.scatter(
+                scatter, x="posting_change", y="projected_change_pct",
+                color="momentum_quadrant", hover_name="role_name",
+                size=scatter["postings_last_12m"].fillna(1).clip(lower=1),
+                title="Observed posting change vs BLS projected change",
+                color_discrete_sequence=PALETTE,
+            )
+            fig.add_vline(x=0, line_dash="dot", line_color="grey")
+            fig.add_hline(y=0, line_dash="dot", line_color="grey")
+            fig.update_layout(margin=dict(l=10, r=10, t=50, b=10), legend_title_text="")
+            st.plotly_chart(fig, width='stretch')
+            st.dataframe(
+                momentum[["role_name", "postings_last_12m", "posting_change",
+                          "projected_change_pct", "momentum_score", "momentum_quadrant"]],
+                width='stretch', hide_index=True,
+            )
+
+        st.subheader("Industry wage index")
+        if not wage_index.empty:
+            line_chart(wage_index, "period_date", "wage_index", "industry_name",
+                       "Average hourly earnings (first month = 100)")
 
     # ------------------------------------------------------------- quality tab
     with tab_quality:
