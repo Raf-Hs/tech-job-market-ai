@@ -28,6 +28,9 @@ semantic versioning.
 - Exposure-vs-outcomes analysis with bootstrap intervals, OLS robust standard
   errors and explicit confounders (`scripts/run_exposure_analysis.py`).
 - Statistical helpers in `src/tech_jobs/stats.py` with unit tests.
+- Contracts: enforced dbt contracts on six critical models, with reusable
+  `null_share_below` and `unique_combination_of_columns` tests and three
+  cross-table reconciliation tests.
 - Forecast audit: MASE and sMAPE metrics, expanding/sliding-window backtests,
   and `--with-forecast` / `--with-analysis` flags wired into the CLI and the
   Airflow DAG.

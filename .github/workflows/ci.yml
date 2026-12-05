@@ -49,8 +49,8 @@ jobs:
         run: mkdir -p data/warehouse
       - name: dbt build (empty sources, full graph)
         run: python -m dbt.cli.main build --empty --project-dir dbt_project --profiles-dir dbt_project
-      - name: Dashboard smoke test against the empty warehouse
-        run: pytest -q tests/test_dashboard.py
+      - name: Dashboard and contract regression tests
+        run: pytest -q tests/test_dashboard.py tests/test_contracts.py
 
   dbt-parse:
     name: dbt parse

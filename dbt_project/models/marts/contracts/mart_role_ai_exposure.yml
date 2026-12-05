@@ -1,0 +1,103 @@
+version: 2
+
+models:
+  - name: mart_role_ai_exposure
+    description: >
+      Role-level AI exposure, automation, augmentation and demand. Indices are
+      analytical constructs on a 0-1 scale, not probabilities of displacement.
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: role_id
+        data_type: varchar
+        tests:
+          - not_null
+          - unique
+          - relationships:
+              to: ref('dim_role')
+              field: role_id
+      - name: role_name
+        data_type: varchar
+        tests:
+          - not_null
+      - name: role_family
+        data_type: varchar
+      - name: is_derived
+        data_type: boolean
+      - name: official_measurement
+        data_type: varchar
+      - name: official_employment_2025
+        data_type: double
+      - name: official_median_wage_usd
+        data_type: double
+      - name: projected_employment_2035
+        data_type: double
+      - name: projected_change_pct
+        data_type: double
+      - name: projected_annual_openings
+        data_type: double
+      - name: overall_exposure_index
+        data_type: double
+        tests:
+          - null_share_below:
+              max_share: 0.0
+          - between_bounds:
+              lower: 0
+              upper: 1
+      - name: automation_index
+        data_type: double
+        tests:
+          - between_bounds:
+              lower: 0
+              upper: 1
+      - name: augmentation_index
+        data_type: double
+        tests:
+          - between_bounds:
+              lower: 0
+              upper: 1
+      - name: human_judgment_index
+        data_type: double
+      - name: exposure_coverage
+        data_type: double
+        tests:
+          - between_bounds:
+              lower: 0
+              upper: 1
+      - name: exposure_band
+        data_type: varchar
+        tests:
+          - accepted_values:
+              values: ['Low', 'Moderate', 'High', 'Very high']
+              config:
+                severity: warn
+      - name: net_automation_pressure
+        data_type: double
+      - name: augmentation_advantage
+        data_type: double
+      - name: postings_last_12_months
+        data_type: bigint
+      - name: us_postings_last_12_months
+        data_type: bigint
+      - name: mx_postings_last_12_months
+        data_type: bigint
+      - name: latest_posting_month
+        data_type: timestamp
+      - name: salary_observations
+        data_type: bigint
+      - name: median_salary_usd
+        data_type: double
+      - name: exposure_rank_pct
+        data_type: double
+      - name: automation_rank_pct
+        data_type: double
+      - name: augmentation_rank_pct
+        data_type: double
+      - name: pressure_tier
+        data_type: varchar
+        tests:
+          - accepted_values:
+              values: ['Displacement pressure', 'High transformation', 'Augmentation-led', 'Lower measured pressure']
+              config:
+                severity: warn

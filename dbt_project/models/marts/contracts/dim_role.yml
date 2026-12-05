@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: dim_role
+    description: Analytical role dimension (16-role taxonomy).
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: role_key
+        data_type: varchar
+        tests:
+          - not_null
+          - unique
+      - name: role_id
+        data_type: varchar
+        tests:
+          - not_null
+          - unique
+      - name: role_name
+        data_type: varchar
+        tests:
+          - not_null
+      - name: role_family
+        data_type: varchar
+      - name: primary_soc_code
+        data_type: varchar
+      - name: proxy_soc_codes
+        data_type: varchar
+      - name: is_derived
+        data_type: boolean
+      - name: is_tech
+        data_type: boolean
+        tests:
+          - not_null
+      - name: description
+        data_type: varchar
+      - name: measurement_note
+        data_type: varchar
+      - name: primary_soc_count
+        data_type: bigint
+      - name: official_employment_2025
+        data_type: double
+      - name: official_median_wage_usd
+        data_type: double
+      - name: official_mean_wage_usd
+        data_type: double
+      - name: official_location_quotient
+        data_type: double
+      - name: projected_employment_2025
+        data_type: double
+      - name: projected_employment_2035
+        data_type: double
+      - name: projected_change_pct
+        data_type: double
+      - name: projected_annual_openings
+        data_type: double
+      - name: official_measurement
+        data_type: varchar
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['primary SOC sum', 'not separately measured', 'not applicable']
+      - name: soc_count
+        data_type: bigint
+      - name: overall_exposure_index
+        data_type: double
+      - name: automation_index
+        data_type: double
+      - name: augmentation_index
+        data_type: double
+      - name: human_judgment_index
+        data_type: double
+      - name: exposure_coverage
+        data_type: double
+      - name: postings_last_12_months
+        data_type: bigint
+      - name: latest_posting_month
+        data_type: timestamp
+      - name: posting_countries
+        data_type: bigint

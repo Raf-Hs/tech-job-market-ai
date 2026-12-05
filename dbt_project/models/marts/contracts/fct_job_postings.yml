@@ -1,0 +1,82 @@
+version: 2
+
+models:
+  - name: fct_job_postings
+    description: Posting-level fact, one row per distinct posting.
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: posting_key
+        data_type: varchar
+        tests:
+          - not_null
+          - unique
+      - name: posting_id
+        data_type: varchar
+        tests:
+          - not_null
+      - name: date_key
+        data_type: date
+        tests:
+          - relationships:
+              to: ref('dim_date')
+              field: date_key
+      - name: country_key
+        data_type: varchar
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_country')
+              field: country_code
+      - name: role_key
+        data_type: varchar
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_role')
+              field: role_id
+      - name: source_key
+        data_type: varchar
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_data_source')
+              field: id
+      - name: source
+        data_type: varchar
+        tests:
+          - not_null
+      - name: posted_month
+        data_type: timestamp
+        tests:
+          - null_share_below:
+              max_share: 0.05
+              config:
+                severity: warn
+      - name: is_tech
+        data_type: boolean
+        tests:
+          - not_null
+      - name: is_remote
+        data_type: boolean
+      - name: title
+        data_type: varchar
+      - name: company
+        data_type: varchar
+      - name: description_chars
+        data_type: bigint
+      - name: salary_raw
+        data_type: varchar
+      - name: salary_currency
+        data_type: varchar
+      - name: salary_period
+        data_type: varchar
+      - name: salary_period_assumed
+        data_type: boolean
+      - name: salary_confidence
+        data_type: varchar
+      - name: annual_salary_min
+        data_type: double
+      - name: annual_salary_max
+        data_type: double

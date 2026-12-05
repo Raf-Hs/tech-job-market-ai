@@ -52,6 +52,12 @@ derive:
 
 ### Gold -- dimensional model and analytics marts
 
+Contracts are enforced on six critical models (`int_fx_rates`,
+`fct_job_postings`, `fct_salary_observations`, `fct_occupation_employment`,
+`mart_role_ai_exposure`, `dim_role`). See
+[docs/DATA_CONTRACTS.md](DATA_CONTRACTS.md) for the severity policy and the
+reconciliation invariants.
+
 Star schema in `dbt_project/models/marts/`:
 
 | Type | Tables |

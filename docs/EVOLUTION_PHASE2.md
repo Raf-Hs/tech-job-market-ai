@@ -145,13 +145,21 @@ model must match the contract.
 
 ## 5. Acceptance criteria
 
-- [ ] Six contracts enforced and passing.
-- [ ] New generic tests and reconciliation tests passing.
-- [ ] `dbt build` green and `dbt build --empty` green.
-- [ ] Pytest green, including the manifest contract test.
-- [ ] Ruff green.
-- [ ] Documentation updated.
-- [ ] One logical commit per change group.
+- [x] Six contracts enforced and passing.
+- [x] New generic tests and reconciliation tests passing.
+- [x] `dbt build` green and `dbt build --empty` green.
+- [x] Pytest green, including the manifest contract test.
+- [x] Ruff green.
+- [x] Documentation updated.
+- [x] One logical commit per change group.
+
+## 6. Result
+
+Initiative 2 is implemented: 6 enforced contracts, 2 new generic tests, 3
+reconciliation tests, 1 semantic salary test, and a manifest regression test.
+`dbt build` passes 199/199 nodes, `dbt build --empty` passes 199/199, and the
+Pytest suite covers the contract guarantees. Details in
+[DATA_CONTRACTS.md](DATA_CONTRACTS.md).
 
 ## 6. Remaining roadmap after this initiative
 

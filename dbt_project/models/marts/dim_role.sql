@@ -41,14 +41,14 @@ select
     o.projected_employment_2035,
     o.projected_change_pct,
     o.projected_annual_openings,
-    o.official_measurement,
+    coalesce(o.official_measurement, 'not applicable') as official_measurement,
     e.soc_count,
     e.overall_exposure_index,
     e.automation_index,
     e.augmentation_index,
     e.human_judgment_index,
     e.exposure_coverage,
-    d.postings_last_12_months,
+    cast(d.postings_last_12_months as bigint) as postings_last_12_months,
     d.latest_posting_month,
     d.posting_countries
 from taxonomy t

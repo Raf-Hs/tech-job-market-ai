@@ -1,0 +1,94 @@
+version: 2
+
+models:
+  - name: fct_salary_observations
+    description: >
+      Explicit salary observations, one row per posting, converted to USD with
+      official exchange rates and flagged for plausibility.
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: salary_observation_key
+        data_type: varchar
+        tests:
+          - not_null
+      - name: date_key
+        data_type: date
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_key
+      - name: country_key
+        data_type: varchar
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_country')
+              field: country_code
+      - name: role_key
+        data_type: varchar
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_role')
+              field: role_id
+      - name: source
+        data_type: varchar
+        tests:
+          - not_null
+      - name: posted_date
+        data_type: date
+        tests:
+          - not_null
+      - name: posted_month
+        data_type: timestamp
+        tests:
+          - not_null
+      - name: company
+        data_type: varchar
+      - name: annual_salary_min
+        data_type: double
+        tests:
+          - not_null
+      - name: annual_salary_max
+        data_type: double
+        tests:
+          - not_null
+      - name: annual_salary_midpoint
+        data_type: double
+        tests:
+          - not_null
+      - name: salary_currency
+        data_type: varchar
+        tests:
+          - not_null
+      - name: salary_period
+        data_type: varchar
+        tests:
+          - accepted_values:
+              values: ['annual', 'monthly', 'hourly', 'daily', 'weekly', 'biweekly']
+              config:
+                severity: warn
+      - name: salary_confidence
+        data_type: varchar
+      - name: lcu_per_usd
+        data_type: double
+        tests:
+          - not_null
+      - name: annual_salary_min_usd
+        data_type: double
+      - name: annual_salary_max_usd
+        data_type: double
+      - name: annual_salary_midpoint_usd
+        data_type: double
+        tests:
+          - null_share_below:
+              max_share: 0.05
+              config:
+                severity: warn
+      - name: is_plausible
+        data_type: boolean
+        tests:
+          - not_null

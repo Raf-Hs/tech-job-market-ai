@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: fct_occupation_employment
+    description: Official OEWS employment, wages and BLS projections, one row per SOC.
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: occupation_key
+        data_type: varchar
+        tests:
+          - not_null
+          - unique
+      - name: soc_code
+        data_type: varchar
+        tests:
+          - not_null
+      - name: role_id
+        data_type: varchar
+      - name: occupation_title
+        data_type: varchar
+      - name: is_tech_soc
+        data_type: boolean
+      - name: oews_employment_2025
+        data_type: double
+        tests:
+          - not_null
+      - name: oews_annual_median_wage
+        data_type: double
+        tests:
+          - null_share_below:
+              max_share: 0.02
+              config:
+                severity: warn
+      - name: oews_annual_mean_wage
+        data_type: double
+      - name: annual_p10_wage
+        data_type: double
+      - name: annual_p90_wage
+        data_type: double
+      - name: location_quotient
+        data_type: double
+      - name: projected_employment_2025
+        data_type: double
+      - name: projected_employment_2035
+        data_type: double
+      - name: projected_employment_change
+        data_type: double
+      - name: projected_change_pct
+        data_type: double
+        tests:
+          - null_share_below:
+              max_share: 0.35
+              config:
+                severity: warn
+      - name: projected_annual_openings
+        data_type: double
+      - name: projected_median_annual_wage
+        data_type: double

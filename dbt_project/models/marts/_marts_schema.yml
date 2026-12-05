@@ -1,12 +1,6 @@
 version: 2
 
 models:
-  - name: dim_role
-    columns:
-      - name: role_id
-        tests:
-          - not_null
-          - unique
   - name: dim_country
     columns:
       - name: country_code
@@ -45,29 +39,11 @@ models:
       - name: postings
         tests:
           - not_null
-  - name: fct_job_postings
-    columns:
-      - name: posting_key
-        tests:
-          - not_null
-          - unique
-      - name: country_key
-        tests:
-          - not_null
-      - name: source_key
-        tests:
-          - not_null
   - name: fct_skill_demand
     columns:
       - name: skill_key
         tests:
           - not_null
-  - name: fct_occupation_employment
-    columns:
-      - name: occupation_key
-        tests:
-          - not_null
-          - unique
   - name: fct_labor_market_monthly
     columns:
       - name: series_key
@@ -76,27 +52,6 @@ models:
       - name: value
         tests:
           - not_null
-  - name: mart_role_ai_exposure
-    columns:
-      - name: role_id
-        tests:
-          - not_null
-          - unique
-      - name: overall_exposure_index
-        tests:
-          - between_bounds:
-              lower: 0
-              upper: 1
-      - name: automation_index
-        tests:
-          - between_bounds:
-              lower: 0
-              upper: 1
-      - name: augmentation_index
-        tests:
-          - between_bounds:
-              lower: 0
-              upper: 1
   - name: mart_displacement_risk
     columns:
       - name: displacement_risk_score

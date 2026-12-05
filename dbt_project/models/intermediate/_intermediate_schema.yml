@@ -3,11 +3,21 @@ version: 2
 models:
   - name: int_fx_rates
     description: One row per currency with the latest official exchange rate.
+    config:
+      contract:
+        enforced: true
     columns:
       - name: currency
+        data_type: varchar
         tests:
           - not_null
           - unique
       - name: lcu_per_usd
+        data_type: double
         tests:
           - not_null
+          - between_bounds:
+              lower: 0.0001
+              upper: 100000
+      - name: rate_year
+        data_type: integer
