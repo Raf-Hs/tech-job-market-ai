@@ -82,6 +82,28 @@ models:
         tests:
           - not_null
           - unique
+      - name: overall_exposure_index
+        tests:
+          - between_bounds:
+              lower: 0
+              upper: 1
+      - name: automation_index
+        tests:
+          - between_bounds:
+              lower: 0
+              upper: 1
+      - name: augmentation_index
+        tests:
+          - between_bounds:
+              lower: 0
+              upper: 1
+  - name: mart_displacement_risk
+    columns:
+      - name: displacement_risk_score
+        tests:
+          - between_bounds:
+              lower: 0
+              upper: 1
   - name: mart_country_comparison
     columns:
       - name: country_code
