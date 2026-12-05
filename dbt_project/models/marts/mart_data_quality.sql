@@ -96,6 +96,44 @@ with model_checks as (
         'info',
         'Technology postings without an explicit salary; salary findings are therefore a non-random subset.'
     from {{ ref('stg_postings') }}
+    union all
+    select 'fct_salary_observations', 'implausible_salary_share',
+        count(*),
+        sum(case when not is_plausible then 1 else 0 end),
+        case when sum(case when not is_plausible then 1 else 0 end) * 1.0 / count(*) < 0.25
+            then 'pass' else 'warn' end,
+        'Share of explicit salaries outside the 5k-1.5M USD plausibility bounds.'
+    from {{ ref('fct_salary_observations') }}
+    union all
+    select 'fct_job_postings', 'duplicate_postings',
+        count(*),
+        count(*) - count(distinct posting_key),
+        case when count(*) = count(distinct posting_key) then 'pass' else 'fail' end,
+        'Grain is posting_key.'
+    from {{ ref('fct_job_postings') }}
+    union all
+    select 'mart_role_ai_exposure', 'missing_exposure',
+        count(*),
+        sum(case when overall_exposure_index is null then 1 else 0 end),
+        case when sum(case when overall_exposure_index is null then 1 else 0 end) = 0
+            then 'pass' else 'warn' end,
+        'Technology roles without an overall exposure index.'
+    from {{ ref('mart_role_ai_exposure') }}
+    union all
+    select 'mart_role_ai_exposure', 'missing_augmentation',
+        count(*),
+        sum(case when augmentation_index is null then 1 else 0 end),
+        case when sum(case when augmentation_index is null then 1 else 0 end) = 0
+            then 'pass' else 'warn' end,
+        'Technology roles without an augmentation index.'
+    from {{ ref('mart_role_ai_exposure') }}
+    union all
+    select 'mart_country_comparison', 'countries_without_postings',
+        count(*),
+        sum(case when postings_last_12_months = 0 then 1 else 0 end),
+        'info',
+        'Countries with no identifiable posting in the latest 12 months; comparison relies on official data for them.'
+    from {{ ref('mart_country_comparison') }}
 ),
 freshness as (
     select 'stg_postings' as dataset, 'bronze_freshness' as check_name,
