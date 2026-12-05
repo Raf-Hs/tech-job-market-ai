@@ -1,0 +1,25 @@
+# Data and generated artifacts
+data/
+.venv/
+.env
+*.duckdb
+*.duckdb.wal
+*.log
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+.streamlit/
+.ipynb_checkpoints/
+*.egg-info/
+dist/
+build/
+.coverage
+htmlcov/
+
+# Kept intentionally
+!data/.gitkeep
+!docs/generated/.gitkeep

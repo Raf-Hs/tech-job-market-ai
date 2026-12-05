@@ -1,0 +1,92 @@
+# Local stack: PostgreSQL (Airflow metadata), Airflow scheduler + webserver,
+# and the Streamlit dashboard. The pipeline itself runs inside the Airflow
+# worker using the same project image.
+#
+#   docker compose up -d postgres
+#   docker compose run --rm pipeline python scripts/run_pipeline.py --source all --with-dbt --with-exports
+#   docker compose up -d airflow-webserver airflow-scheduler dashboard
+#
+# Docker was not available in the build environment, so this file is provided
+# as the reproducible deployment path and has not been runtime-validated here.
+
+x-airflow-common: &airflow-common
+  image: apache/airflow:2.10.4-python3.12
+  environment: &airflow-env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+    AIRFLOW__CORE__FERNET_KEY: ""
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__API__AUTH_BACKENDS: "airflow.api.auth.backend.basic_auth"
+    PYTHONPATH: /opt/tech-job-market/src
+    DUCKDB_PATH: /opt/tech-job-market/data/warehouse/tech_jobs.duckdb
+  volumes:
+    - ./airflow/dags:/opt/airflow/dags
+    - ./:/opt/tech-job-market
+  user: "${AIRFLOW_UID:-50000}:0"
+  depends_on:
+    postgres:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 10s
+      retries: 5
+
+  airflow-init:
+    <<: *airflow-common
+    entrypoint: /bin/bash
+    command:
+      - -c
+      - |
+        airflow db migrate
+        airflow users create --username admin --password admin \
+          --firstname Admin --lastname User --role Admin --email admin@example.com
+
+  airflow-webserver:
+    <<: *airflow-common
+    command: webserver
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
+      interval: 30s
+      retries: 5
+
+  airflow-scheduler:
+    <<: *airflow-common
+    command: scheduler
+
+  pipeline:
+    build: .
+    image: tech-job-market:local
+    volumes:
+      - ./:/opt/tech-job-market
+    working_dir: /opt/tech-job-market
+    environment:
+      DUCKDB_PATH: /opt/tech-job-market/data/warehouse/tech_jobs.duckdb
+    command: ["python", "scripts/run_pipeline.py", "--source", "all", "--with-dbt", "--with-exports"]
+
+  dashboard:
+    build: .
+    image: tech-job-market:local
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./:/opt/tech-job-market
+    environment:
+      DUCKDB_PATH: /opt/tech-job-market/data/warehouse/tech_jobs.duckdb
+    depends_on:
+      - pipeline
+
+volumes:
+  postgres_data:

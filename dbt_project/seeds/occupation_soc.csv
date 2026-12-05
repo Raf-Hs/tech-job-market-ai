@@ -1,0 +1,23 @@
+soc_code,soc_title,role_id,is_tech,is_derived,measurement_note
+15-1252,Software developers,software_development,true,false,Direct SOC
+15-1251,Computer programmers,software_development,true,false,Direct SOC
+15-1254,Web developers,software_development,true,false,Direct SOC
+15-1211,Computer systems analysts,systems_analysis,true,false,Direct SOC
+15-1243,Database architects,data_engineering,true,false,Proxy SOC for data engineering
+15-1242,Database administrators,data_engineering,true,false,Proxy SOC for data engineering
+15-2051,Data scientists,data_science,true,false,Direct SOC
+15-2041,Statisticians,data_science,true,false,Direct SOC
+15-2031,Operations research analysts,data_science,true,false,Direct SOC
+15-2099,Mathematical science occupations all other,data_science,true,false,Direct SOC
+15-1244,Network and computer systems administrators,devops_cloud,true,false,Direct SOC
+15-1241,Computer network architects,devops_cloud,true,false,Direct SOC
+15-1212,Information security analysts,cybersecurity,true,false,Direct SOC
+15-1253,Software quality assurance analysts and testers,qa_testing,true,false,Direct SOC
+15-1232,Computer user support specialists,it_support,true,false,Direct SOC
+15-1231,Computer network support specialists,it_support,true,false,Direct SOC
+11-3021,Computer and information systems managers,it_management,true,false,Direct SOC
+15-1255,Web and digital interface designers,web_design,true,false,Direct SOC
+15-1221,Computer and information research scientists,computer_research,true,false,Direct SOC
+15-1299,Computer occupations all other,other_computer,true,false,Direct SOC
+43-9021,Data entry keyers,data_entry,false,false,Automation contrast group
+43-9022,Word processors and typists,data_entry,false,false,Automation contrast group

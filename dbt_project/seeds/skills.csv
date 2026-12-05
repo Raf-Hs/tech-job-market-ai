@@ -1,0 +1,68 @@
+skill_id,skill_name,category,aliases_regex,is_ai_related,is_legacy,analysis_group
+python,Python,Programming,"\bpython\b",false,false,programming
+sql,SQL,Data,"\bsql\b",false,false,data
+spark,Apache Spark,Data,"\bspark\b|\bpyspark\b",false,false,data
+databricks,Databricks,Data,"\bdatabricks\b",false,false,data
+airflow,Apache Airflow,Data,"\bairflow\b",false,false,data
+dbt,dbt,Data,"\bdbt\b",false,false,data
+kafka,Apache Kafka,Data,"\bkafka\b",false,false,data
+snowflake,Snowflake,Data,"\bsnowflake\b",false,false,data
+bigquery,BigQuery,Data,"\bbigquery\b",false,false,data
+redshift,Amazon Redshift,Data,"\bredshift\b",false,false,data
+postgresql,PostgreSQL,Data,"\bpostgres(ql)?\b",false,false,data
+mongodb,MongoDB,Data,"\bmongodb\b",false,false,data
+hadoop,Hadoop,Data,"\bhadoop\b|\bmapreduce\b",false,true,data
+etl,ETL and data pipelines,Data,"\betl\b|\belt\b|data pipeline|data integration",false,false,data
+data_modeling,Data modeling,Data,"data model(ing)?|dimensional model|star schema",false,false,data
+data_warehouse,Data warehouse and lakehouse,Data,"data warehouse|data lake|lakehouse",false,false,data
+data_quality,Data quality and governance,Data,"data quality|data validation|data governance|data lineage",false,false,data
+aws,AWS,Cloud,"\baws\b|amazon web services",false,false,cloud
+gcp,Google Cloud,Cloud,"\bgcp\b|google cloud",false,false,cloud
+azure,Microsoft Azure,Cloud,"\bazure\b",false,false,cloud
+kubernetes,Kubernetes,DevOps,"\bkubernetes\b|\bk8s\b",false,false,devops
+docker,Docker,DevOps,"\bdocker\b",false,false,devops
+terraform,Terraform,DevOps,"\bterraform\b",false,false,devops
+ci_cd,CI and CD,DevOps,"ci/cd|continuous integration|continuous delivery|jenkins|github actions|gitlab ci",false,false,devops
+linux,Linux and Unix,DevOps,"\blinux\b|\bunix\b",false,false,devops
+git,Git and version control,DevOps,"\bgit\b|github|gitlab",false,false,devops
+api,APIs and microservices,Engineering,"\bapis?\b|rest api|graphql|microservices|serverless",false,false,engineering
+java,Java,Programming,"\bjava\b",false,false,programming
+javascript,JavaScript,Programming,"\bjavascript\b|\bjs\b",false,false,programming
+typescript,TypeScript,Programming,"\btypescript\b",false,false,programming
+golang,Go,Programming,"\bgolang\b",false,false,programming
+rust,Rust,Programming,"\brust\b",false,false,programming
+cpp,C and C++,Programming,"c\+\+|c#|\.net",false,false,programming
+scala,Scala,Programming,"\bscala\b",false,false,programming
+react,React,Programming,"\breact\b|reactjs|react\.js",false,false,programming
+nodejs,Node.js,Programming,"node\.?js",false,false,programming
+django,Django,Programming,"\bdjango\b",false,false,programming
+fastapi,FastAPI,Programming,"\bfastapi\b",false,false,programming
+jquery,jQuery,Programming,"\bjquery\b",false,true,programming
+angularjs,AngularJS,Programming,"angularjs|angular\.js",false,true,programming
+machine_learning,Machine learning,AI,"machine learning|\bml\b",true,false,ai
+deep_learning,Deep learning,AI,"deep learning|neural network",true,false,ai
+nlp,NLP,AI,"\bnlp\b|natural language processing",true,false,ai
+computer_vision,Computer vision,AI,"computer vision",true,false,ai
+llm,LLMs and language models,AI,"\bllms?\b|large language model",true,false,ai
+generative_ai,Generative AI,AI,"generative ai|genai|gen ai",true,false,ai
+prompt_engineering,Prompt engineering,AI,"prompt engineering|prompt design|prompting",true,false,ai
+rag,Retrieval-augmented generation,AI,"\brag\b|retrieval augmented generation|retrieval-augmented",true,false,ai
+vector_db,Vector databases,AI,"vector (database|db|store)|pinecone|weaviate|pgvector|faiss|milvus|chroma",true,false,ai
+mlops,MLOps and model serving,AI,"\bmlops\b|model deployment|model monitoring|model serving",true,false,ai
+ai_agents,AI agents,AI,"ai agents?|agentic|autonomous agents|langchain|llamaindex|crewai",true,false,ai
+model_evaluation,Model evaluation,AI,"model evaluation|evals?\b|benchmarking|hallucination",true,false,ai
+pytorch,PyTorch,AI,"\bpytorch\b",true,false,ai
+tensorflow,TensorFlow,AI,"\btensorflow\b",true,false,ai
+scikit_learn,scikit-learn,AI,"scikit-learn|sklearn",true,false,ai
+statistics,Statistics,Data,"\bstatistics\b|statistical",false,false,data
+experimentation,Experimentation and A/B testing,Data,"a/b testing|a/b test|experimentation|experiment design",false,false,data
+tableau,Tableau,Analytics,"\btableau\b",false,false,analytics
+power_bi,Power BI,Analytics,"power bi|powerbi",false,false,analytics
+looker,Looker,Analytics,"\blooker\b",false,false,analytics
+excel,Excel,Analytics,"\bexcel\b|spreadsheet",false,false,analytics
+security,Security engineering,Security,"cybersecurity|cyber security|information security|appsec|siem|\biam\b|zero trust|penetration test",false,false,security
+testing,Test automation,QA,"test automation|selenium|cypress|playwright|unit test|integration test|pytest",false,false,qa
+communication,Communication and stakeholders,Soft,"communication|stakeholder|cross-functional|customer-facing",false,false,soft
+leadership,Leadership and mentoring,Soft,"leadership|mentor|people management|manage a team",false,false,soft
+product,Product and strategy,Soft,"product roadmap|product strategy|go-to-market",false,false,soft
+ai_generic,AI mention (generic),AI,"\bai\b|artificial intelligence",true,false,ai

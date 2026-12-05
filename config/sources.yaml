@@ -1,0 +1,270 @@
+# Data Source Catalog
+# Status values: validated | validated_with_limits | not_used | inaccessible
+# This file is the single source of truth for docs/DATA_SOURCES.md and the dim_data_source table.
+
+sources:
+  - id: bls_oews
+    name: BLS Occupational Employment and Wage Statistics (OEWS)
+    owner: U.S. Bureau of Labor Statistics
+    url: https://download.bls.gov/pub/time.series/oe/
+    landing_url: https://www.bls.gov/oes/
+    method: Bulk flat-file download (oe.data.1.AllData, oe.occupation, oe.datatype), filtered to national cross-industry series.
+    source_type: official_statistics
+    frequency: Annual (May estimates; released the following spring)
+    availability: Public, no API key. BLS blocks automated access to www.bls.gov HTML pages, but the download.bls.gov bulk host is accessible with a polite user agent.
+    license: U.S. federal government work; public domain (17 U.S.C. 105). BLS attribution requested.
+    limitations: 2025 snapshot only in the current bulk file; OEWS is a survey with relative standard errors; does not isolate data engineers, data analysts, DevOps or ML engineers as separate SOC codes.
+    used_for: Employment levels, official wages, occupation taxonomy validation, salary comparisons.
+    status: validated
+  - id: bls_projections
+    name: BLS Employment Projections 2025-2035
+    owner: U.S. Bureau of Labor Statistics
+    url: https://data.bls.gov/projections/occupationProj
+    method: Parse the official occupation projections HTML table (831 occupations).
+    source_type: official_projection
+    frequency: Annual / biennial projection cycle
+    availability: Public. The projections application page is accessible even though several www.bls.gov download URLs return HTTP 403.
+    license: Public domain (U.S. federal government work).
+    limitations: Projections are model-based scenarios, not forecasts; 2025 base-year employment can differ slightly from OEWS published estimates; no Mexico coverage.
+    used_for: 2025-2035 occupation growth, openings and outlook.
+    status: validated
+  - id: bls_ces
+    name: BLS Current Employment Statistics (CES)
+    owner: U.S. Bureau of Labor Statistics
+    url: https://api.bls.gov/publicAPI/v2/timeseries/data/
+    method: BLS Public Data API v2, POST requests with explicit series IDs.
+    source_type: official_statistics
+    frequency: Monthly
+    availability: Public, no key required; 25 series per query, 10-year span and daily query limits without a key. An optional BLS_API_KEY raises limits.
+    license: Public domain (U.S. federal government work).
+    limitations: Industry-level, not occupation-level; Information sector is broader than technology; preliminary values are revised.
+    used_for: Historical technology-industry employment trend and current labor-market context.
+    status: validated
+  - id: bls_jolts
+    name: BLS Job Openings and Labor Turnover Survey (JOLTS)
+    owner: U.S. Bureau of Labor Statistics
+    url: https://api.bls.gov/publicAPI/v2/timeseries/data/
+    method: BLS Public Data API v2, Information-sector series (openings, hires, quits, layoffs and discharges).
+    source_type: official_statistics
+    frequency: Monthly
+    availability: Public, no key required (same limits as CES).
+    license: Public domain (U.S. federal government work).
+    limitations: Information-sector aggregate; job openings are not the same as hires; sector definition changed over time.
+    used_for: Hiring demand, churn and displacement context.
+    status: validated
+  - id: onet
+    name: O*NET Database 29.3
+    owner: U.S. Department of Labor, Employment and Training Administration
+    url: https://www.onetcenter.org/dl_files/database/db_29_3_text.zip
+    method: Versioned ZIP download; parse tasks, skills, work activities, technology skills, emerging tasks, alternate titles.
+    source_type: official_occupational_database
+    frequency: Quarterly / annual releases
+    availability: Public download, no key. Version pinned to 29.3 for reproducibility.
+    license: O*NET database is publicly available; O*NET content is licensed under CC BY 4.0 (attribution required).
+    limitations: Task and skill ratings are survey-based and U.S.-centric; emerging tasks are sparse for some occupations; text indicators require heuristic classification.
+    used_for: Task content, skill requirements, automation/augmentation features, emerging-task evidence, title aliases.
+    status: validated
+  - id: eloundou_gpt_exposure
+    name: GPTs are GPTs occupation exposure dataset
+    owner: Eloundou, Manning, Mishkin and Rock (OpenAI), 2023
+    url: https://raw.githubusercontent.com/openai/GPTs-are-GPTs/main/data/occ_level.csv
+    method: Download published occupation-level CSV (GPT-4 ratings and human ratings).
+    source_type: research_estimate
+    frequency: Static (2023 publication)
+    availability: Public GitHub repository, no key.
+    license: Repository license applies; cite the paper and dataset.
+    limitations: Exposure is not automation or displacement; U.S. O*NET task structure; GPT-4-era ratings; beta/gamma are weighted exposure levels, not official statistics.
+    used_for: Primary AI exposure measure and direct/complementary exposure decomposition.
+    status: validated
+  - id: felten_aioe
+    name: AI Occupational Exposure (AIOE) index
+    owner: Felten, Raj and Seamans (2021)
+    url: https://raw.githubusercontent.com/AIOE-Data/AIOE/main/AIOE_DataAppendix.xlsx
+    method: Download published Excel appendix; read Appendix A (AIOE by SOC).
+    source_type: research_estimate
+    frequency: Static (2021 publication)
+    availability: Public GitHub repository, no key.
+    license: Academic dataset; cite Felten, Raj and Seamans (2021), Strategic Management Journal.
+    limitations: Standardized relative index, not a probability; based on AI application overlap with O*NET abilities; U.S. SOC structure.
+    used_for: Secondary AI exposure measure, robustness and triangulation.
+    status: validated
+  - id: remotive
+    name: Remotive public remote-jobs API
+    owner: Remotive
+    url: https://remotive.com/api/remote-jobs
+    method: Public JSON API, paginated/limited pull of current remote technology postings.
+    source_type: job_posting_observation
+    frequency: Continuous (snapshot taken per run)
+    availability: Public, no key; rate limits and terms apply.
+    license: Remotive API terms; postings are third-party content. Store for analysis, do not redistribute full descriptions.
+    limitations: Remote-only, global, startup/scale-up skew; current snapshot only; inconsistent salary fields; not a representative sample of all jobs.
+    used_for: Current role and skill demand, salary observations where explicitly stated.
+    status: validated
+  - id: arbeitnow
+    name: Arbeitnow public job-board API
+    owner: Arbeitnow
+    url: https://www.arbeitnow.com/api/job-board-api
+    method: Public JSON API, paginated pull of current postings.
+    source_type: job_posting_observation
+    frequency: Continuous (snapshot taken per run)
+    availability: Public, no key.
+    license: Arbeitnow API terms; third-party postings.
+    limitations: Germany/Europe-heavy; remote and visa-sponsorship fields vary; current snapshot only; no historical archive via API.
+    used_for: European demand observations and country mix.
+    status: validated
+  - id: remoteok
+    name: Remote OK public API
+    owner: Remote OK
+    url: https://remoteok.com/api
+    method: Public JSON feed of recent remote jobs.
+    source_type: job_posting_observation
+    frequency: Continuous (snapshot taken per run)
+    availability: Public feed, no key; attribution/link-back required by terms.
+    license: Remote OK terms; third-party postings.
+    limitations: Small recent window; remote-only; tech-heavy; salary fields are self-reported and often missing.
+    used_for: Current remote demand, salary observations.
+    status: validated
+  - id: hackernews_whoishiring
+    name: Hacker News "Who is hiring?" threads
+    owner: Hacker News / Y Combinator; Algolia search API
+    url: https://hn.algolia.com/api/v1/
+    method: 'Discover monthly "Ask HN: Who is hiring?" threads and fetch top-level comments through the public Algolia API.'
+    source_type: job_posting_observation
+    frequency: Monthly threads, continuous API
+    availability: Public, no key; Algolia rate limits apply. This is an unofficial but widely used public API.
+    license: HN content remains owned by its authors; use for aggregate analysis with attribution and links; do not republish full comment text.
+    limitations: Self-selected startup/tech audience; comment format is unstructured; location and salary are often missing; not representative of the whole labor market.
+    used_for: Historical posting demand and skill trends, 2019-present, with consistent methodology.
+    status: validated
+  - id: worldbank
+    name: World Bank Open Data
+    owner: World Bank
+    url: https://api.worldbank.org/v2/
+    method: Public REST API for country indicators (unemployment, GDP per capita, internet use, R&D, tertiary education, exchange rate, PPP conversion).
+    source_type: macro_statistics
+    frequency: Annual / quarterly depending on indicator
+    availability: Public, no key.
+    license: World Bank Open Data terms (CC BY 4.0 for most datasets).
+    limitations: Annual frequency, missing values for some country-years, harmonized definitions may differ from national sources.
+    used_for: Country context, currency conversion and Mexico-US comparison controls.
+    status: validated
+  - id: ilostat
+    name: ILOSTAT employment by occupation
+    owner: International Labour Organization
+    url: https://rplumber.ilo.org/data/indicator/
+    method: Public R-plumber data API, indicator EMP_TEMP_SEX_OCU_NB_A.
+    source_type: official_statistics
+    frequency: Annual
+    availability: Public, no key; Canada coverage is limited in this indicator.
+    license: ILOSTAT terms; cite ILO.
+    limitations: One-digit ISCO-08 groups only for several countries, including Mexico; cannot isolate detailed technology occupations.
+    used_for: Cross-country occupational structure context; not used for detailed role estimates.
+    status: validated_with_limits
+  - id: inegi_enoe
+    name: INEGI National Survey of Occupation and Employment (ENOE)
+    owner: Instituto Nacional de Estadistica y Geografia (INEGI), Mexico
+    url: https://en.www.inegi.org.mx/programas/enoe/15ymas/
+    method: Discover and download the latest quarterly open-data ZIP; parse COE1 (occupation) and COE2 (income) person files with expansion factors.
+    source_type: official_survey_microdata
+    frequency: Quarterly
+    availability: Public download, no token. The latest discovered release at build time was 2026 Q2.
+    license: INEGI open-data terms; cite INEGI.
+    limitations: SINCO occupation codes are coarse for technology (software developers and analysts are combined); income is self-reported; sample survey with sampling error; informal employment.
+    used_for: Mexico employment and income by occupation, US-Mexico structural comparison.
+    status: validated
+  - id: wef_future_of_jobs
+    name: WEF Future of Jobs Report 2025
+    owner: World Economic Forum
+    url: https://www.weforum.org/publications/the-future-of-jobs-report-2025/
+    method: Not machine-ingested; used as research context and methodology reference only.
+    source_type: survey_research
+    frequency: Biennial
+    availability: Web page returned HTTP 403 to automated clients during validation; report remains publicly readable in a browser.
+    license: WEF terms; cite the report.
+    limitations: Employer survey, not official statistics; global aggregates; not directly comparable to BLS or ENOE.
+    used_for: Context and qualitative triangulation only; no WEF figures are fabricated or ingested.
+    status: not_used
+  - id: oecd_employment_outlook
+    name: OECD Employment Outlook / AI and employment research
+    owner: OECD
+    url: https://www.oecd.org/en/publications/oecd-employment-outlook-2023_08785bba-en.html
+    method: Not machine-ingested; methodology reference only.
+    source_type: research_estimate
+    frequency: Annual
+    availability: OECD web pages are protected by a bot challenge (HTTP 403/Cloudflare) for automated clients.
+    license: OECD terms; cite the publication.
+    limitations: Research estimates and policy analysis, not raw microdata; no machine-readable endpoint used here.
+    used_for: Methodology framing and qualitative context only.
+    status: inaccessible
+  - id: imf_ai_preparedness
+    name: IMF AI Preparedness Index
+    owner: International Monetary Fund
+    url: https://www.imf.org/
+    method: Not ingested; IMF media endpoints returned HTTP 403.
+    source_type: research_estimate
+    frequency: Periodic
+    availability: Inaccessible to this build's automated client.
+    license: IMF terms.
+    limitations: Country-level index, not occupation-level; access restricted.
+    used_for: Not used.
+    status: inaccessible
+  - id: google_trends
+    name: Google Trends
+    owner: Google
+    url: https://trends.google.com/
+    method: Not used. No stable official API; unofficial clients are fragile and subject to terms-of-service constraints.
+    source_type: search_interest
+    frequency: Continuous
+    availability: No official public API for this use case; scraping is not appropriate.
+    license: Google Terms of Service.
+    limitations: Search interest is not job demand; normalization and sampling are opaque.
+    used_for: Not used; documented as a rejected source.
+    status: not_used
+  - id: kaggle_job_postings
+    name: Kaggle historical technology job postings datasets
+    owner: Various Kaggle dataset authors
+    url: https://www.kaggle.com/datasets
+    method: Not used. Kaggle downloads require authentication and dataset licences vary.
+    source_type: job_posting_observation
+    frequency: Static / irregular
+    availability: Requires Kaggle API credentials; not accessible anonymously in this build.
+    license: Dataset-specific; redistribution restrictions.
+    limitations: Provenance, deduplication and coverage are inconsistent across datasets.
+    used_for: Not used; HN + public APIs provide traceable alternatives.
+    status: not_used
+  - id: census_acs
+    name: U.S. Census Bureau American Community Survey
+    owner: U.S. Census Bureau
+    url: https://api.census.gov/data/
+    method: Attempted; the API now requires a key and returned a "Missing Key" response.
+    source_type: official_statistics
+    frequency: Annual / 5-year
+    availability: Requires a free API key. Not configured in this build.
+    license: Public domain (U.S. federal government work).
+    limitations: Occupation detail varies by table; key required.
+    used_for: Not used.
+    status: inaccessible
+  - id: usajobs
+    name: USAJOBS API
+    owner: U.S. Office of Personnel Management
+    url: https://developer.usajobs.gov/
+    method: Not used; requires API key and email registration.
+    source_type: job_posting_observation
+    frequency: Continuous
+    availability: Requires credentials.
+    license: USAJOBS terms.
+    limitations: Federal jobs only; not representative of the private tech market.
+    used_for: Not used.
+    status: inaccessible
+  - id: adzuna
+    name: Adzuna Jobs API
+    owner: Adzuna
+    url: https://developer.adzuna.com/
+    method: Not used; requires app_id and app_key.
+    source_type: job_posting_observation
+    frequency: Continuous
+    availability: Requires credentials; free tier available on request.
+    license: Adzuna terms.
+    limitations: Coverage varies by country; salary data modeled for some listings.
+    used_for: Not used.
+    status: inaccessible

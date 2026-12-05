@@ -1,0 +1,48 @@
+name: tech_jobs
+version: "1.0.0"
+config-version: 2
+profile: tech_jobs
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages", "logs"]
+
+models:
+  tech_jobs:
+    staging:
+      +materialized: view
+      +schema: silver
+    intermediate:
+      +materialized: table
+      +schema: silver
+    marts:
+      +materialized: table
+      +schema: gold
+      +tags: ["marts"]
+
+seeds:
+  tech_jobs:
+    +schema: seeds
+    +quote_columns: false
+    +delimiter: ","
+
+vars:
+  # Analysis weights (documented in docs/ANALYTICAL_METHODOLOGY.md).
+  eloundou_weight: 0.65
+  felten_weight: 0.35
+  automation_direct_weight: 0.55
+  automation_routine_weight: 0.45
+  augmentation_complementary_weight: 0.55
+  augmentation_cognitive_weight: 0.45
+  very_high_band: 0.80
+  high_band: 0.65
+  moderate_band: 0.45
+  # Salary plausibility bounds in USD per year, applied after FX conversion.
+  salary_min_usd: 5000
+  salary_max_usd: 1500000
+
+flags:
+  send_anonymous_usage_stats: false

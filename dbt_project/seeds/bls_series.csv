@@ -1,0 +1,10 @@
+series_id,series_title,measure,unit,industry_code,industry_name,frequency,seasonal_adjustment,source_dataset
+CES5000000001,Information sector employees,employment,thousands,51,Information,monthly,seasonally adjusted,CES
+CES6054150001,Computer systems design and related services employees,employment,thousands,5415,Computer systems design and related services,monthly,seasonally adjusted,CES
+CES6000000001,Professional and business services employees,employment,thousands,60,Professional and business services,monthly,seasonally adjusted,CES
+CES0500000001,Total private employees,employment,thousands,05,Total private,monthly,seasonally adjusted,CES
+JTS510000000000000JOL,Information sector job openings,job_openings,thousands,51,Information,monthly,seasonally adjusted,JOLTS
+JTS510000000000000HIL,Information sector hires,hires,thousands,51,Information,monthly,seasonally adjusted,JOLTS
+JTS510000000000000LDR,Information sector layoffs and discharges rate,layoffs_discharges_rate,percent,51,Information,monthly,seasonally adjusted,JOLTS
+JTS510000000000000QUL,Information sector quits rate,quits_rate,percent,51,Information,monthly,seasonally adjusted,JOLTS
+LNS14000000,Unemployment rate,unemployment_rate,percent,00,All industries,monthly,seasonally adjusted,CPS

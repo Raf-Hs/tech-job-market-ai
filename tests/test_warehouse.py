@@ -1,0 +1,187 @@
+"""Integration tests against the built DuckDB warehouse.
+
+These tests encode the business rules of the Gold layer: unique grains,
+referential integrity, bounded indices and traceable KPIs. They are skipped
+when the warehouse has not been built.
+"""
+
+from __future__ import annotations
+
+import pytest
+
+pytestmark = pytest.mark.integration
+
+
+def scalar(con, sql: str):
+    return con.execute(sql).fetchone()[0]
+
+
+def test_gold_schema_exists(warehouse):
+    schemas = {row[0] for row in warehouse.execute(
+        "select distinct table_schema from information_schema.tables"
+    ).fetchall()}
+    assert {"main_silver", "main_gold"}.issubset(schemas)
+
+
+def test_fact_grains_are_unique(warehouse):
+    assert scalar(warehouse, """
+        select count(*) from (
+            select date_key, country_key, role_key from main_gold.fct_role_demand
+            group by 1, 2, 3 having count(*) > 1
+        )
+    """) == 0
+    assert scalar(warehouse, """
+        select count(*) from (
+            select date_key, country_key, role_key, skill_key
+            from main_gold.fct_skill_demand
+            group by 1, 2, 3, 4 having count(*) > 1
+        )
+    """) == 0
+    assert scalar(warehouse, """
+        select count(*) from (
+            select series_key, date_key from main_gold.fct_labor_market_monthly
+            group by 1, 2 having count(*) > 1
+        )
+    """) == 0
+
+
+def test_dimension_keys_are_unique(warehouse):
+    for table, key in [
+        ("dim_role", "role_id"),
+        ("dim_country", "country_code"),
+        ("dim_skill", "skill_id"),
+        ("dim_occupation", "occupation_key"),
+        ("dim_date", "date_key"),
+        ("dim_industry", "industry_key"),
+        ("dim_data_source", "source_key"),
+    ]:
+        duplicates = scalar(warehouse, f"""
+            select count(*) from (
+                select {key} from main_gold.{table}
+                group by 1 having count(*) > 1
+            )
+        """)
+        assert duplicates == 0, f"{table}.{key} is not unique"
+
+
+def test_referential_integrity(warehouse):
+    assert scalar(warehouse, """
+        select count(*) from main_gold.fct_role_demand f
+        left join main_gold.dim_role r on f.role_key = r.role_id
+        where r.role_id is null
+    """) == 0
+    assert scalar(warehouse, """
+        select count(*) from main_gold.fct_skill_demand f
+        left join main_gold.dim_skill s on f.skill_key = s.skill_id
+        where s.skill_id is null
+    """) == 0
+    assert scalar(warehouse, """
+        select count(*) from main_gold.fct_role_demand f
+        left join main_gold.dim_country c on f.country_key = c.country_code
+        where c.country_code is null
+    """) == 0
+
+
+def test_exposure_indices_are_bounded(warehouse):
+    assert scalar(warehouse, """
+        select count(*) from main_silver.int_occupation_exposure
+        where overall_exposure_index < 0 or overall_exposure_index > 1
+           or automation_index < 0 or automation_index > 1
+           or augmentation_index < 0 or augmentation_index > 1
+    """) == 0
+
+
+def test_role_exposure_has_full_coverage_for_primary_roles(warehouse):
+    missing = scalar(warehouse, """
+        select count(*) from main_gold.mart_role_ai_exposure
+        where overall_exposure_index is null
+    """)
+    assert missing == 0
+
+
+def test_automation_and_augmentation_are_distinct_constructs(warehouse):
+    # They should not be perfectly correlated; if they were, the decomposition
+    # would add no information.
+    corr = scalar(warehouse, """
+        select corr(automation_index, augmentation_index)
+        from main_gold.mart_role_ai_exposure
+    """)
+    assert corr is not None
+    assert -0.99 < corr < 0.99
+
+
+def test_salary_observations_have_plausibility_flag(warehouse):
+    total = scalar(warehouse, "select count(*) from main_gold.fct_salary_observations")
+    assert total > 0
+    flagged = scalar(warehouse, """
+        select count(*) from main_gold.fct_salary_observations where is_plausible
+    """)
+    assert 0 < flagged <= total
+
+
+def test_country_comparison_covers_six_markets(warehouse):
+    countries = scalar(warehouse, """
+        select count(distinct country_code) from main_gold.mart_country_comparison
+        where country_code in ('US', 'MX', 'CA', 'GB', 'DE', 'IN')
+    """)
+    assert countries == 6
+
+
+def test_mexico_data_is_present(warehouse):
+    employed = scalar(warehouse, """
+        select sum(employed) from main_gold.fct_mexico_employment where is_tech
+    """)
+    assert employed is not None and employed > 0
+    assert scalar(warehouse, """
+        select count(*) from main_gold.fct_mexico_employment
+        where weighted_median_income_mxn is not null
+    """) > 0
+
+
+def test_official_employment_is_not_fabricated_for_derived_roles(warehouse):
+    # Data analysis and ML/AI engineering have no dedicated SOC; official
+    # employment must be null, not a made-up number.
+    for role in ("data_analysis", "ml_ai_engineering"):
+        value = warehouse.execute(
+            "select official_employment_2025 from main_gold.dim_role where role_id = ?",
+            [role],
+        ).fetchone()[0]
+        assert value is None, f"{role} should not have official employment"
+
+
+def test_executive_kpis_are_complete(warehouse):
+    duplicates = scalar(warehouse, """
+        select count(*) from (
+            select metric_key from main_gold.mart_executive_kpis
+            group by 1 having count(*) > 1
+        )
+    """)
+    assert duplicates == 0
+    required = {
+        "tech_postings_last_12m", "median_tech_salary_usd", "us_primary_tech_employment",
+        "median_role_ai_exposure", "mexico_tech_employment", "validated_sources",
+    }
+    keys = {row[0] for row in warehouse.execute(
+        "select metric_key from main_gold.mart_executive_kpis"
+    ).fetchall()}
+    assert required <= keys
+
+
+def test_data_quality_mart_has_no_failures(warehouse):
+    failures = scalar(warehouse, """
+        select count(*) from main_gold.mart_data_quality where status = 'fail'
+    """)
+    assert failures == 0
+
+
+def test_source_catalog_is_traceable(warehouse):
+    statuses = dict(warehouse.execute("""
+        select status, count(*) from main_gold.dim_data_source group by 1
+    """).fetchall())
+    assert statuses.get("validated", 0) >= 10
+    assert statuses.get("inaccessible", 0) >= 1
+    # Every source row must keep its limitations text.
+    assert scalar(warehouse, """
+        select count(*) from main_gold.dim_data_source
+        where limitations is null or trim(limitations) = ''
+    """) == 0

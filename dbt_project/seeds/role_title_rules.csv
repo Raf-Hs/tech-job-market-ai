@@ -1,0 +1,17 @@
+priority,role_id,pattern,notes
+1,ml_ai_engineering,"machine learning|\bml\b|ai engineer|artificial intelligence|\bnlp\b|computer vision|mlops|applied scientist|prompt engineer|research engineer",AI and ML engineering titles first
+2,data_engineering,"data engineer|analytics engineer|etl developer|data platform|data infrastructure|big data|database architect|data architect",Data platform titles
+3,cybersecurity,"security|cyber|appsec|penetration|\bsoc\b|\bgrc\b",Security titles
+4,devops_cloud,"devops|\bsre\b|site reliability|platform engineer|cloud engineer|infrastructure engineer|kubernetes|systems administrator|network engineer|cloud architect|database administrator|\bdba\b",Infrastructure titles
+5,qa_testing,"quality assurance|\bqa\b|test engineer|\bsdet\b|automation engineer|tester|software testing",QA titles
+6,data_science,"data scientist|statistician|quantitative|decision scientist|operations research",Data science titles
+7,data_analysis,"data analyst|business analyst|business intelligence|\bbi\b|analytics|product analyst|reporting analyst",Analytics titles
+8,it_support,"help desk|it support|desktop support|technical support|support engineer|service desk|network support",Support titles
+9,it_management,"engineering manager|head of engineering|director of engineering|vp engineering|chief technology|\bcto\b|\bcio\b|it manager|technical lead|tech lead",Management titles
+10,web_design,"web designer|\bui\b|\bux\b|product designer|interaction designer",Design titles
+11,systems_analysis,"systems analyst|business systems analyst|solutions analyst",Systems analysis titles
+12,computer_research,"research scientist|computer scientist",Research titles
+13,software_development,"software engineer|software developer|\bdeveloper\b|programmer|full.?stack|front.?end|back.?end|mobile engineer|\bios\b|android|web developer|application engineer|embedded",Software titles
+14,data_entry,"data entry|keyer|typist",Administrative data entry
+15,other_computer,"engineer|architect|analyst|scientist|technician|administrator|consultant",Fallback technology-adjacent titles
+16,non_tech,".*",Final fallback

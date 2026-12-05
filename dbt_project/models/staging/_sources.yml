@@ -1,0 +1,116 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: >
+      Immutable Parquet snapshots written by the Python ingestion layer.
+      Each table reads the `latest/` pointer, which is updated atomically after
+      every successful ingestion run.
+    meta:
+      owner: data-engineering
+    tables:
+      - name: oews_wide
+        meta:
+          external_location: "read_parquet('data/bronze/bls_oews/oews_wide/latest/*.parquet')"
+        description: BLS OEWS 2025 national cross-industry occupations, one row per SOC.
+      - name: oews_national
+        meta:
+          external_location: "read_parquet('data/bronze/bls_oews/oews_national/latest/*.parquet')"
+        description: BLS OEWS tidy long form.
+      - name: oews_occupations
+        meta:
+          external_location: "read_parquet('data/bronze/bls_oews/occupations/latest/*.parquet')"
+        description: OEWS occupation code, title and level.
+      - name: projections
+        meta:
+          external_location: "read_parquet('data/bronze/bls_projections/projections/latest/*.parquet')"
+        description: BLS Employment Projections 2025-2035.
+      - name: ces_timeseries
+        meta:
+          external_location: "read_parquet('data/bronze/bls_ces/timeseries/latest/*.parquet')"
+        description: BLS CES monthly series.
+      - name: jolts_timeseries
+        meta:
+          external_location: "read_parquet('data/bronze/bls_jolts/timeseries/latest/*.parquet')"
+        description: BLS JOLTS and CPS monthly series.
+      - name: onet_occupations
+        meta:
+          external_location: "read_parquet('data/bronze/onet/occupations/latest/*.parquet')"
+      - name: onet_tasks
+        meta:
+          external_location: "read_parquet('data/bronze/onet/tasks/latest/*.parquet')"
+      - name: onet_emerging_tasks
+        meta:
+          external_location: "read_parquet('data/bronze/onet/emerging_tasks/latest/*.parquet')"
+      - name: onet_skills
+        meta:
+          external_location: "read_parquet('data/bronze/onet/skills/latest/*.parquet')"
+      - name: onet_work_activities
+        meta:
+          external_location: "read_parquet('data/bronze/onet/work_activities/latest/*.parquet')"
+      - name: onet_work_context
+        meta:
+          external_location: "read_parquet('data/bronze/onet/work_context/latest/*.parquet')"
+      - name: onet_technology_skills
+        meta:
+          external_location: "read_parquet('data/bronze/onet/technology_skills/latest/*.parquet')"
+      - name: onet_alternate_titles
+        meta:
+          external_location: "read_parquet('data/bronze/onet/alternate_titles/latest/*.parquet')"
+      - name: onet_job_zones
+        meta:
+          external_location: "read_parquet('data/bronze/onet/job_zones/latest/*.parquet')"
+      - name: eloundou_exposure
+        meta:
+          external_location: "read_parquet('data/bronze/eloundou_gpt_exposure/exposure/latest/*.parquet')"
+      - name: felten_aioe
+        meta:
+          external_location: "read_parquet('data/bronze/felten_aioe/aioe/latest/*.parquet')"
+      - name: felten_aiie_industry
+        meta:
+          external_location: "read_parquet('data/bronze/felten_aioe/aiie_industry/latest/*.parquet')"
+      - name: remotive_postings
+        meta:
+          external_location: "read_parquet('data/bronze/remotive/postings/latest/*.parquet')"
+      - name: remotive_posting_skills
+        meta:
+          external_location: "read_parquet('data/bronze/remotive/posting_skills/latest/*.parquet')"
+      - name: arbeitnow_postings
+        meta:
+          external_location: "read_parquet('data/bronze/arbeitnow/postings/latest/*.parquet')"
+      - name: arbeitnow_posting_skills
+        meta:
+          external_location: "read_parquet('data/bronze/arbeitnow/posting_skills/latest/*.parquet')"
+      - name: remoteok_postings
+        meta:
+          external_location: "read_parquet('data/bronze/remoteok/postings/latest/*.parquet')"
+      - name: remoteok_posting_skills
+        meta:
+          external_location: "read_parquet('data/bronze/remoteok/posting_skills/latest/*.parquet')"
+      - name: hackernews_postings
+        meta:
+          external_location: "read_parquet('data/bronze/hackernews/postings/latest/*.parquet')"
+      - name: hackernews_posting_skills
+        meta:
+          external_location: "read_parquet('data/bronze/hackernews/posting_skills/latest/*.parquet')"
+      - name: hackernews_threads
+        meta:
+          external_location: "read_parquet('data/bronze/hackernews/threads/latest/*.parquet')"
+      - name: worldbank_indicators
+        meta:
+          external_location: "read_parquet('data/bronze/worldbank/indicators/latest/*.parquet')"
+      - name: worldbank_country_metadata
+        meta:
+          external_location: "read_parquet('data/bronze/worldbank/country_metadata/latest/*.parquet')"
+      - name: ilostat_employment
+        meta:
+          external_location: "read_parquet('data/bronze/ilostat/employment_by_occupation/latest/*.parquet')"
+      - name: enoe_occupation_summary
+        meta:
+          external_location: "read_parquet('data/bronze/inegi_enoe/occupation_summary/latest/*.parquet')"
+      - name: enoe_state_summary
+        meta:
+          external_location: "read_parquet('data/bronze/inegi_enoe/state_summary/latest/*.parquet')"
+      - name: enoe_occupation_catalog
+        meta:
+          external_location: "read_parquet('data/bronze/inegi_enoe/occupation_catalog/latest/*.parquet')"

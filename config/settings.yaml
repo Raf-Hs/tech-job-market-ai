@@ -1,0 +1,59 @@
+project:
+  name: tech-job-market-ai
+  version: 1.0.0
+  timezone: UTC
+
+paths:
+  data_dir: data
+  bronze_dir: data/bronze
+  raw_dir: data/raw
+  warehouse: data/warehouse/tech_jobs.duckdb
+  quality_dir: data/quality
+  export_dir: data/exports
+
+ingestion:
+  # BLS' Akamai edge requires a browser-compatible agent with a contact URL on
+  # download.bls.gov.  Replace example.com with a real project URL when
+  # deploying this pipeline.
+  user_agent: "Mozilla/5.0 (compatible; tech-job-market-ai/1.0; +https://example.com)"
+  request_timeout_seconds: 90
+  max_retries: 4
+  backoff_seconds: 2
+  bls_start_year: 2015
+  bls_end_year: 2026
+  hn_start_year: 2019
+  hn_max_threads_per_year: 12
+  hn_request_sleep_seconds: 0.15
+  remotive_limit: 2000
+  arbeitnow_pages: 8
+  workbank_start_year: 2010
+  workbank_end_year: 2025
+
+quality:
+  min_oews_occupations: 700
+  min_projections_occupations: 700
+  min_onet_occupations: 800
+  min_hn_postings: 5000
+  min_current_postings: 300
+  max_tech_salary_null_share: 0.85
+  freshness_hours: 48
+
+analysis:
+  ai_exposure_weights:
+    eloundou_gamma: 0.65
+    felten_percentile: 0.35
+  automation_weights:
+    direct_exposure_e1: 0.55
+    routine_task_intensity: 0.45
+  augmentation_weights:
+    complementary_exposure_e2: 0.55
+    cognitive_task_profile: 0.45
+  exposure_bands:
+    very_high: 0.80
+    high: 0.65
+    moderate: 0.45
+
+dashboard:
+  title: "AI and the Technology Job Market"
+  default_country: US
+  max_rows: 50000

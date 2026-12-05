@@ -1,0 +1,8 @@
+priority,country_code,pattern,notes
+1,US,"united states|\busa\b|u\.s\.|remote \(us|remote us|us only|new york|\bnyc\b|san francisco|bay area|seattle|austin|boston|chicago|los angeles|denver|atlanta|dallas|washington dc|silicon valley|california",United States patterns
+2,MX,"mexico|méxico|mexico city|ciudad de mexico|cdmx|guadalajara|monterrey|queretaro|querétaro|puebla|tijuana|merida|mérida|leon gto",Mexico patterns
+3,CA,"canada|toronto|vancouver|montreal|ottawa|waterloo|calgary|edmonton",Canada patterns
+4,GB,"united kingdom|\buk\b|london|manchester|edinburgh|glasgow|bristol|leeds|cambridge",United Kingdom patterns
+5,DE,"germany|deutschland|berlin|munich|münchen|hamburg|frankfurt|cologne|köln|stuttgart|düsseldorf",Germany patterns
+6,IN,"india|bangalore|bengaluru|hyderabad|pune|mumbai|delhi|noida|gurgaon|gurugram|chennai|kolkata",India patterns
+7,XX,"worldwide|anywhere|global|remote",Global or fully remote with no country signal

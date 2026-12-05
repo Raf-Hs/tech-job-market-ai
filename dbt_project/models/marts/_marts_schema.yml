@@ -1,0 +1,89 @@
+version: 2
+
+models:
+  - name: dim_role
+    columns:
+      - name: role_id
+        tests:
+          - not_null
+          - unique
+  - name: dim_country
+    columns:
+      - name: country_code
+        tests:
+          - not_null
+          - unique
+  - name: dim_skill
+    columns:
+      - name: skill_id
+        tests:
+          - not_null
+          - unique
+  - name: dim_occupation
+    columns:
+      - name: occupation_key
+        tests:
+          - not_null
+          - unique
+  - name: dim_date
+    columns:
+      - name: date_key
+        tests:
+          - not_null
+          - unique
+  - name: dim_industry
+    columns:
+      - name: industry_key
+        tests:
+          - not_null
+          - unique
+  - name: fct_role_demand
+    columns:
+      - name: role_key
+        tests:
+          - not_null
+      - name: postings
+        tests:
+          - not_null
+  - name: fct_skill_demand
+    columns:
+      - name: skill_key
+        tests:
+          - not_null
+  - name: fct_occupation_employment
+    columns:
+      - name: occupation_key
+        tests:
+          - not_null
+          - unique
+  - name: fct_labor_market_monthly
+    columns:
+      - name: series_key
+        tests:
+          - not_null
+      - name: value
+        tests:
+          - not_null
+  - name: mart_role_ai_exposure
+    columns:
+      - name: role_id
+        tests:
+          - not_null
+          - unique
+  - name: mart_country_comparison
+    columns:
+      - name: country_code
+        tests:
+          - not_null
+          - unique
+  - name: mart_salary_benchmarks
+    columns:
+      - name: observations
+        tests:
+          - not_null
+  - name: mart_executive_kpis
+    columns:
+      - name: metric_key
+        tests:
+          - not_null
+          - unique

@@ -1,0 +1,33 @@
+cve_ent,state_name,region
+01,Aguascalientes,North-Central
+02,Baja California,Northwest
+03,Baja California Sur,Northwest
+04,Campeche,Southeast
+05,Coahuila,Northeast
+06,Colima,West
+07,Chiapas,South
+08,Chihuahua,Northeast
+09,Ciudad de Mexico,Central
+10,Durango,North
+11,Guanajuato,Central
+12,Guerrero,South
+13,Hidalgo,Central
+14,Jalisco,West
+15,Estado de Mexico,Central
+16,Michoacan,West
+17,Morelos,Central
+18,Nayarit,West
+19,Nuevo Leon,Northeast
+20,Oaxaca,South
+21,Puebla,Central
+22,Queretaro,Central
+23,Quintana Roo,Southeast
+24,San Luis Potosi,Central
+25,Sinaloa,Northwest
+26,Sonora,Northwest
+27,Tabasco,Southeast
+28,Tamaulipas,Northeast
+29,Tlaxcala,Central
+30,Veracruz,East
+31,Yucatan,Southeast
+32,Zacatecas,North

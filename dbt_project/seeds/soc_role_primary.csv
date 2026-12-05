@@ -1,0 +1,23 @@
+soc_code,role_id,role_title,is_tech,rationale
+15-1252,software_development,Software development and engineering,true,Primary owner of SOC 15-1252
+15-1251,software_development,Software development and engineering,true,Primary owner of SOC 15-1251
+15-1254,software_development,Software development and engineering,true,Primary owner of SOC 15-1254
+15-1211,systems_analysis,Systems analysis,true,Primary owner of SOC 15-1211
+15-1243,data_engineering,Data engineering and database architecture,true,Database architects proxy for data engineering
+15-1242,data_engineering,Data engineering and database architecture,true,Database administrators proxy for data engineering
+15-2051,data_science,Data science ML and statistics,true,Primary owner of SOC 15-2051
+15-2041,data_science,Data science ML and statistics,true,Primary owner of SOC 15-2041
+15-2031,data_science,Data science ML and statistics,true,Primary owner of SOC 15-2031
+15-2099,data_science,Data science ML and statistics,true,Primary owner of SOC 15-2099
+15-1244,devops_cloud,DevOps cloud and infrastructure,true,Primary owner of SOC 15-1244
+15-1241,devops_cloud,DevOps cloud and infrastructure,true,Primary owner of SOC 15-1241
+15-1212,cybersecurity,Cybersecurity,true,Primary owner of SOC 15-1212
+15-1253,qa_testing,QA and software testing,true,Primary owner of SOC 15-1253
+15-1232,it_support,IT and network support,true,Primary owner of SOC 15-1232
+15-1231,it_support,IT and network support,true,Primary owner of SOC 15-1231
+11-3021,it_management,IT management,true,Primary owner of SOC 11-3021
+15-1255,web_design,Web and UX design,true,Primary owner of SOC 15-1255
+15-1221,computer_research,Computer and information research,true,Primary owner of SOC 15-1221
+15-1299,other_computer,Other computer occupations,true,Primary owner of SOC 15-1299
+43-9021,data_entry,Data entry and coding,false,Primary owner of SOC 43-9021
+43-9022,data_entry,Data entry and coding,false,Primary owner of SOC 43-9022

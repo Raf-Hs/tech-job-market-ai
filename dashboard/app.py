@@ -1,0 +1,474 @@
+"""Interactive dashboard for the AI and technology job market analysis.
+
+Run with:
+    streamlit run dashboard/app.py
+
+The dashboard reads only the Gold layer of the DuckDB warehouse. Filters are
+applied in pandas because every Gold table is small enough (tens of thousands
+of rows) to hold in memory.
+"""
+
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+import duckdb
+import pandas as pd
+import plotly.express as px
+import plotly.graph_objects as go
+import streamlit as st
+
+ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_DB = ROOT / "data" / "warehouse" / "tech_jobs.duckdb"
+DB_PATH = Path(os.environ.get("DUCKDB_PATH", DEFAULT_DB))
+
+GOLD_TABLES = [
+    "mart_role_ai_exposure",
+    "mart_country_comparison",
+    "mart_skill_trends",
+    "mart_salary_benchmarks",
+    "mart_posting_trends",
+    "mart_displacement_risk",
+    "mart_ai_skill_adoption",
+    "mart_mexico_vs_us",
+    "mart_executive_kpis",
+    "mart_data_quality",
+    "fct_role_demand",
+    "fct_skill_demand",
+    "fct_salary_observations",
+    "fct_labor_market_monthly",
+    "fct_country_occupation",
+    "fct_industry_ai_exposure",
+    "fct_country_context",
+    "dim_role",
+    "dim_country",
+    "dim_skill",
+    "dim_industry",
+    "dim_data_source",
+]
+
+PALETTE = px.colors.qualitative.Safe
+
+
+@st.cache_data(show_spinner=False)
+def load_table(table: str, db_path: str, mtime: float) -> pd.DataFrame:
+    """Load one Gold table. mtime is part of the cache key so a rebuilt
+    warehouse invalidates cached data."""
+    del mtime
+    con = duckdb.connect(db_path, read_only=True)
+    try:
+        return con.execute(f"select * from main_gold.{table}").fetchdf()
+    finally:
+        con.close()
+
+
+def get_data(table: str) -> pd.DataFrame:
+    if not DB_PATH.exists():
+        return pd.DataFrame()
+    return load_table(table, str(DB_PATH), DB_PATH.stat().st_mtime)
+
+
+def fmt_int(value: float | None) -> str:
+    if value is None or pd.isna(value):
+        return "n/a"
+    return f"{int(round(value)):,}"
+
+
+def fmt_pct(value: float | None, digits: int = 1) -> str:
+    if value is None or pd.isna(value):
+        return "n/a"
+    return f"{value * 100:.{digits}f}%"
+
+
+def fmt_usd(value: float | None) -> str:
+    if value is None or pd.isna(value):
+        return "n/a"
+    return f"${value:,.0f}"
+
+
+def kpi_value(kpis: pd.DataFrame, key: str) -> str:
+    row = kpis.loc[kpis["metric_key"] == key]
+    if row.empty:
+        return "n/a"
+    text = row.iloc[0]["metric_text"]
+    return str(text) if pd.notna(text) else "n/a"
+
+
+def empty_chart(message: str = "No data for the current filters.") -> None:
+    st.info(message)
+
+
+def line_chart(df: pd.DataFrame, x: str, y: str, color: str, title: str) -> None:
+    if df.empty:
+        empty_chart()
+        return
+    fig = px.line(df, x=x, y=y, color=color, markers=False, title=title,
+                  color_discrete_sequence=PALETTE)
+    fig.update_layout(legend_title_text="", margin=dict(l=10, r=10, t=50, b=10))
+    st.plotly_chart(fig, width='stretch')
+
+
+def bar_chart(df: pd.DataFrame, x: str, y: str, title: str, orientation: str = "h",
+              color: str | None = None, text: str | None = None) -> None:
+    if df.empty:
+        empty_chart()
+        return
+    fig = px.bar(df, x=x, y=y, orientation=orientation, title=title,
+                 color=color, text=text, color_discrete_sequence=PALETTE)
+    fig.update_layout(margin=dict(l=10, r=10, t=50, b=10), showlegend=False)
+    st.plotly_chart(fig, width='stretch')
+
+
+def main() -> None:
+    st.set_page_config(page_title="AI and the Technology Job Market",
+                       page_icon="🤖", layout="wide")
+
+    if not DB_PATH.exists():
+        st.error(
+            f"Warehouse not found at {DB_PATH}. Run the pipeline and `dbt build` first."
+        )
+        st.stop()
+
+    roles = get_data("dim_role")
+    countries = get_data("dim_country")
+    skills = get_data("dim_skill")
+    industries = get_data("dim_industry")
+    exposure = get_data("mart_role_ai_exposure")
+    country_mart = get_data("mart_country_comparison")
+    skill_trends = get_data("mart_skill_trends")
+    salaries = get_data("mart_salary_benchmarks")
+    salary_obs = get_data("fct_salary_observations")
+    posting_trends = get_data("mart_posting_trends")
+    role_demand = get_data("fct_role_demand")
+    skill_demand = get_data("fct_skill_demand")
+    labor = get_data("fct_labor_market_monthly")
+    mexico_us = get_data("mart_mexico_vs_us")
+    kpis = get_data("mart_executive_kpis")
+    quality = get_data("mart_data_quality")
+    sources = get_data("dim_data_source")
+    industry_exposure = get_data("fct_industry_ai_exposure")
+    country_occupation = get_data("fct_country_occupation")
+    ai_adoption = get_data("mart_ai_skill_adoption")
+
+    st.title("AI and the Technology Job Market")
+    st.caption(
+        "Evidence from BLS, O*NET, Eloundou et al., Felten et al., World Bank, "
+        "ILOSTAT, INEGI ENOE and public job postings. "
+        "AI exposure is not the same as job loss."
+    )
+
+    # ------------------------------------------------------------------ filters
+    with st.sidebar:
+        st.header("Filters")
+        country_options = sorted(countries["country_code"].tolist())
+        selected_countries = st.multiselect(
+            "Country", country_options,
+            default=[c for c in ["US", "MX"] if c in country_options],
+            help="Filters demand, salary, skill and country views.",
+        )
+        role_options = roles.loc[roles["is_tech"], "role_id"].tolist()
+        selected_roles = st.multiselect("Occupation (role)", role_options, default=role_options)
+        skill_options = skills["skill_id"].tolist()
+        default_skills = [s for s in ["python", "sql", "llm", "machine_learning", "cloud"]
+                          if s in skill_options][:3]
+        selected_skills = st.multiselect("Skill", skill_options, default=default_skills)
+        industry_options = industries["industry_key"].tolist()
+        selected_industries = st.multiselect(
+            "Industry", industry_options, default=[],
+            help="Industry exposure uses Felten AIOE by NAICS; postings do not carry NAICS.",
+        )
+        all_years = sorted(pd.to_datetime(posting_trends["posted_month"]).dt.year.dropna().unique())
+        if all_years:
+            year_range = st.slider("Time period", int(min(all_years)), int(max(all_years)),
+                                  (int(min(all_years)), int(max(all_years))))
+        else:
+            year_range = (2019, 2026)
+        st.divider()
+        st.caption(
+            "Sources: BLS OEWS/Projections/CES/JOLTS, O*NET 29.3, Eloundou et al. (2023), "
+            "Felten et al. (2021), World Bank, ILOSTAT, INEGI ENOE 2026 Q2, "
+            "Remotive, Arbeitnow, Remote OK and Hacker News Who is Hiring."
+        )
+
+    def in_range(df: pd.DataFrame, column: str = "posted_month") -> pd.DataFrame:
+        if df.empty or column not in df:
+            return df
+        years = pd.to_datetime(df[column]).dt.year
+        return df[(years >= year_range[0]) & (years <= year_range[1])]
+
+    def role_filter(df: pd.DataFrame) -> pd.DataFrame:
+        if df.empty or "role_key" not in df:
+            return df
+        return df[df["role_key"].isin(selected_roles)]
+
+    def country_filter(df: pd.DataFrame) -> pd.DataFrame:
+        if df.empty or "country_key" not in df:
+            return df
+        return df[df["country_key"].isin(selected_countries)]
+
+    exposure_f = exposure[exposure["role_id"].isin(selected_roles)]
+    country_f = country_mart[country_mart["country_code"].isin(selected_countries)]
+    posting_f = in_range(country_filter(role_filter(posting_trends)))
+    skill_f = in_range(country_filter(role_filter(skill_trends)))
+    skill_f = skill_f[skill_f["skill_key"].isin(selected_skills)]
+    salary_f = in_range(country_filter(role_filter(salary_obs)))
+    salary_f = salary_f[salary_f["is_plausible"]] if "is_plausible" in salary_f else salary_f
+    role_demand_f = in_range(country_filter(role_filter(role_demand)))
+
+    # ------------------------------------------------------------- overview tab
+    tab_overview, tab_exposure, tab_demand, tab_skills, tab_salary, tab_country, tab_quality = st.tabs(
+        ["Overview", "AI exposure", "Demand & outlook", "Skills", "Salaries",
+         "Countries", "Data quality"]
+    )
+
+    with tab_overview:
+        st.subheader("Technology job market overview")
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("Tech postings, last 12 months",
+                  kpi_value(kpis, "tech_postings_last_12m"),
+                  kpi_value(kpis, "tech_postings_yoy_growth") + " YoY")
+        c2.metric("Median tech salary (explicit)",
+                  kpi_value(kpis, "median_tech_salary_usd"))
+        c3.metric("US tech employment (measured roles)",
+                  kpi_value(kpis, "us_primary_tech_employment"))
+        c4.metric("Median role AI exposure",
+                  kpi_value(kpis, "median_role_ai_exposure"))
+
+        st.markdown(
+            "**How to read this dashboard.** Exposure measures how much of an "
+            "occupation's task content could be affected by AI. Automation and "
+            "augmentation are separate indices: the same occupation can lose "
+            "some tasks and gain value in others. Projections come from BLS and "
+            "are scenarios, not forecasts."
+        )
+
+        if not posting_f.empty:
+            monthly = (posting_f.groupby("posted_month", as_index=False)["postings"].sum()
+                       .sort_values("posted_month"))
+            line_chart(monthly, "posted_month", "postings", "postings",
+                       "Technology postings per month (selected filters)")
+
+        st.subheader("AI exposure ranking by technology occupation")
+        rank = (exposure_f.dropna(subset=["overall_exposure_index"])
+                .sort_values("overall_exposure_index", ascending=True))
+        if not rank.empty:
+            fig = px.bar(
+                rank, x="overall_exposure_index", y="role_name", orientation="h",
+                color="exposure_band", text=rank["overall_exposure_index"].round(2),
+                title="Blended AI exposure index (0-1)",
+                color_discrete_sequence=PALETTE,
+            )
+            fig.update_layout(xaxis_range=[0, 1], margin=dict(l=10, r=10, t=50, b=10),
+                              legend_title_text="Band")
+            st.plotly_chart(fig, width='stretch')
+
+        st.subheader("Automation vs augmentation matrix")
+        matrix = exposure_f.dropna(subset=["automation_index", "augmentation_index"])
+        if not matrix.empty:
+            fig = px.scatter(
+                matrix, x="automation_index", y="augmentation_index",
+                hover_name="role_name", color="pressure_tier",
+                size=matrix["postings_last_12_months"].fillna(1).clip(lower=1),
+                title="Each bubble is a technology role; size is posting volume",
+                color_discrete_sequence=PALETTE,
+            )
+            fig.add_vline(x=0.65, line_dash="dot", line_color="grey")
+            fig.add_hline(y=0.65, line_dash="dot", line_color="grey")
+            fig.update_xaxes(range=[0.4, 0.85], title="Automation index")
+            fig.update_yaxes(range=[0.4, 0.9], title="Augmentation index")
+            fig.update_layout(margin=dict(l=10, r=10, t=50, b=10), legend_title_text="")
+            st.plotly_chart(fig, width='stretch')
+
+    # ------------------------------------------------------------- exposure tab
+    with tab_exposure:
+        st.subheader("AI exposure by role")
+        cols = ["role_name", "overall_exposure_index", "automation_index",
+                "augmentation_index", "human_judgment_index", "exposure_band",
+                "pressure_tier"]
+        st.dataframe(exposure_f[cols].sort_values("overall_exposure_index", ascending=False),
+                     width='stretch', hide_index=True)
+
+        st.subheader("Automation, augmentation and human judgment")
+        melted = exposure_f.melt(
+            id_vars=["role_name"],
+            value_vars=["automation_index", "augmentation_index", "human_judgment_index"],
+            var_name="index", value_name="value",
+        ).dropna()
+        if not melted.empty:
+            fig = px.bar(melted, x="role_name", y="value", color="index",
+                         barmode="group", title="Index comparison (0-1)",
+                         color_discrete_sequence=PALETTE)
+            fig.update_layout(margin=dict(l=10, r=10, t=50, b=10), xaxis_tickangle=-35)
+            st.plotly_chart(fig, width='stretch')
+
+        st.subheader("Occupation-level detail")
+        occ = get_data("fct_occupation_employment")
+        if not occ.empty:
+            tech = occ[occ["is_tech_soc"]].dropna(subset=["oews_annual_median_wage"])
+            fig = px.scatter(
+                tech, x="oews_annual_median_wage", y="projected_change_pct",
+                hover_name="occupation_title", size="oews_employment_2025",
+                title="Official wage vs projected 2025-2035 change (tech SOCs)",
+                color_discrete_sequence=PALETTE,
+            )
+            fig.update_layout(margin=dict(l=10, r=10, t=50, b=10))
+            st.plotly_chart(fig, width='stretch')
+
+    # --------------------------------------------------------------- demand tab
+    with tab_demand:
+        st.subheader("Job demand evolution over time")
+        if not posting_f.empty:
+            role_month = (posting_f.groupby(["posted_month", "role_key"], as_index=False)["postings"].sum())
+            line_chart(role_month, "posted_month", "postings", "role_key",
+                       "Postings per month by role")
+        st.subheader("Technology occupation growth forecast")
+        forecast = roles[roles["is_tech"] & roles["role_id"].isin(selected_roles)]
+        forecast = forecast.dropna(subset=["projected_change_pct"]).sort_values("projected_change_pct")
+        if not forecast.empty:
+            fig = px.bar(
+                forecast, x="projected_change_pct", y="role_name", orientation="h",
+                title="BLS projected employment change, 2025-2035 (%)",
+                color="projected_change_pct", color_continuous_scale="RdYlGn",
+                color_continuous_midpoint=0,
+            )
+            fig.update_layout(margin=dict(l=10, r=10, t=50, b=10), coloraxis_showscale=False)
+            st.plotly_chart(fig, width='stretch')
+
+        st.subheader("Technology industry employment (CES)")
+        if not labor.empty:
+            info = labor[labor["industry_name"].str.contains("Information", na=False)]
+            if not info.empty:
+                monthly_info = (info.groupby("period_date", as_index=False)["value"].sum()
+                                .sort_values("period_date"))
+                line_chart(monthly_info, "period_date", "value", "value",
+                           "Information sector employees (thousands)")
+            else:
+                empty_chart("No Information-sector series in the warehouse.")
+
+    # --------------------------------------------------------------- skills tab
+    with tab_skills:
+        st.subheader("Skills demand evolution")
+        if not skill_f.empty:
+            skill_month = (skill_f.groupby(["posted_month", "skill_name"], as_index=False)["postings_with_skill"].sum())
+            line_chart(skill_month, "posted_month", "postings_with_skill", "skill_name",
+                       "Postings mentioning each skill")
+
+        st.subheader("Emerging and declining skills")
+        if not skill_f.empty:
+            agg = (skill_f.groupby(["skill_key", "skill_name", "posted_month"], as_index=False)
+                   ["postings_with_skill"].sum())
+            agg = agg.sort_values(["skill_key", "posted_month"])
+            agg["yoy_growth"] = (agg.groupby("skill_key")["postings_with_skill"]
+                                 .transform(lambda s: s / s.shift(12) - 1))
+            latest_month = agg["posted_month"].max()
+            snapshot = agg[agg["posted_month"] == latest_month].dropna(subset=["yoy_growth"])
+            snapshot = snapshot[snapshot["postings_with_skill"] >= 20]
+            if not snapshot.empty:
+                snapshot = snapshot.sort_values("yoy_growth")
+                top = pd.concat([snapshot.head(10), snapshot.tail(10)]).drop_duplicates("skill_key")
+                fig = px.bar(
+                    top, x="yoy_growth", y="skill_name", orientation="h",
+                    title=f"Year-over-year posting growth by skill ({pd.Timestamp(latest_month):%Y-%m})",
+                    color="yoy_growth", color_continuous_scale="RdYlGn",
+                    color_continuous_midpoint=0,
+                )
+                fig.update_layout(margin=dict(l=10, r=10, t=50, b=10), coloraxis_showscale=False)
+                st.plotly_chart(fig, width='stretch')
+
+        st.subheader("AI skill adoption")
+        if not ai_adoption.empty:
+            country_ai = ai_adoption[ai_adoption["country_key"].isin(selected_countries)]
+            if not country_ai.empty:
+                line_chart(country_ai, "year", "ai_skill_posting_share", "country_key",
+                           "Share of tech postings mentioning an AI skill")
+
+    # -------------------------------------------------------------- salary tab
+    with tab_salary:
+        st.subheader("Salary comparison by occupation")
+        if not salary_f.empty:
+            fig = px.box(
+                salary_f, x="role_key", y="annual_salary_midpoint_usd",
+                title="Explicit annual salary by role (USD, plausible values)",
+                color_discrete_sequence=PALETTE,
+            )
+            fig.update_layout(margin=dict(l=10, r=10, t=50, b=10), xaxis_tickangle=-35,
+                              yaxis_title="USD per year")
+            st.plotly_chart(fig, width='stretch')
+
+        st.subheader("Salary benchmarks")
+        if not salaries.empty:
+            bench = salaries[salaries["role_key"].isin(selected_roles)]
+            if not country_f.empty:
+                bench = bench[bench["country_key"].isin(selected_countries)]
+            bench = bench.sort_values("observations", ascending=False).head(25)
+            st.dataframe(bench, width='stretch', hide_index=True)
+
+        st.caption(
+            "Only postings with an explicit salary are shown. This subset is not "
+            "representative: salary disclosure varies by source, seniority and country."
+        )
+
+    # ------------------------------------------------------------- country tab
+    with tab_country:
+        st.subheader("Country comparison")
+        if not country_f.empty:
+            show = country_f[["country_code", "tech_postings_last_12_months",
+                              "tech_posting_share", "median_salary_usd",
+                              "posting_weighted_ai_exposure", "professional_employment_share"]]
+            st.dataframe(show, width='stretch', hide_index=True)
+
+            metric = st.selectbox(
+                "Compare countries by",
+                ["tech_postings_last_12_months", "tech_posting_share", "median_salary_usd",
+                 "posting_weighted_ai_exposure", "professional_employment_share"],
+            )
+            fig = px.bar(country_f, x="country_code", y=metric, title=metric,
+                         color="country_code", color_discrete_sequence=PALETTE)
+            fig.update_layout(margin=dict(l=10, r=10, t=50, b=10), showlegend=False)
+            st.plotly_chart(fig, width='stretch')
+
+        st.subheader("United States vs Mexico")
+        if not mexico_us.empty:
+            st.dataframe(mexico_us, width='stretch', hide_index=True)
+
+        st.subheader("Industry AI exposure")
+        ind = industry_exposure
+        if selected_industries:
+            ind = ind[ind["industry_key"].isin(selected_industries)]
+        if not ind.empty:
+            top = ind.sort_values("ai_exposure_index", ascending=False).head(20)
+            bar_chart(top, "ai_exposure_index", "industry_name", "Top industries by AIOE",
+                      orientation="h")
+        else:
+            empty_chart("Select an industry in the sidebar to filter this view.")
+
+        st.subheader("Occupational structure (ILOSTAT, ISCO-08)")
+        if not country_occupation.empty:
+            prof = country_occupation[
+                (country_occupation["occupation_group"] == "OCU_ISCO08_2")
+                & (country_occupation["country_key"].isin(selected_countries))
+            ]
+            latest = prof.sort_values("year").groupby("country_key", as_index=False).tail(1)
+            bar_chart(latest, "country_key", "employment_share",
+                      "Professional occupations as share of employment", orientation="v")
+
+    # ------------------------------------------------------------- quality tab
+    with tab_quality:
+        st.subheader("Data quality checks")
+        if not quality.empty:
+            st.dataframe(quality, width='stretch', hide_index=True)
+        st.subheader("Data source catalog")
+        if not sources.empty:
+            st.dataframe(sources[["id", "name", "owner", "source_type", "status",
+                                  "limitations"]],
+                         width='stretch', hide_index=True)
+
+        st.subheader("All executive KPIs")
+        if not kpis.empty:
+            st.dataframe(kpis[["metric_key", "metric_name", "metric_text", "description"]],
+                         width='stretch', hide_index=True)
+
+
+if __name__ == "__main__":
+    main()

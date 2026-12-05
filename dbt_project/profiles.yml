@@ -1,0 +1,10 @@
+tech_jobs:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', 'data/warehouse/tech_jobs.duckdb') }}"
+      threads: 4
+      settings:
+        memory_limit: "4GB"
+        preserve_insertion_order: false

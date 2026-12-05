@@ -1,0 +1,10 @@
+sinco_code,sinco_title,role_id,is_tech,notes
+2271,Developers and analysts of software and multimedia,software_development,true,"SINCO groups software developers and analysts together; no separate data-science or QA code"
+2272,Database and computer network administrators,devops_cloud,true,"Combines database administration and network administration"
+1321,IT directors and managers,it_management,true,IT management
+1329,Other IT and telecommunications managers,it_management,true,IT management
+1621,IT area coordinators and supervisors,it_management,true,IT management
+1629,Other IT and telecommunications coordinators,it_management,true,IT management
+2651,Computer network and equipment installation and repair technicians,it_support,true,Technical support and network operations
+3113,Data entry keyers,data_entry,false,Automation contrast group
+3232,Information coders,data_entry,false,Automation contrast group

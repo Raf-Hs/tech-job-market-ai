@@ -1,0 +1,8 @@
+country_code,iso3,country_name,region,currency,income_group,is_primary_market,notes
+US,USA,United States,North America,USD,High income,true,Primary market; detailed BLS occupation statistics
+MX,MEX,Mexico,Latin America,MXN,Upper middle income,true,Secondary market; INEGI ENOE microdata
+CA,CAN,Canada,North America,CAD,High income,false,Macro and posting data
+GB,GBR,United Kingdom,Europe,GBP,High income,false,Macro and posting data
+DE,DEU,Germany,Europe,EUR,High income,false,Macro and posting data
+IN,IND,India,South Asia,INR,Lower middle income,false,Macro and posting data
+XX,,Unknown or global,Global,,,false,"Location not identifiable, or fully remote/global posting"
