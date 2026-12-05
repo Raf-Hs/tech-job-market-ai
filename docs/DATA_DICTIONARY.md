@@ -272,6 +272,37 @@ Felten AIOE industry exposure and its percentile.
 | `ai_exposure_index` | `DOUBLE` |
 | `ai_exposure_percentile` | `DOUBLE` |
 
+### `fct_job_postings`
+
+**Purpose:** Posting fact  
+**Grain:** One row per distinct posting.  
+**Rows in this build:** 51,107
+
+Atomic posting grain behind the role and skill demand facts. source_key maps to dim_data_source; salary fields are annualised but not yet converted.
+
+| column | type |
+| --- | --- |
+| `posting_key` | `VARCHAR` |
+| `posting_id` | `VARCHAR` |
+| `date_key` | `DATE` |
+| `country_key` | `VARCHAR` |
+| `role_key` | `VARCHAR` |
+| `source_key` | `VARCHAR` |
+| `source` | `VARCHAR` |
+| `posted_month` | `TIMESTAMP` |
+| `is_tech` | `BOOLEAN` |
+| `is_remote` | `BOOLEAN` |
+| `title` | `VARCHAR` |
+| `company` | `VARCHAR` |
+| `description_chars` | `BIGINT` |
+| `salary_raw` | `VARCHAR` |
+| `salary_currency` | `VARCHAR` |
+| `salary_period` | `VARCHAR` |
+| `salary_period_assumed` | `BOOLEAN` |
+| `salary_confidence` | `VARCHAR` |
+| `annual_salary_min` | `DOUBLE` |
+| `annual_salary_max` | `DOUBLE` |
+
 ### `fct_labor_market_monthly`
 
 **Purpose:** Labour market fact  

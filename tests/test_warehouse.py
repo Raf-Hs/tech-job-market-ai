@@ -82,6 +82,21 @@ def test_referential_integrity(warehouse):
     """) == 0
 
 
+def test_posting_fact_matches_distinct_postings(warehouse):
+    postings = scalar(warehouse, "select count(*) from main_gold.fct_job_postings")
+    distinct_ids = scalar(
+        warehouse, "select count(distinct posting_id) from main_gold.fct_job_postings"
+    )
+    assert postings == distinct_ids
+    # Every posting source is traceable to the source catalog.
+    orphan_sources = scalar(warehouse, """
+        select count(distinct f.source_key) from main_gold.fct_job_postings f
+        left join main_gold.dim_data_source d on f.source_key = d.id
+        where d.id is null
+    """)
+    assert orphan_sources == 0
+
+
 def test_exposure_indices_are_bounded(warehouse):
     assert scalar(warehouse, """
         select count(*) from main_silver.int_occupation_exposure

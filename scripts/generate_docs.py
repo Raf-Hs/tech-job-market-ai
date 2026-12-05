@@ -53,6 +53,9 @@ TABLE_META = {
                                   "Official OEWS 2025 and BLS 2025-2035 projections."),
     "fct_role_demand": ("Role demand fact", "One row per date, country and role.",
                         "Distinct postings, companies, remote share and salary observations."),
+    "fct_job_postings": ("Posting fact", "One row per distinct posting.",
+                         "Atomic posting grain behind the role and skill demand facts. source_key maps "
+                         "to dim_data_source; salary fields are annualised but not yet converted."),
     "fct_skill_demand": ("Skill demand fact", "One row per date, country, role and skill.",
                          "postings_with_skill is a distinct posting count; posting_penetration "
                          "divides by total postings for the same grain."),

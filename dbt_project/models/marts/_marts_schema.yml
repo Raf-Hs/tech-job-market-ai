@@ -45,6 +45,18 @@ models:
       - name: postings
         tests:
           - not_null
+  - name: fct_job_postings
+    columns:
+      - name: posting_key
+        tests:
+          - not_null
+          - unique
+      - name: country_key
+        tests:
+          - not_null
+      - name: source_key
+        tests:
+          - not_null
   - name: fct_skill_demand
     columns:
       - name: skill_key
