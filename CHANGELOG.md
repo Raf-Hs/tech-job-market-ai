@@ -28,6 +28,11 @@ semantic versioning.
 
 ### Fixed
 
+- Currency join fan-out: a duplicated USD row in `int_fx_rates` multiplied USD
+  salary observations (7,295 rows for 4,099 postings). Fixed with a unique
+  currency set, a dbt uniqueness test and a singular salary-grain test. This
+  corrected the median salary ($156,000 -> $142,023) and the AI-skill salary
+  association (-0.6% -> +13.2%).
 - Bronze reads are portable on Windows and no longer double count snapshots
   plus the latest pointer.
 

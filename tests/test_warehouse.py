@@ -134,6 +134,26 @@ def test_salary_observations_have_plausibility_flag(warehouse):
     assert 0 < flagged <= total
 
 
+def test_salary_fact_grain_is_one_row_per_posting(warehouse):
+    rows, keys = warehouse.execute("""
+        select count(*), count(distinct salary_observation_key)
+        from main_gold.fct_salary_observations
+    """).fetchone()
+    assert rows == keys, "salary fact contains duplicate posting keys (join fan-out)"
+
+
+def test_fx_rates_are_unique_per_currency(warehouse):
+    duplicates = warehouse.execute("""
+        select currency, count(*) from main_silver.int_fx_rates
+        group by 1 having count(*) > 1
+    """).fetchall()
+    assert duplicates == [], f"duplicated currencies: {duplicates}"
+    usd = warehouse.execute("""
+        select lcu_per_usd from main_silver.int_fx_rates where currency = 'USD'
+    """).fetchall()
+    assert len(usd) == 1 and usd[0][0] == 1.0
+
+
 def test_country_comparison_covers_six_markets(warehouse):
     countries = scalar(warehouse, """
         select count(distinct country_code) from main_gold.mart_country_comparison

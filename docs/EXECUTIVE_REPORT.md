@@ -36,11 +36,13 @@
    small base. ML/AI engineering is the second-largest technology posting category
    despite a **6.8%** dip. **[Current observation, biased sample]**
 
-5. **AI skills are becoming table stakes.** The share of distinct technology
-   postings mentioning at least one AI skill rose from **38.8% (2024)** to
-   **53.0% (2025)**. Python, LLMs, cloud and data-pipeline skills all grew faster
-   than the overall posting base, while Java, Django and C/C++ mentions declined.
-   The measured salary premium for AI skills is **-0.6%**, i.e. none.
+5. **AI skills are becoming table stakes and are associated with higher pay.**
+   The share of distinct technology postings mentioning at least one AI skill
+   rose from **38.8% (2024)** to **53.0% (2025)**. Python, LLMs, cloud and
+   data-pipeline skills grew faster than the overall posting base, while Java,
+   Django and C/C++ mentions declined. Postings that mention an AI skill have a
+   **13.2% higher** median explicit salary, but this is an association:
+   AI-skill postings skew toward the US, seniority and specific roles.
    **[Current observation]**
 
 6. **BLS projects solid growth for most technology roles through 2035**:
@@ -286,28 +288,28 @@ implausible values excluded:
 
 | Role | Observations (all years) | Median explicit salary (USD) |
 | --- | --- | --- |
-| Other computer occupations | 983 | 140,000 |
-| IT management | 288 | 137,935 |
-| Cybersecurity | 369 | 132,500 |
-| Software development | 2,998 | 128,980 |
-| ML and AI engineering | 667 | 125,250 |
-| Data engineering | 318 | 125,000 |
-| Data science | 82 | 125,000 |
-| Web and UX design | 123 | 120,000 |
-| IT support | 40 | 117,500 |
-| DevOps cloud | 475 | 110,000 |
-| QA and testing | 38 | 83,200 |
-| Data and business analysis | 182 | 60,000 |
+| Other computer occupations | 586 | 132,915 |
+| Cybersecurity | 199 | 131,670 |
+| IT management | 160 | 129,270 |
+| ML and AI engineering | 364 | 128,960 |
+| IT support | 23 | 125,500 |
+| Data science | 50 | 125,000 |
+| Software development | 1,681 | 125,000 |
+| Data engineering | 174 | 125,000 |
+| DevOps cloud | 265 | 110,000 |
+| Web and UX design | 73 | 104,000 |
+| QA and testing | 24 | 79,675 |
+| Data and business analysis | 100 | 61,200 |
 
-The overall median in the latest 12 months is **$156,000**. The data-analysis
+The overall median in the latest 12 months is **$142,023**. The data-analysis
 median is pulled down by a large share of non-US postings in that role; it
 illustrates how much country and source mix matter, and why role medians should
 be read together with their sample sizes.
 
-- **AI skills do not command a premium in this sample:** median salary for
-  postings mentioning an AI skill is **0.6% lower** than for those that do not.
-  This is a null result, not evidence that AI skills are worthless -- seniority,
-  company and role mix confound it.
+- **AI skills are associated with higher pay, not proven to cause it:** median
+  salary for postings mentioning an AI skill is **13.2% higher** than for those
+  that do not. Seniority, company and role mix confound this, so it is not a
+  causal premium.
 - **Official wages are higher than posting salaries** for several roles because
   OEWS covers all workers (including senior and management) while postings skew
   junior and startup. The two are not directly comparable.
@@ -387,7 +389,9 @@ coarse official codes can show.
 - **"Mexico is far behind in AI exposure."** Not established. The posting-based
   index is too thin in Mexico (2 identifiable postings) to compare; what is
   documented is a gap in employment scale and wages, not in exposure.
-- **"AI skills pay more."** Not in this sample; the measured premium is -0.6%.
+- **"AI skills pay more."** The data show a 13.2% higher median for AI-skill
+  postings, but this is an association confounded by role, seniority and
+  country; it is not a causal estimate.
 - **Precise country rankings from postings.** The panel is dominated by
   Hacker News and remote/English postings, and 58% of postings have no
   identifiable country.

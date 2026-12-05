@@ -26,18 +26,17 @@ observations in both years.
 
 | Role | 2025 median (USD) | YoY | Observations |
 | --- | ---: | ---: | ---: |
-| DevOps and cloud | 170,000 | +140.4% | 53 |
-| Other computer occupations | 165,000 | +22.0% | 122 |
-| Cybersecurity | 160,000 | +2.1% | 48 |
-| Software development | 143,520 | +1.6% | 375 |
-| ML and AI engineering | 140,000 | +5.3% | 68 |
-| Data engineering | 137,500 | +86.8% | 30 |
-| IT management | 91,520 | -4.4% | 59 |
+| DevOps and cloud | 170,000 | n/a | 31 |
+| Cybersecurity | 160,000 | +7.7% | 25 |
+| Other computer occupations | 160,000 | +18.3% | 68 |
+| Software development | 140,773 | +0.9% | 214 |
+| ML and AI engineering | 125,000 | -6.0% | 39 |
+| IT management | 87,360 | n/a | 30 |
 
 **Caution:** these are medians of a self-selected sample of postings that
-disclose pay. The large DevOps and data-engineering jumps come from small and
-changing samples, not from a measured market-wide raise. Software development
-(+1.6% on 375 observations) is the most reliable line.
+disclose pay. A YoY change is only published when both years have at least 20
+observations; "n/a" means the prior year was too small. Software development
+(+0.9% on 214 observations) is the most reliable line.
 
 ## 3. Role momentum: observed demand vs official outlook
 
@@ -95,5 +94,9 @@ not a missing computation.
   sources; the catalogue now has **24 sources**.
 - Added CES **average hourly earnings** series for Information and computer
   systems design.
+- Fixed a currency join fan-out that duplicated USD salary observations. The
+  salary fact now has 4,099 rows for 4,099 distinct postings (previously 7,295
+  rows). The latest-12-month median salary is $142,023 and the AI-skill salary
+  association is +13.2% (previously reported as -0.6%, which was an artifact).
 - The total posting panel grew, but the long-history forecasts still use Hacker
   News only for consistency.

@@ -31,9 +31,9 @@ than simulated.
   so this is an observation, not a market-wide growth rate.
 - **AI skills are spreading through postings.** Among distinct technology
   postings, the share mentioning at least one AI skill rose from **38.8% in 2024
-  to 53.0% in 2025** (+14.1 percentage points). The AI-skill salary premium is
-  essentially flat (-0.6%), so the evidence does not show a pay premium in this
-  sample.
+  to 53.0% in 2025** (+14.1 percentage points). Postings that mention an AI skill
+  also show a **13.2% higher** median explicit salary, but the association is
+  confounded (US, seniority and role mix), not a causal premium.
 - **Mexico's mapped technology employment is 558,414** (ENOE 2026 Q2, coarse
   SINCO mapping). The US-to-Mexico median wage ratio is 5.9x for software
   development and 3.2x for IT support, using official exchange rates.

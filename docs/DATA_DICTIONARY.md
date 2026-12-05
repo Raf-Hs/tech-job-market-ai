@@ -406,7 +406,7 @@ Distinct postings, companies, remote share and salary observations.
 
 **Purpose:** Salary fact  
 **Grain:** One row per posting with an explicit salary.  
-**Rows in this build:** 7,295
+**Rows in this build:** 4,099
 
 annual_salary_*_usd are converted with World Bank PA.NUS.FCRF. is_plausible flags midpoints between 5,000 and 1,500,000 USD.
 

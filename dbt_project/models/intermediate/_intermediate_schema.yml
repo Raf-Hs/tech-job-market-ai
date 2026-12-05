@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: int_fx_rates
+    description: One row per currency with the latest official exchange rate.
+    columns:
+      - name: currency
+        tests:
+          - not_null
+          - unique
+      - name: lcu_per_usd
+        tests:
+          - not_null
