@@ -56,6 +56,13 @@ def test_write_bronze_creates_snapshot_latest_and_manifest(bronze_dir):
     assert record["rows"] == 3
     assert record["sha256"] == result.sha256
 
+    dataset_manifest = json.loads(
+        (bronze_dir / "demo" / "items" / "_manifest.json").read_text(encoding="utf-8")
+    )
+    assert dataset_manifest["latest"]["batch_id"] == result.batch_id
+    assert dataset_manifest["latest"]["rows"] == 3
+    assert len(dataset_manifest["writes"]) == 1
+
 
 def test_second_write_moves_latest_but_keeps_history(bronze_dir):
     first = write_bronze(_frame(), "demo", "items", snapshot_date="2026-01-02")
@@ -66,6 +73,12 @@ def test_second_write_moves_latest_but_keeps_history(bronze_dir):
     latest = pd.read_parquet(bronze_dir / "demo" / "items" / "latest" / "part-000.parquet")
     assert len(latest) == 1  # the pointer now shows the new batch
     assert latest["_batch_id"].iloc[0] == second.batch_id
+
+    dataset_manifest = json.loads(
+        (bronze_dir / "demo" / "items" / "_manifest.json").read_text(encoding="utf-8")
+    )
+    assert dataset_manifest["latest"]["batch_id"] == second.batch_id
+    assert len(dataset_manifest["writes"]) == 2
 
     # The old snapshot is immutable and still on disk.
     old = pd.read_parquet(

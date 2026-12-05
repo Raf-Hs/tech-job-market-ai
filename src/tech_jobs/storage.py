@@ -100,6 +100,50 @@ def _atomic_parquet(df: pd.DataFrame, dest: Path) -> str:
     return h.hexdigest()
 
 
+def _write_json_atomic(path: Path, payload: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + f".{uuid.uuid4().hex[:8]}.tmp")
+    tmp.write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def _update_dataset_manifest(
+    result: WriteResult,
+    columns: list[str],
+    written_at: str,
+) -> None:
+    """Maintain data/bronze/<source>/<dataset>/_manifest.json.
+
+    The global ingestion manifest is append-only across sources; this
+    per-dataset file is the queryable "what is in latest" record used by
+    freshness checks and operators. History is capped to the last 20 writes.
+    """
+    settings = get_settings()
+    path = settings.bronze_dir / result.source / result.dataset / "_manifest.json"
+    previous: dict[str, Any] = {}
+    if path.exists():
+        try:
+            previous = json.loads(path.read_text(encoding="utf-8"))
+        except (json.JSONDecodeError, OSError):
+            previous = {}
+    entry = {
+        **result.as_dict(),
+        "event": "write",
+        "written_at": written_at,
+        "columns": columns,
+    }
+    writes = list(previous.get("writes", []))[-19:] + [entry]
+    _write_json_atomic(
+        path,
+        {
+            "source": result.source,
+            "dataset": result.dataset,
+            "latest": entry,
+            "writes": writes,
+        },
+    )
+
+
 def write_bronze(
     df: pd.DataFrame,
     source: str,
@@ -139,14 +183,16 @@ def write_bronze(
         shutil.copy2(dest, latest_tmp)
         os.replace(latest_tmp, latest_dir / "part-000.parquet")
     result = WriteResult(source, dataset, str(dest), int(len(frame)), digest, snap, batch_id)
+    written_at = utc_iso()
     append_manifest(
         {
             **result.as_dict(),
             "event": "write",
-            "written_at": utc_iso(),
+            "written_at": written_at,
             "columns": list(frame.columns),
         }
     )
+    _update_dataset_manifest(result, list(frame.columns), written_at)
     LOG.info("Bronze write %s/%s rows=%s sha=%s", source, dataset, len(frame), digest[:12])
     return result
 
