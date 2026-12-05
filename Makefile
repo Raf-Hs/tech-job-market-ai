@@ -3,7 +3,7 @@ PYTHON ?= python
 DBT ?= $(PYTHON) -m dbt.cli.main
 DBT_FLAGS = --project-dir dbt_project --profiles-dir dbt_project
 
-.PHONY: help install ingest dbt exports dashboard test test-unit docs all clean
+.PHONY: help install ingest dbt exports dashboard test test-unit docs freshness all clean
 
 help:
 	@echo "install   create the environment and install dependencies"
@@ -39,6 +39,9 @@ test-unit:
 
 docs:
 	$(PYTHON) scripts/generate_docs.py
+
+freshness:
+	$(PYTHON) scripts/check_freshness.py
 
 all: ingest dbt exports
 
