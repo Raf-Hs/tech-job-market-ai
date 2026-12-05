@@ -165,14 +165,21 @@ def bronze_glob(source: str, dataset: str) -> str:
 
 
 def read_bronze(source: str, dataset: str, columns: list[str] | None = None) -> pd.DataFrame:
-    pattern = bronze_glob(source, dataset)
-    try:
-        return pd.read_parquet(pattern, columns=columns)
-    except FileNotFoundError:
+    """Read the current Bronze snapshot for a dataset.
+
+    Prefers the ``latest`` pointer (one file) so historical snapshots are not
+    double counted. Falls back to every parquet file when no pointer exists
+    (for example, partitioned writes). Globs are expanded with pathlib because
+    pandas cannot expand ``**`` on Windows without fsspec.
+    """
+    settings = get_settings()
+    root = settings.bronze_dir / source / dataset
+    latest = sorted((root / "latest").glob("*.parquet"))
+    files = latest or sorted(root.glob("**/*.parquet"))
+    if not files:
         return pd.DataFrame(columns=columns or [])
-    except Exception as exc:
-        LOG.warning("Could not read bronze %s/%s: %s", source, dataset, exc)
-        return pd.DataFrame(columns=columns or [])
+    frames = [pd.read_parquet(path, columns=columns) for path in files]
+    return pd.concat(frames, ignore_index=True)
 
 
 def latest_snapshot(source: str, dataset: str) -> str | None:
