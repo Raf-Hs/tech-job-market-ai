@@ -129,7 +129,6 @@ def ols(y, X, names: list[str] | None = None) -> OlsResult:
     beta = xtx_inv @ design.T @ y
     residuals = y - design @ beta
     dof = n - design.shape[1]
-    sigma2 = float(residuals @ residuals) / dof
     r_squared = 1 - float(residuals @ residuals) / float(((y - y.mean()) ** 2).sum())
     adj_r_squared = 1 - (1 - r_squared) * (n - 1) / dof
 
