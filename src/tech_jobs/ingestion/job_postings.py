@@ -279,7 +279,125 @@ def run_remoteok(force: bool = False) -> list[WriteResult]:
         return writes
 
 
+def run_jobicy(force: bool = False) -> list[WriteResult]:
+    del force
+    settings = get_settings()
+    with source_run("jobicy", ["postings", "posting_skills"]) as rec:
+        client = HttpClient()
+        raw = client.get_json(
+            "https://jobicy.com/api/v2/remote-jobs",
+            params={"count": settings.jobicy_count},
+        )
+        jobs = raw.get("jobs", [])
+        require(len(jobs) >= 20, f"Jobicy returned only {len(jobs)} jobs")
+        client.save_raw_json(raw, settings.raw_dir / "jobicy" / "jobs.json")
+        rows = []
+        for job in jobs:
+            salary_text = ""
+            if job.get("salaryMin") or job.get("salaryMax"):
+                salary_text = (
+                    f"{job.get('salaryCurrency') or 'USD'} "
+                    f"{job.get('salaryMin') or 0} - {job.get('salaryMax') or 0} "
+                    f"per {job.get('salaryPeriod') or 'year'}"
+                )
+            industries = job.get("jobIndustry") or []
+            job_types = job.get("jobType") or []
+            rows.append(
+                _normalise(
+                    source="jobicy",
+                    posting_id=str(job.get("id")),
+                    title=job.get("jobTitle"),
+                    company=job.get("companyName"),
+                    location=job.get("jobGeo"),
+                    description=job.get("jobDescription"),
+                    tags=list(industries) + list(job_types),
+                    url=job.get("url"),
+                    posted=job.get("pubDate"),
+                    category=", ".join(str(i) for i in industries),
+                    job_type=", ".join(str(t) for t in job_types),
+                    default_currency="USD",
+                    salary_text=salary_text,
+                )
+            )
+        postings, skills = _finish(pd.DataFrame(rows))
+        writes = [
+            write_bronze(postings, "jobicy", "postings",
+                         source_url="https://jobicy.com/api/v2/remote-jobs",
+                         key_cols=["posting_id"]),
+            write_bronze(skills, "jobicy", "posting_skills",
+                         source_url="https://jobicy.com/api/v2/remote-jobs",
+                         key_cols=["posting_id", "skill_id"]),
+        ]
+        rec.add_rows(sum(w.rows for w in writes))
+        return writes
+
+
+def run_himalayas(force: bool = False) -> list[WriteResult]:
+    del force
+    settings = get_settings()
+    with source_run("himalayas", ["postings", "posting_skills"]) as rec:
+        client = HttpClient()
+        jobs: list[dict[str, Any]] = []
+        pages: list[dict[str, Any]] = []
+        cursor = None
+        for _ in range(settings.himalayas_pages):
+            params: dict[str, Any] = {"limit": settings.himalayas_limit}
+            if cursor:
+                params["cursor"] = cursor
+            payload = client.get_json("https://himalayas.app/jobs/api", params=params)
+            pages.append(payload)
+            page_jobs = payload.get("jobs", [])
+            jobs.extend(page_jobs)
+            cursor = payload.get("nextCursor")
+            if not page_jobs or not cursor:
+                break
+            time.sleep(0.2)
+        require(len(jobs) >= 20, f"Himalayas returned only {len(jobs)} jobs")
+        client.save_raw_json({"pages": pages}, settings.raw_dir / "himalayas" / "jobs.json")
+        rows = []
+        for job in jobs:
+            salary_text = ""
+            if job.get("minSalary") or job.get("maxSalary"):
+                salary_text = (
+                    f"{job.get('currency') or 'USD'} "
+                    f"{job.get('minSalary') or 0} - {job.get('maxSalary') or 0} "
+                    f"per {job.get('salaryPeriod') or 'year'}"
+                )
+            locations = job.get("locationRestrictions") or []
+            categories = job.get("categories") or []
+            rows.append(
+                _normalise(
+                    source="himalayas",
+                    posting_id=str(job.get("guid")),
+                    title=job.get("title"),
+                    company=job.get("companyName"),
+                    location=", ".join(str(location) for location in locations),
+                    description=job.get("description") or job.get("excerpt"),
+                    tags=categories,
+                    url=job.get("applicationLink"),
+                    posted=job.get("pubDate"),
+                    category=", ".join(str(c) for c in categories),
+                    job_type=job.get("employmentType"),
+                    default_currency="USD",
+                    salary_text=salary_text,
+                )
+            )
+        postings, skills = _finish(pd.DataFrame(rows))
+        writes = [
+            write_bronze(postings, "himalayas", "postings",
+                         source_url="https://himalayas.app/jobs/api",
+                         key_cols=["posting_id"]),
+            write_bronze(skills, "himalayas", "posting_skills",
+                         source_url="https://himalayas.app/jobs/api",
+                         key_cols=["posting_id", "skill_id"]),
+        ]
+        rec.add_rows(sum(w.rows for w in writes))
+        return writes
+
+
 if __name__ == "__main__":  # pragma: no cover
     run_remotive()
     run_arbeitnow()
     run_remoteok()
+    run_jobicy()
+    run_himalayas()

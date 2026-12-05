@@ -7,6 +7,10 @@ with unioned as (
     union all by name
     select * from {{ source('bronze', 'remoteok_postings') }}
     union all by name
+    select * from {{ source('bronze', 'jobicy_postings') }}
+    union all by name
+    select * from {{ source('bronze', 'himalayas_postings') }}
+    union all by name
     select * from {{ source('bronze', 'hackernews_postings') }}
 )
 select

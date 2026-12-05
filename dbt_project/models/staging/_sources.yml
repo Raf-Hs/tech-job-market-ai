@@ -87,6 +87,18 @@ sources:
       - name: remoteok_posting_skills
         meta:
           external_location: "read_parquet('data/bronze/remoteok/posting_skills/latest/*.parquet')"
+      - name: jobicy_postings
+        meta:
+          external_location: "read_parquet('data/bronze/jobicy/postings/latest/*.parquet')"
+      - name: jobicy_posting_skills
+        meta:
+          external_location: "read_parquet('data/bronze/jobicy/posting_skills/latest/*.parquet')"
+      - name: himalayas_postings
+        meta:
+          external_location: "read_parquet('data/bronze/himalayas/postings/latest/*.parquet')"
+      - name: himalayas_posting_skills
+        meta:
+          external_location: "read_parquet('data/bronze/himalayas/posting_skills/latest/*.parquet')"
       - name: hackernews_postings
         meta:
           external_location: "read_parquet('data/bronze/hackernews/postings/latest/*.parquet')"

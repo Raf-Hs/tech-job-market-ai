@@ -51,6 +51,9 @@ class Settings:
     hn_request_sleep_seconds: float
     remotive_limit: int
     arbeitnow_pages: int
+    jobicy_count: int
+    himalayas_limit: int
+    himalayas_pages: int
     workbank_start_year: int
     workbank_end_year: int
     request_timeout_seconds: int
@@ -103,6 +106,9 @@ def get_settings() -> Settings:
         hn_request_sleep_seconds=float(ing.get("hn_request_sleep_seconds", 0.15)),
         remotive_limit=int(ing.get("remotive_limit", 2000)),
         arbeitnow_pages=int(ing.get("arbeitnow_pages", 8)),
+        jobicy_count=int(os.environ.get("JOBICY_COUNT", ing.get("jobicy_count", 100))),
+        himalayas_limit=int(os.environ.get("HIMALAYAS_LIMIT", ing.get("himalayas_limit", 20))),
+        himalayas_pages=int(os.environ.get("HIMALAYAS_PAGES", ing.get("himalayas_pages", 5))),
         workbank_start_year=int(ing.get("workbank_start_year", 2010)),
         workbank_end_year=int(ing.get("workbank_end_year", 2025)),
         request_timeout_seconds=int(ing.get("request_timeout_seconds", 90)),

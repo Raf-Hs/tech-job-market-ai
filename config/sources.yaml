@@ -124,6 +124,30 @@ sources:
     limitations: Small recent window; remote-only; tech-heavy; salary fields are self-reported and often missing.
     used_for: Current remote demand, salary observations.
     status: validated
+  - id: jobicy
+    name: Jobicy remote jobs API
+    owner: Jobicy
+    url: https://jobicy.com/api/v2/remote-jobs
+    method: Public JSON feed of remote jobs with industry, level, location and optional salary fields.
+    source_type: job_posting_observation
+    frequency: Continuous (snapshot taken per run)
+    availability: Public, no key; the provider documents rate limits and a migration to a newer endpoint.
+    license: Jobicy terms; third-party postings.
+    limitations: Remote-only; current snapshot; salary fields are optional; industry tags are provider-assigned.
+    used_for: Additional remote posting coverage, role and skill demand, salary observations.
+    status: validated
+  - id: himalayas
+    name: Himalayas remote jobs API
+    owner: Himalayas
+    url: https://himalayas.app/jobs/api
+    method: Public JSON feed with cursor pagination, location restrictions, categories and optional salary fields.
+    source_type: job_posting_observation
+    frequency: Continuous (snapshot taken per run)
+    availability: Public, no key.
+    license: Himalayas terms; third-party postings.
+    limitations: Remote-only; current snapshot; location restrictions list eligible countries rather than a single office; salary often missing.
+    used_for: Additional remote posting coverage, country eligibility, role and skill demand.
+    status: validated
   - id: hackernews_whoishiring
     name: Hacker News "Who is hiring?" threads
     owner: Hacker News / Y Combinator; Algolia search API

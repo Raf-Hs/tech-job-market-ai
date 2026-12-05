@@ -2,7 +2,7 @@
 
 > Generated from `config/sources.yaml` by `scripts/generate_docs.py`. Do not edit by hand.
 
-Catalogued sources: **22** (13 validated, 1 validated with limits, 5 inaccessible, 3 deliberately not used).
+Catalogued sources: **24** (15 validated, 1 validated with limits, 5 inaccessible, 3 deliberately not used).
 
 Status definitions:
 
@@ -27,6 +27,8 @@ No source is marked as used unless its data is present in `data/bronze` and trac
 | `remotive` | Remotive | Job posting observation | `validated` |
 | `arbeitnow` | Arbeitnow | Job posting observation | `validated` |
 | `remoteok` | Remote OK | Job posting observation | `validated` |
+| `jobicy` | Jobicy | Job posting observation | `validated` |
+| `himalayas` | Himalayas | Job posting observation | `validated` |
 | `hackernews_whoishiring` | Hacker News / Y Combinator; Algolia search API | Job posting observation | `validated` |
 | `worldbank` | World Bank | Macro statistics | `validated` |
 | `ilostat` | International Labour Organization | Official statistics | `validated_with_limits` |
@@ -170,6 +172,32 @@ No source is marked as used unless its data is present in `data/bronze` and trac
 - **Licensing restrictions:** Remote OK terms; third-party postings.
 - **Limitations:** Small recent window; remote-only; tech-heavy; salary fields are self-reported and often missing.
 - **Used for:** Current remote demand, salary observations.
+- **Status in this build:** `validated`
+
+### Jobicy remote jobs API (`jobicy`)
+
+- **Data owner:** Jobicy
+- **Source URL:** <https://jobicy.com/api/v2/remote-jobs>
+- **Collection method:** Public JSON feed of remote jobs with industry, level, location and optional salary fields.
+- **Source type:** Job posting observation
+- **Update frequency:** Continuous (snapshot taken per run)
+- **Data availability:** Public, no key; the provider documents rate limits and a migration to a newer endpoint.
+- **Licensing restrictions:** Jobicy terms; third-party postings.
+- **Limitations:** Remote-only; current snapshot; salary fields are optional; industry tags are provider-assigned.
+- **Used for:** Additional remote posting coverage, role and skill demand, salary observations.
+- **Status in this build:** `validated`
+
+### Himalayas remote jobs API (`himalayas`)
+
+- **Data owner:** Himalayas
+- **Source URL:** <https://himalayas.app/jobs/api>
+- **Collection method:** Public JSON feed with cursor pagination, location restrictions, categories and optional salary fields.
+- **Source type:** Job posting observation
+- **Update frequency:** Continuous (snapshot taken per run)
+- **Data availability:** Public, no key.
+- **Licensing restrictions:** Himalayas terms; third-party postings.
+- **Limitations:** Remote-only; current snapshot; location restrictions list eligible countries rather than a single office; salary often missing.
+- **Used for:** Additional remote posting coverage, country eligibility, role and skill demand.
 - **Status in this build:** `validated`
 
 ### Hacker News "Who is hiring?" threads (`hackernews_whoishiring`)

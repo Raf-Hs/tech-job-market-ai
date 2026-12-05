@@ -2,7 +2,7 @@
 
 > Generated from the live DuckDB Gold schema by `scripts/generate_docs.py`. Do not edit by hand.
 
-Warehouse: `data/warehouse/tech_jobs.duckdb` (built 2026-12-04).
+Warehouse: `data/warehouse/tech_jobs.duckdb` (built 2026-12-05).
 
 Schemas:
 
@@ -43,7 +43,7 @@ US and MX are the primary markets. Macro columns are the latest World Bank year.
 
 **Purpose:** Data source dimension  
 **Grain:** One row per catalogued source.  
-**Rows in this build:** 22
+**Rows in this build:** 24
 
 Generated from config/sources.yaml.
 
@@ -276,7 +276,7 @@ Felten AIOE industry exposure and its percentile.
 
 **Purpose:** Posting fact  
 **Grain:** One row per distinct posting.  
-**Rows in this build:** 51,107
+**Rows in this build:** 51,307
 
 Atomic posting grain behind the role and skill demand facts. source_key maps to dim_data_source; salary fields are annualised but not yet converted.
 
@@ -307,7 +307,7 @@ Atomic posting grain behind the role and skill demand facts. source_key maps to 
 
 **Purpose:** Labour market fact  
 **Grain:** One row per BLS series and month.  
-**Rows in this build:** 1,282
+**Rows in this build:** 1,567
 
 CES employment and JOLTS openings, hires, quits and layoffs for the Information sector and comparison series.
 
@@ -383,7 +383,7 @@ Official OEWS 2025 and BLS 2025-2035 projections.
 
 **Purpose:** Role demand fact  
 **Grain:** One row per date, country and role.  
-**Rows in this build:** 4,090
+**Rows in this build:** 4,097
 
 Distinct postings, companies, remote share and salary observations.
 
@@ -406,7 +406,7 @@ Distinct postings, companies, remote share and salary observations.
 
 **Purpose:** Salary fact  
 **Grain:** One row per posting with an explicit salary.  
-**Rows in this build:** 7,248
+**Rows in this build:** 7,295
 
 annual_salary_*_usd are converted with World Bank PA.NUS.FCRF. is_plausible flags midpoints between 5,000 and 1,500,000 USD.
 
@@ -436,7 +436,7 @@ annual_salary_*_usd are converted with World Bank PA.NUS.FCRF. is_plausible flag
 
 **Purpose:** Skill demand fact  
 **Grain:** One row per date, country, role and skill.  
-**Rows in this build:** 50,876
+**Rows in this build:** 50,992
 
 postings_with_skill is a distinct posting count; posting_penetration divides by total postings for the same grain.
 
@@ -513,7 +513,7 @@ Postings, salaries, macro context, occupational structure and posting-weighted A
 
 **Purpose:** Data quality mart  
 **Grain:** One row per dataset and check.  
-**Rows in this build:** 24
+**Rows in this build:** 29
 
 Row counts, duplicate keys, null keys, freshness and coverage. status is pass, warn, fail or info.
 
@@ -605,7 +605,7 @@ Employment, wage ratios and exposure. Mexico SINCO mapping is coarse.
 
 **Purpose:** Posting trend mart  
 **Grain:** One row per country, role and month.  
-**Rows in this build:** 4,090
+**Rows in this build:** 4,097
 
 Postings, 3-month average, YoY growth and country tech share.
 
@@ -669,7 +669,7 @@ Blended exposure, automation, augmentation, salary and posting demand. Exposure 
 
 **Purpose:** Salary benchmark mart  
 **Grain:** One row per role, country, source, currency and year.  
-**Rows in this build:** 532
+**Rows in this build:** 549
 
 Median and IQR in local currency and USD; plausible observations only.
 
@@ -692,7 +692,7 @@ Median and IQR in local currency and USD; plausible observations only.
 
 **Purpose:** Skill trend mart  
 **Grain:** One row per country, skill and month.  
-**Rows in this build:** 18,232
+**Rows in this build:** 18,265
 
 Posting counts, penetration, 3-month average, YoY growth and monthly rank.
 

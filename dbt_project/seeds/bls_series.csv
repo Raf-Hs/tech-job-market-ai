@@ -8,3 +8,5 @@ JTS510000000000000HIL,Information sector hires,hires,thousands,51,Information,mo
 JTS510000000000000LDR,Information sector layoffs and discharges rate,layoffs_discharges_rate,percent,51,Information,monthly,seasonally adjusted,JOLTS
 JTS510000000000000QUL,Information sector quits rate,quits_rate,percent,51,Information,monthly,seasonally adjusted,JOLTS
 LNS14000000,Unemployment rate,unemployment_rate,percent,00,All industries,monthly,seasonally adjusted,CPS
+CES5000000003,Information sector average hourly earnings,wages,USD per hour,51,Information,monthly,seasonally adjusted,CES
+CES6054150003,Computer systems design average hourly earnings,wages,USD per hour,5415,Computer systems design and related services,monthly,seasonally adjusted,CES

@@ -33,6 +33,8 @@ ADAPTERS: dict[str, Callable[..., list[WriteResult]]] = {
     "remotive": job_postings.run_remotive,
     "arbeitnow": job_postings.run_arbeitnow,
     "remoteok": job_postings.run_remoteok,
+    "jobicy": job_postings.run_jobicy,
+    "himalayas": job_postings.run_himalayas,
     "hackernews_whoishiring": hackernews.run,
     "worldbank": worldbank.run,
     "ilostat": ilostat.run,
@@ -54,6 +56,8 @@ DEFAULT_ORDER = [
     "remotive",
     "arbeitnow",
     "remoteok",
+    "jobicy",
+    "himalayas",
     "hackernews_whoishiring",
 ]
 

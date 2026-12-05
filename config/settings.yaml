@@ -26,6 +26,9 @@ ingestion:
   hn_request_sleep_seconds: 0.15
   remotive_limit: 2000
   arbeitnow_pages: 8
+  jobicy_count: 100
+  himalayas_limit: 20
+  himalayas_pages: 5
   workbank_start_year: 2010
   workbank_end_year: 2025
 
