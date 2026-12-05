@@ -25,6 +25,9 @@ semantic versioning.
 - Dashboard snapshot/quality status and CSV downloads.
 - Architecture decision records, Makefile, CONTRIBUTING and CHANGELOG.
 - Unit tests for storage atomicity, freshness and the ingestion registry.
+- Exposure-vs-outcomes analysis with bootstrap intervals, OLS robust standard
+  errors and explicit confounders (`scripts/run_exposure_analysis.py`).
+- Statistical helpers in `src/tech_jobs/stats.py` with unit tests.
 - Skill intelligence marts: skill co-occurrence (support, confidence, lift),
   skill-salary associations with sample thresholds, and a skill-role penetration
   matrix, with dashboard views.

@@ -594,6 +594,43 @@ Headline metrics used by the dashboard and the executive report. Every row carri
 | `unit` | `VARCHAR` |
 | `description` | `VARCHAR` |
 
+### `mart_exposure_outcomes`
+
+**Purpose:** Gold table  
+**Grain:** n/a  
+**Rows in this build:** 14
+
+| column | type |
+| --- | --- |
+| `analysis_id` | `VARCHAR` |
+| `outcome` | `VARCHAR` |
+| `predictor` | `VARCHAR` |
+| `method` | `VARCHAR` |
+| `n` | `BIGINT` |
+| `estimate` | `DOUBLE` |
+| `ci_low` | `DOUBLE` |
+| `ci_high` | `DOUBLE` |
+| `notes` | `VARCHAR` |
+
+### `mart_exposure_outcomes_ols`
+
+**Purpose:** Gold table  
+**Grain:** n/a  
+**Rows in this build:** 11
+
+| column | type |
+| --- | --- |
+| `model_id` | `VARCHAR` |
+| `model_description` | `VARCHAR` |
+| `term` | `VARCHAR` |
+| `estimate` | `DOUBLE` |
+| `std_error` | `DOUBLE` |
+| `ci_low` | `DOUBLE` |
+| `ci_high` | `DOUBLE` |
+| `n` | `BIGINT` |
+| `r_squared` | `DOUBLE` |
+| `adj_r_squared` | `DOUBLE` |
+
 ### `mart_industry_wage_index`
 
 **Purpose:** Industry wage index mart  
