@@ -110,6 +110,14 @@ TABLE_META = {
                                           "One row per country and skill (>= 10 postings).",
                                           "Location quotient of skill share versus the global share in "
                                           "the latest 12 months of postings."),
+    "mart_skill_cooccurrence": ("Skill co-occurrence mart", "One row per unordered skill pair (>= 20 postings).",
+                                "Support, directional confidence and lift. Lift > 1 means the pair appears "
+                                "together more than independence predicts; this is association, not causation."),
+    "mart_skill_salary": ("Skill salary mart", "One row per skill (>= 20 salary observations).",
+                          "Median, p25 and p75 explicit salary in USD and the premium versus all salary "
+                          "postings. Samples overlap and are not adjusted for role, seniority or country."),
+    "mart_skill_role_matrix": ("Skill-role matrix mart", "One row per role and skill (>= 10 postings).",
+                               "Skill penetration within a role and the skill's rank in that role."),
     "mart_posting_forecast": ("Posting forecast mart", "One row per series and month (history + 12-month forecast).",
                               "Produced by scripts/run_forecasts.py, not dbt. Methods are backtested against "
                               "a naive baseline; intervals are approximate 95% bands."),

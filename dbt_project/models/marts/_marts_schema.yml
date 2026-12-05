@@ -156,3 +156,43 @@ models:
       - name: skill_key
         tests:
           - not_null
+  - name: mart_skill_cooccurrence
+    columns:
+      - name: skill_a
+        tests:
+          - not_null
+      - name: skill_b
+        tests:
+          - not_null
+      - name: support
+        tests:
+          - between_bounds:
+              lower: 0
+              upper: 1
+      - name: confidence_a_to_b
+        tests:
+          - between_bounds:
+              lower: 0
+              upper: 1
+      - name: lift
+        tests:
+          - not_null
+  - name: mart_skill_salary
+    columns:
+      - name: skill_id
+        tests:
+          - not_null
+          - unique
+      - name: median_salary_usd
+        tests:
+          - not_null
+  - name: mart_skill_role_matrix
+    columns:
+      - name: skill_id
+        tests:
+          - not_null
+      - name: penetration
+        tests:
+          - between_bounds:
+              lower: 0
+              upper: 1

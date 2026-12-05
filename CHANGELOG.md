@@ -25,6 +25,9 @@ semantic versioning.
 - Dashboard snapshot/quality status and CSV downloads.
 - Architecture decision records, Makefile, CONTRIBUTING and CHANGELOG.
 - Unit tests for storage atomicity, freshness and the ingestion registry.
+- Skill intelligence marts: skill co-occurrence (support, confidence, lift),
+  skill-salary associations with sample thresholds, and a skill-role penetration
+  matrix, with dashboard views.
 - CI now runs the full dbt graph with empty sources (`dbt build --empty`) and the
   dashboard smoke test; ruff is blocking. Empty-source schemas are exported from
   real Bronze metadata, so no data is fabricated or committed.

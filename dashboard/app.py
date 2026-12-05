@@ -158,6 +158,9 @@ def main() -> None:
     industry_exposure = get_data("fct_industry_ai_exposure")
     country_occupation = get_data("fct_country_occupation")
     ai_adoption = get_data("mart_ai_skill_adoption")
+    skill_pairs = get_data("mart_skill_cooccurrence")
+    skill_salary = get_data("mart_skill_salary")
+    skill_matrix = get_data("mart_skill_role_matrix")
     forecasts = get_data("mart_posting_forecast", optional=True)
     momentum = get_data("mart_role_momentum")
     wage_index = get_data("mart_industry_wage_index")
@@ -403,6 +406,84 @@ def main() -> None:
                 )
                 fig.update_layout(margin=dict(l=10, r=10, t=50, b=10), coloraxis_showscale=False)
                 st.plotly_chart(fig, width='stretch')
+
+        st.subheader("Skill penetration by role")
+        if not skill_matrix.empty:
+            matrix = skill_matrix
+            if selected_skills:
+                matrix = matrix[matrix["skill_id"].isin(selected_skills)]
+            else:
+                top_ids = (matrix.groupby("skill_id")["postings_with_skill"].sum()
+                           .sort_values(ascending=False).head(12).index)
+                matrix = matrix[matrix["skill_id"].isin(top_ids)]
+            if not matrix.empty:
+                pivot = matrix.pivot_table(index="role_name", columns="skill_name",
+                                           values="penetration", aggfunc="max")
+                fig = go.Figure(go.Heatmap(
+                    z=pivot.to_numpy(),
+                    x=pivot.columns.tolist(),
+                    y=pivot.index.tolist(),
+                    colorscale="Blues",
+                    colorbar=dict(title="Share of role postings"),
+                    hovertemplate="%{y}<br>%{x}: %{z:.1%}<extra></extra>",
+                ))
+                fig.update_layout(title="How often each skill appears within a role",
+                                  margin=dict(l=10, r=10, t=50, b=10),
+                                  height=520)
+                st.plotly_chart(fig, width='stretch')
+
+        st.subheader("Skill combinations")
+        if not skill_pairs.empty:
+            pairs = skill_pairs
+            if selected_skills:
+                pairs = pairs[
+                    pairs["skill_a"].isin(selected_skills) | pairs["skill_b"].isin(selected_skills)
+                ]
+            pairs = pairs[pairs["support"] >= 0.005].sort_values("lift", ascending=False).head(15)
+            if not pairs.empty:
+                fig = px.bar(
+                    pairs.sort_values("lift"), x="lift", y=pairs.sort_values("lift").apply(
+                        lambda row: f"{row['skill_a_name']} + {row['skill_b_name']}", axis=1),
+                    orientation="h", title="Pairs that co-occur more than independence predicts",
+                    color="lift", color_continuous_scale="Teal",
+                    hover_data={"n_pairs": True, "support": ":.2%"},
+                )
+                fig.update_layout(margin=dict(l=10, r=10, t=50, b=10), coloraxis_showscale=False,
+                                  yaxis_title="")
+                st.plotly_chart(fig, width='stretch')
+                st.caption(
+                    "Lift = observed pair share / (share A x share B). Minimum 20 postings "
+                    "and 0.5% support. Association, not causation."
+                )
+
+        st.subheader("Skill and salary associations")
+        if not skill_salary.empty:
+            salary_skills = skill_salary
+            if selected_skills:
+                salary_skills = salary_skills[salary_skills["skill_id"].isin(selected_skills)]
+            salary_skills = salary_skills.sort_values("median_salary_usd", ascending=False)
+            if not salary_skills.empty:
+                fig = px.bar(
+                    salary_skills, x="skill_name", y="median_salary_usd",
+                    color="is_reliable", color_discrete_sequence=PALETTE,
+                    error_y=salary_skills["p75_salary_usd"] - salary_skills["median_salary_usd"],
+                    error_y_minus=salary_skills["median_salary_usd"] - salary_skills["p25_salary_usd"],
+                    title="Median explicit salary for postings mentioning each skill (USD)",
+                )
+                fig.update_layout(margin=dict(l=10, r=10, t=50, b=10), xaxis_tickangle=-35,
+                                  yaxis_title="USD per year", legend_title_text=">= 50 obs")
+                st.plotly_chart(fig, width='stretch')
+            st.caption(
+                "Descriptive only: samples overlap, and medians are not adjusted for role, "
+                "seniority or country. Error bars are the interquartile range."
+            )
+            with st.expander("All skills with at least 20 salary observations"):
+                st.dataframe(
+                    skill_salary[["skill_name", "category", "n_observations",
+                                  "median_salary_usd", "premium_vs_all", "is_reliable"]]
+                    .sort_values("median_salary_usd", ascending=False),
+                    width='stretch', hide_index=True,
+                )
 
         st.subheader("AI skill adoption")
         if not ai_adoption.empty:

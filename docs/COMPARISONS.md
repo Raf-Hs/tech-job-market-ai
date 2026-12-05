@@ -88,7 +88,48 @@ Mexico cannot be compared at skill level with this posting sample; its
 conclusions rely on ENOE and ILOSTAT instead. This is a documented limitation,
 not a missing computation.
 
-## 5. What changed in the data
+## 5. Skill intelligence
+
+`mart_skill_cooccurrence`, `mart_skill_salary` and `mart_skill_role_matrix`.
+
+### Skill combinations (lift, >= 20 postings, >= 1% support)
+
+| Pair | Postings | Lift |
+| --- | ---: | ---: |
+| Azure + Google Cloud | 436 | 5.80 |
+| Machine learning + PyTorch | 488 | 4.70 |
+| Java + Scala | 439 | 4.37 |
+| CI/CD + Git | 962 | 4.27 |
+| Machine learning + NLP | 491 | 4.10 |
+| Docker + Terraform | 882 | 3.99 |
+| AI agents + AI mention | 1,133 | 3.91 |
+| Deep learning + Machine learning | 657 | 3.88 |
+| Kafka + Kubernetes | 606 | 3.87 |
+| LLMs + AI mention | 1,394 | 3.66 |
+| Docker + Kubernetes | 1,553 | 3.49 |
+| JavaScript + Node.js | 2,715 | 3.45 |
+
+The pairs are coherent technology stacks: cloud multi-provider, Python ML tooling,
+JVM data engineering, container orchestration and the modern AI toolchain. The
+most frequent pair is React + TypeScript (5,932 postings, lift 2.0), which is
+volume rather than surprise.
+
+### Skill and salary associations (>= 50 observations)
+
+| Higher median | USD | Lower median | USD |
+| --- | ---: | --- | ---: |
+| Deep learning | 242,097 | Test automation | 50,000 |
+| PyTorch | 176,500 | Snowflake | 83,600 |
+| Apache Spark | 164,749 | Linux | 93,412 |
+| AI agents | 155,000 | Azure | 98,753 |
+| LLMs | 150,000 | Security engineering | 104,000 |
+
+These are **not returns to learning a skill**. A posting mentions many skills, the
+samples overlap, and medians are unadjusted for role, seniority and country. The
+low Snowflake and Azure medians, for example, likely reflect European and
+non-US postings rather than the value of those skills.
+
+## 6. What changed in the data
 
 - Added **Jobicy** (100 postings) and **Himalayas** (100 postings) as posting
   sources; the catalogue now has **24 sources**.

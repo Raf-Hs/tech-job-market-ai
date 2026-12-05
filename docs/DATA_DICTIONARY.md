@@ -791,6 +791,77 @@ Median, p25 and p75 explicit salary in USD with year-over-year change. Small sam
 | `prior_observations` | `BIGINT` |
 | `yoy_change` | `DOUBLE` |
 
+### `mart_skill_cooccurrence`
+
+**Purpose:** Skill co-occurrence mart  
+**Grain:** One row per unordered skill pair (>= 20 postings).  
+**Rows in this build:** 1,391
+
+Support, directional confidence and lift. Lift > 1 means the pair appears together more than independence predicts; this is association, not causation.
+
+| column | type |
+| --- | --- |
+| `skill_a` | `VARCHAR` |
+| `skill_a_name` | `VARCHAR` |
+| `skill_a_category` | `VARCHAR` |
+| `skill_a_is_ai` | `BOOLEAN` |
+| `skill_b` | `VARCHAR` |
+| `skill_b_name` | `VARCHAR` |
+| `skill_b_category` | `VARCHAR` |
+| `skill_b_is_ai` | `BOOLEAN` |
+| `n_pairs` | `BIGINT` |
+| `n_postings_a` | `BIGINT` |
+| `n_postings_b` | `BIGINT` |
+| `total_postings` | `BIGINT` |
+| `support` | `DOUBLE` |
+| `confidence_a_to_b` | `DOUBLE` |
+| `confidence_b_to_a` | `DOUBLE` |
+| `lift` | `DOUBLE` |
+
+### `mart_skill_role_matrix`
+
+**Purpose:** Skill-role matrix mart  
+**Grain:** One row per role and skill (>= 10 postings).  
+**Rows in this build:** 560
+
+Skill penetration within a role and the skill's rank in that role.
+
+| column | type |
+| --- | --- |
+| `role_id` | `VARCHAR` |
+| `role_name` | `VARCHAR` |
+| `skill_id` | `VARCHAR` |
+| `skill_name` | `VARCHAR` |
+| `category` | `VARCHAR` |
+| `is_ai_related` | `BOOLEAN` |
+| `postings_with_skill` | `BIGINT` |
+| `role_postings` | `BIGINT` |
+| `penetration` | `DOUBLE` |
+| `skill_rank_in_role` | `BIGINT` |
+
+### `mart_skill_salary`
+
+**Purpose:** Skill salary mart  
+**Grain:** One row per skill (>= 20 salary observations).  
+**Rows in this build:** 55
+
+Median, p25 and p75 explicit salary in USD and the premium versus all salary postings. Samples overlap and are not adjusted for role, seniority or country.
+
+| column | type |
+| --- | --- |
+| `skill_id` | `VARCHAR` |
+| `skill_name` | `VARCHAR` |
+| `category` | `VARCHAR` |
+| `analysis_group` | `VARCHAR` |
+| `is_ai_related` | `BOOLEAN` |
+| `n_observations` | `BIGINT` |
+| `median_salary_usd` | `DOUBLE` |
+| `p25_salary_usd` | `DOUBLE` |
+| `p75_salary_usd` | `DOUBLE` |
+| `overall_median_salary_usd` | `DOUBLE` |
+| `premium_vs_all` | `DOUBLE` |
+| `is_reliable` | `BOOLEAN` |
+
 ### `mart_skill_trends`
 
 **Purpose:** Skill trend mart  
