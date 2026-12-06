@@ -50,6 +50,11 @@ with DAG(
         execution_timeout=timedelta(hours=3),
     )
 
+    check_freshness = BashOperator(
+        task_id="check_freshness",
+        bash_command=f"cd {PROJECT_DIR} && {PYTHON} scripts/check_freshness.py",
+    )
+
     dbt_build = BashOperator(
         task_id="dbt_build",
         bash_command=(
@@ -72,6 +77,16 @@ with DAG(
     run_exposure_analysis = BashOperator(
         task_id="run_exposure_analysis",
         bash_command=f"cd {PROJECT_DIR} && {PYTHON} scripts/run_exposure_analysis.py",
+    )
+
+    collect_quality = BashOperator(
+        task_id="collect_dbt_quality",
+        bash_command=f"cd {PROJECT_DIR} && {PYTHON} scripts/obs.py collect-dbt",
+    )
+
+    detect_anomalies = BashOperator(
+        task_id="detect_anomalies",
+        bash_command=f"cd {PROJECT_DIR} && {PYTHON} scripts/obs.py detect",
     )
 
     def _quality_gate(**context) -> None:
@@ -97,4 +112,5 @@ with DAG(
         python_callable=_quality_gate,
     )
 
-    ingest_bronze >> dbt_build >> run_forecast >> run_exposure_analysis >> export_marts >> quality_gate
+    ingest_bronze >> check_freshness >> dbt_build >> run_forecast >> run_exposure_analysis \
+        >> collect_quality >> detect_anomalies >> export_marts >> quality_gate
