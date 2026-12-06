@@ -18,7 +18,7 @@ def test_dashboard_renders_without_exception(project_root: Path):
     assert not at.exception
     assert not at.error
     assert at.title[0].value == "AI and the Technology Job Market"
-    assert len(at.tabs) == 8
+    assert len(at.tabs) == 9
     assert len(at.metric) >= 4
 
 

@@ -67,6 +67,27 @@ def load_table(table: str, db_path: str, mtime: float) -> pd.DataFrame:
         con.close()
 
 
+@st.cache_data(show_spinner=False)
+def load_obs_table(table: str, db_path: str, mtime: float) -> pd.DataFrame:
+    """Load one observability table. mtime invalidates the cache on new runs."""
+    del mtime
+    con = duckdb.connect(db_path, read_only=True)
+    try:
+        return con.execute(f"select * from observability.{table}").fetchdf()
+    finally:
+        con.close()
+
+
+def get_obs_data(table: str) -> pd.DataFrame:
+    """Observability data is optional: a fresh warehouse has no history yet."""
+    if not DB_PATH.exists():
+        return pd.DataFrame()
+    try:
+        return load_obs_table(table, str(DB_PATH), DB_PATH.stat().st_mtime)
+    except Exception:
+        return pd.DataFrame()
+
+
 def get_data(table: str, optional: bool = False) -> pd.DataFrame:
     if not DB_PATH.exists():
         return pd.DataFrame()
@@ -164,6 +185,13 @@ def main() -> None:
     source_scorecard = get_data("mart_source_quality_scorecard")
     posting_duplicates = get_data("mart_posting_duplicates")
     country_source = get_data("mart_country_source_coverage")
+    obs_runs = get_obs_data("pipeline_runs")
+    obs_datasets = get_obs_data("dataset_metrics")
+    obs_sources = get_obs_data("source_health")
+    obs_anomalies = get_obs_data("anomalies")
+    obs_quality = get_obs_data("quality_by_run")
+    obs_quality_results = get_obs_data("quality_results")
+    obs_source_events = get_obs_data("source_events")
     forecasts = get_data("mart_posting_forecast", optional=True)
     momentum = get_data("mart_role_momentum")
     wage_index = get_data("mart_industry_wage_index")
@@ -239,9 +267,9 @@ def main() -> None:
     role_demand_f = in_range(country_filter(role_filter(role_demand)))
 
     # ------------------------------------------------------------- overview tab
-    tab_overview, tab_exposure, tab_demand, tab_skills, tab_salary, tab_country, tab_outlook, tab_quality = st.tabs(
+    tab_overview, tab_exposure, tab_demand, tab_skills, tab_salary, tab_country, tab_outlook, tab_operations, tab_quality = st.tabs(
         ["Overview", "AI exposure", "Demand & outlook", "Skills", "Salaries",
-         "Countries", "Outlook", "Data quality"]
+         "Countries", "Outlook", "Operations", "Data quality"]
     )
 
     with tab_overview:
@@ -668,6 +696,152 @@ def main() -> None:
         if not wage_index.empty:
             line_chart(wage_index, "period_date", "wage_index", "industry_name",
                        "Average hourly earnings (first month = 100)")
+
+    # ---------------------------------------------------------- operations tab
+    with tab_operations:
+        st.subheader("Pipeline operations")
+        now = pd.Timestamp.now(tz="UTC").tz_localize(None)
+        if obs_runs.empty:
+            st.info(
+                "No observability history yet. Run the pipeline (observability is recorded "
+                "by default) or import existing artifacts with `python scripts/obs.py "
+                "collect-manifest` and `collect-dbt`."
+            )
+        else:
+            runs = obs_runs.copy()
+            for column in ("started_at", "completed_at"):
+                runs[column] = pd.to_datetime(runs[column], errors="coerce")
+            successes = int((runs["execution_status"] == "success").sum())
+            failures = int((runs["execution_status"] == "failed").sum())
+            total_runs = len(runs)
+            active = obs_anomalies.copy()
+            if not active.empty:
+                active["detected_at"] = pd.to_datetime(active["detected_at"], errors="coerce")
+                active = active[active["detected_at"] >= now - pd.Timedelta(days=14)]
+            critical = int((active["severity"] == "critical").sum()) if not active.empty else 0
+            warnings = int((active["severity"] == "warning").sum()) if not active.empty else 0
+            stale = 0
+            if not obs_datasets.empty:
+                latest = (obs_datasets.sort_values("recorded_at")
+                          .groupby(["source_name", "dataset_name"], as_index=False).tail(1))
+                written = pd.to_datetime(latest["written_at"], errors="coerce")
+                stale = int(((now - written).dt.total_seconds() / 3600 > 48).sum())
+            failed_checks = int((obs_quality["failed"].fillna(0) > 0).sum()) if not obs_quality.empty else 0
+
+            c1, c2, c3, c4 = st.columns(4)
+            c1.metric("Runs recorded", total_runs, f"{failures} failed")
+            c2.metric("Success rate", fmt_pct(successes / total_runs) if total_runs else "n/a",
+                      f"{successes}/{total_runs}", delta_color="off")
+            c3.metric("Active anomalies (14d)", critical + warnings,
+                      f"{critical} critical / {warnings} warning", delta_color="off")
+            c4.metric("Stale datasets (>48h)", stale,
+                      f"{failed_checks} dbt runs with failures", delta_color="off")
+            st.caption(
+                "Rates are shown with their numerator and denominator. With a handful of "
+                "runs, a percentage alone would be misleading."
+            )
+
+            st.subheader("Execution history")
+            display = runs.sort_values("started_at", ascending=False)[[
+                "run_id", "pipeline_name", "execution_status", "started_at",
+                "duration_seconds", "execution_environment", "sources_attempted",
+                "sources_failed", "rows_written", "error_type",
+            ]].head(50)
+            st.dataframe(display, width='stretch', hide_index=True)
+            timeline = runs.dropna(subset=["started_at"]).copy()
+            if not timeline.empty:
+                fig = px.scatter(
+                    timeline, x="started_at", y="pipeline_name", color="execution_status",
+                    size=pd.to_numeric(timeline["duration_seconds"], errors="coerce").fillna(1).clip(lower=1),
+                    hover_name="run_id", title="Runs over time (bubble size = duration)",
+                    color_discrete_sequence=PALETTE,
+                )
+                fig.update_layout(margin=dict(l=10, r=10, t=50, b=10), legend_title_text="")
+                st.plotly_chart(fig, width='stretch')
+
+        st.subheader("Dataset freshness")
+        if not obs_datasets.empty:
+            latest = (obs_datasets.sort_values("recorded_at")
+                      .groupby(["source_name", "dataset_name"], as_index=False).tail(1))
+            latest["freshness_hours"] = (
+                now - pd.to_datetime(latest["written_at"], errors="coerce")
+            ).dt.total_seconds() / 3600
+            fresh = latest.sort_values("freshness_hours", ascending=False).head(20)
+            bar_chart(fresh.sort_values("freshness_hours"), "freshness_hours",
+                      "dataset_name", "Hours since last write (top 20)", orientation="h")
+        else:
+            empty_chart("No dataset metrics recorded yet.")
+
+        st.subheader("Record volume trends")
+        if not obs_datasets.empty:
+            datasets_list = sorted(obs_datasets["dataset_name"].unique())
+            chosen = st.selectbox("Dataset", datasets_list,
+                                  index=datasets_list.index("postings") if "postings" in datasets_list else 0)
+            history = (obs_datasets[obs_datasets["dataset_name"] == chosen]
+                       .sort_values("recorded_at"))
+            if not history.empty:
+                line_chart(history, "recorded_at", "records_written", "source_name",
+                           f"Records written per run: {chosen}")
+        else:
+            empty_chart()
+
+        st.subheader("Source health")
+        if not obs_sources.empty:
+            st.dataframe(obs_sources, width='stretch', hide_index=True)
+            failing = obs_sources[obs_sources["consecutive_failures"].fillna(0) > 0]
+            if failing.empty:
+                st.caption("No source currently has consecutive failures.")
+            else:
+                st.warning(f"{len(failing)} source(s) with consecutive failures: "
+                           + ", ".join(failing["source_name"].tolist()))
+        else:
+            empty_chart("No source health recorded yet.")
+
+        st.subheader("Quality history")
+        if not obs_quality.empty:
+            chart = obs_quality.sort_values("last_recorded_at").tail(30).melt(
+                id_vars=["run_id", "last_recorded_at"],
+                value_vars=["passed", "warnings", "failed"],
+                var_name="result", value_name="check_count",
+            )
+            fig = px.bar(chart, x="last_recorded_at", y="check_count", color="result",
+                         title="dbt check results per run",
+                         color_discrete_map={"passed": "#2ca02c", "warnings": "#ff7f0e",
+                                             "failed": "#d62728"})
+            fig.update_layout(margin=dict(l=10, r=10, t=50, b=10), legend_title_text="")
+            st.plotly_chart(fig, width='stretch')
+        else:
+            empty_chart("No dbt quality results recorded yet.")
+
+        st.subheader("Active anomalies")
+        if not obs_anomalies.empty:
+            severities = st.multiselect("Severity", ["critical", "warning", "info"],
+                                        default=["critical", "warning"])
+            shown = active[active["severity"].isin(severities)] if not active.empty else active
+            if shown.empty:
+                st.caption("No active anomalies for the selected severities.")
+            else:
+                st.dataframe(shown, width='stretch', hide_index=True)
+        else:
+            st.caption("No anomalies recorded. Detection runs after each pipeline run with dbt.")
+
+        st.subheader("Historical execution details")
+        if not obs_runs.empty:
+            run_choice = st.selectbox("Run", runs.sort_values("started_at", ascending=False)["run_id"])
+            detail = runs[runs["run_id"] == run_choice]
+            st.dataframe(detail.T, width='stretch')
+            if not obs_source_events.empty:
+                st.markdown("**Source events**")
+                st.dataframe(obs_source_events[obs_source_events["run_id"] == run_choice],
+                             width='stretch', hide_index=True)
+            if not obs_datasets.empty:
+                st.markdown("**Dataset writes**")
+                st.dataframe(obs_datasets[obs_datasets["run_id"] == run_choice],
+                             width='stretch', hide_index=True)
+            if not obs_quality_results.empty:
+                st.markdown("**Quality checks**")
+                checks = obs_quality_results[obs_quality_results["run_id"] == run_choice]
+                st.dataframe(checks, width='stretch', hide_index=True)
 
     # ------------------------------------------------------------- quality tab
     with tab_quality:
