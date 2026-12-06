@@ -29,6 +29,7 @@ models:
       - name: posting_id
         tests:
           - not_null
+          - unique
       - name: country_code
         tests:
           - accepted_values:
@@ -38,6 +39,9 @@ models:
       - name: skill_id
         tests:
           - not_null
+          - relationships:
+              to: ref('skills')
+              field: skill_id
   - name: stg_worldbank
     columns:
       - name: country_code

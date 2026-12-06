@@ -92,8 +92,8 @@ models keep every record they receive.
 
 ## 7. Current results
 
-- `dbt build`: **199/199** nodes pass (contracts, schema tests, singular tests).
-- `dbt build --empty` with zero-row Bronze sources: **199/199** pass.
+- `dbt build`: **219/219** nodes pass (contracts, schema tests, singular tests).
+- `dbt build --empty` with zero-row Bronze sources: **219/219** pass.
 - Contract regression test (`tests/test_contracts.py`): six contracts enforced,
   every column typed, critical tests present.
 

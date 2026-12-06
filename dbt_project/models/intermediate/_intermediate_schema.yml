@@ -21,3 +21,19 @@ models:
               upper: 100000
       - name: rate_year
         data_type: integer
+
+  - name: int_posting_canonical
+    description: Canonical posting identity for cross-source duplicate detection.
+    columns:
+      - name: posting_key
+        tests:
+          - not_null
+          - unique
+      - name: canonical_key
+        tests:
+          - not_null
+      - name: duplicate_group_size
+        tests:
+          - between_bounds:
+              lower: 1
+              upper: 1000000

@@ -17,7 +17,7 @@ of a portfolio-ready data engineering project.
 | Docker | Implemented | Dockerfile + Compose; Docker daemon unavailable |
 | Git / GitHub / Actions | Met | Git repository + CI workflow; published to GitHub |
 | Pytest | Met | 81 tests pass |
-| Bronze/Silver/Gold | Met | 32 Gold tables |
+| Bronze/Silver/Gold | Met | 40 Gold tables |
 | Dimensions, facts, star schema | Met | 7 dimensions, 10 facts |
 | Incremental / idempotent | Met at snapshot level | Atomic latest pointer; dbt incremental models are on the roadmap |
 | Logging, lineage, quality tests | Met | Structured logs, lineage columns, dbt + Pytest + `mart_data_quality` |

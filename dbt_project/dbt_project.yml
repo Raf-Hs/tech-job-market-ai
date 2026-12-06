@@ -43,6 +43,15 @@ vars:
   # Salary plausibility bounds in USD per year, applied after FX conversion.
   salary_min_usd: 5000
   salary_max_usd: 1500000
+  # Weights of the posting source quality scorecard (a relative ranking among
+  # collected sources, not an absolute representativeness measure).
+  posting_quality_weights:
+    country_coverage: 0.30
+    salary_disclosure: 0.20
+    skill_richness: 0.15
+    role_diversity: 0.15
+    freshness: 0.10
+    uniqueness: 0.10
 
 flags:
   send_anonymous_usage_stats: false

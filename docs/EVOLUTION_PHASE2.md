@@ -161,8 +161,13 @@ reconciliation tests, 1 semantic salary test, and a manifest regression test.
 Pytest suite covers the contract guarantees. Details in
 [DATA_CONTRACTS.md](DATA_CONTRACTS.md).
 
-## 6. Remaining roadmap after this initiative
+Initiative 5 is implemented next: canonical posting identity, cross-source
+duplicate detection, a measured source quality scorecard and country-source
+coverage. After it, `dbt build` passes 219/219 nodes. Details in
+[JOB_POSTING_QUALITY.md](JOB_POSTING_QUALITY.md).
 
-In order: posting quality scorecard (Initiative 5), observability
-(Initiative 4), incremental fact models with reconciliation (Initiative 1), and
-SCD2 only when taxonomy history exists (Initiative 3).
+## 7. Remaining roadmap
+
+In order: observability (Initiative 4), incremental fact models with
+reconciliation (Initiative 1), and SCD2 only when taxonomy history exists
+(Initiative 3).

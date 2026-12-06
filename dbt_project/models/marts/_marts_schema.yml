@@ -151,3 +151,38 @@ models:
           - between_bounds:
               lower: 0
               upper: 1
+  - name: mart_source_quality_scorecard
+    columns:
+      - name: source_key
+        tests:
+          - not_null
+          - unique
+      - name: quality_score
+        tests:
+          - between_bounds:
+              lower: 0
+              upper: 1
+      - name: country_identified_share
+        tests:
+          - between_bounds:
+              lower: 0
+              upper: 1
+      - name: salary_disclosed_share
+        tests:
+          - between_bounds:
+              lower: 0
+              upper: 1
+  - name: mart_posting_duplicates
+    columns:
+      - name: canonical_key
+        tests:
+          - not_null
+          - unique
+  - name: mart_country_source_coverage
+    tests:
+      - unique_combination_of_columns:
+          combination_of_columns: ['country_key', 'source_key']
+    columns:
+      - name: postings
+        tests:
+          - not_null

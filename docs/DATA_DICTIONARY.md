@@ -2,7 +2,7 @@
 
 > Generated from the live DuckDB Gold schema by `scripts/generate_docs.py`. Do not edit by hand.
 
-Warehouse: `data/warehouse/tech_jobs.duckdb` (built 2026-12-05).
+Warehouse: `data/warehouse/tech_jobs.duckdb` (built 2026-12-06).
 
 Schemas:
 
@@ -184,7 +184,7 @@ Official employment exists only for roles with a dedicated primary SOC. Derived 
 | `augmentation_index` | `DOUBLE` |
 | `human_judgment_index` | `DOUBLE` |
 | `exposure_coverage` | `DOUBLE` |
-| `postings_last_12_months` | `HUGEINT` |
+| `postings_last_12_months` | `BIGINT` |
 | `latest_posting_month` | `TIMESTAMP` |
 | `posting_countries` | `BIGINT` |
 
@@ -276,7 +276,7 @@ Felten AIOE industry exposure and its percentile.
 
 **Purpose:** Posting fact  
 **Grain:** One row per distinct posting.  
-**Rows in this build:** 51,307
+**Rows in this build:** 51,306
 
 Atomic posting grain behind the role and skill demand facts. source_key maps to dim_data_source; salary fields are annualised but not yet converted.
 
@@ -527,6 +527,22 @@ Location quotient of skill share versus the global share in the latest 12 months
 | `specialization_lq` | `DOUBLE` |
 | `country_skill_rank` | `BIGINT` |
 
+### `mart_country_source_coverage`
+
+**Purpose:** Gold table  
+**Grain:** n/a  
+**Rows in this build:** 30
+
+| column | type |
+| --- | --- |
+| `country_key` | `VARCHAR` |
+| `country_name` | `VARCHAR` |
+| `source_key` | `VARCHAR` |
+| `postings` | `BIGINT` |
+| `tech_postings` | `HUGEINT` |
+| `share_of_source` | `DOUBLE` |
+| `share_of_country` | `DOUBLE` |
+
 ### `mart_data_quality`
 
 **Purpose:** Data quality mart  
@@ -673,6 +689,30 @@ Employment, wage ratios and exposure. Mexico SINCO mapping is coarse.
 | `automation_index` | `DOUBLE` |
 | `augmentation_index` | `DOUBLE` |
 
+### `mart_posting_duplicates`
+
+**Purpose:** Gold table  
+**Grain:** n/a  
+**Rows in this build:** 227
+
+| column | type |
+| --- | --- |
+| `canonical_key` | `VARCHAR` |
+| `company_norm` | `VARCHAR` |
+| `title_norm` | `VARCHAR` |
+| `country_key` | `VARCHAR` |
+| `posted_month` | `TIMESTAMP` |
+| `n_postings` | `BIGINT` |
+| `n_tech_postings` | `HUGEINT` |
+| `n_sources` | `BIGINT` |
+| `sources` | `VARCHAR` |
+| `n_roles` | `BIGINT` |
+| `first_month` | `TIMESTAMP` |
+| `last_month` | `TIMESTAMP` |
+| `example_posting_id` | `VARCHAR` |
+| `example_posting_id_2` | `VARCHAR` |
+| `is_cross_source` | `BOOLEAN` |
+
 ### `mart_posting_forecast`
 
 **Purpose:** Posting forecast mart  
@@ -752,9 +792,9 @@ Blended exposure, automation, augmentation, salary and posting demand. Exposure 
 | `exposure_band` | `VARCHAR` |
 | `net_automation_pressure` | `DOUBLE` |
 | `augmentation_advantage` | `DOUBLE` |
-| `postings_last_12_months` | `HUGEINT` |
-| `us_postings_last_12_months` | `HUGEINT` |
-| `mx_postings_last_12_months` | `HUGEINT` |
+| `postings_last_12_months` | `BIGINT` |
+| `us_postings_last_12_months` | `BIGINT` |
+| `mx_postings_last_12_months` | `BIGINT` |
 | `latest_posting_month` | `TIMESTAMP` |
 | `salary_observations` | `BIGINT` |
 | `median_salary_usd` | `DOUBLE` |
@@ -926,3 +966,42 @@ Posting counts, penetration, 3-month average, YoY growth and monthly rank.
 | `postings_12m_ago` | `HUGEINT` |
 | `yoy_growth` | `DOUBLE` |
 | `monthly_skill_rank` | `BIGINT` |
+
+### `mart_source_quality_scorecard`
+
+**Purpose:** Gold table  
+**Grain:** n/a  
+**Rows in this build:** 6
+
+| column | type |
+| --- | --- |
+| `source_key` | `VARCHAR` |
+| `source_name` | `VARCHAR` |
+| `source_status` | `VARCHAR` |
+| `source_limitations` | `VARCHAR` |
+| `postings` | `BIGINT` |
+| `tech_postings` | `HUGEINT` |
+| `tech_share` | `DOUBLE` |
+| `country_identified_share` | `DOUBLE` |
+| `remote_share` | `DOUBLE` |
+| `salary_disclosed_share` | `DOUBLE` |
+| `salary_period_assumed_share` | `DOUBLE` |
+| `salary_plausible_share` | `DOUBLE` |
+| `avg_skills_per_posting` | `DOUBLE` |
+| `median_description_chars` | `DOUBLE` |
+| `role_count` | `BIGINT` |
+| `country_count` | `BIGINT` |
+| `months_observed` | `BIGINT` |
+| `first_month` | `TIMESTAMP` |
+| `last_month` | `TIMESTAMP` |
+| `freshness_days` | `BIGINT` |
+| `duplicate_share` | `DOUBLE` |
+| `cross_source_duplicate_share` | `DOUBLE` |
+| `p_country_coverage` | `DOUBLE` |
+| `p_salary_disclosure` | `DOUBLE` |
+| `p_skill_richness` | `DOUBLE` |
+| `p_role_diversity` | `DOUBLE` |
+| `p_freshness` | `DOUBLE` |
+| `p_uniqueness` | `DOUBLE` |
+| `quality_score` | `DOUBLE` |
+| `quality_rank` | `BIGINT` |

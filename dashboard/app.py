@@ -161,6 +161,9 @@ def main() -> None:
     skill_pairs = get_data("mart_skill_cooccurrence")
     skill_salary = get_data("mart_skill_salary")
     skill_matrix = get_data("mart_skill_role_matrix")
+    source_scorecard = get_data("mart_source_quality_scorecard")
+    posting_duplicates = get_data("mart_posting_duplicates")
+    country_source = get_data("mart_country_source_coverage")
     forecasts = get_data("mart_posting_forecast", optional=True)
     momentum = get_data("mart_role_momentum")
     wage_index = get_data("mart_industry_wage_index")
@@ -668,6 +671,64 @@ def main() -> None:
 
     # ------------------------------------------------------------- quality tab
     with tab_quality:
+        st.subheader("Posting source quality scorecard")
+        if not source_scorecard.empty:
+            st.dataframe(
+                source_scorecard[[
+                    "source_key", "postings", "tech_share", "country_identified_share",
+                    "salary_disclosed_share", "avg_skills_per_posting", "duplicate_share",
+                    "quality_score", "quality_rank",
+                ]].sort_values("quality_rank"),
+                width='stretch', hide_index=True,
+            )
+            bar_chart(
+                source_scorecard.sort_values("quality_score"),
+                "quality_score", "source_key",
+                "Relative source quality score (heuristic ranking among collected sources)",
+                orientation="h",
+            )
+            st.caption(
+                "The score is a weighted percentile composite of country coverage, salary "
+                "disclosure, skill richness, role diversity, freshness and uniqueness. It ranks "
+                "the sources collected here; none of them is a representative sample of the "
+                "labour market."
+            )
+
+        st.subheader("Cross-source duplicates")
+        if not posting_duplicates.empty:
+            cross = posting_duplicates[posting_duplicates["is_cross_source"]].sort_values(
+                "n_postings", ascending=False
+            )
+            st.dataframe(
+                cross[["company_norm", "title_norm", "country_key", "posted_month",
+                       "n_postings", "n_sources", "sources"]],
+                width='stretch', hide_index=True,
+            )
+            st.caption(
+                f"{len(cross)} groups appear in more than one source under the same "
+                "employer, title, country and month. Matching is conservative and does "
+                "not merge reposts from different months."
+            )
+
+        st.subheader("Where postings come from")
+        if not country_source.empty:
+            pivot = country_source.pivot_table(
+                index="source_key", columns="country_key", values="share_of_source", aggfunc="max"
+            )
+            fig = go.Figure(go.Heatmap(
+                z=pivot.to_numpy(),
+                x=pivot.columns.tolist(),
+                y=pivot.index.tolist(),
+                colorscale="Blues",
+                colorbar=dict(title="Share of source"),
+                hovertemplate="%{y} -> %{x}: %{z:.1%}<extra></extra>",
+            ))
+            fig.update_layout(
+                title="Country mix of each posting source (XX = unknown or global)",
+                margin=dict(l=10, r=10, t=50, b=10),
+            )
+            st.plotly_chart(fig, width='stretch')
+
         st.subheader("Data quality checks")
         if not quality.empty:
             st.dataframe(quality, width='stretch', hide_index=True)

@@ -97,6 +97,51 @@ def test_posting_fact_matches_distinct_postings(warehouse):
     assert orphan_sources == 0
 
 
+def test_canonicalization_preserves_every_posting(warehouse):
+    fact, canonical, distinct_keys = warehouse.execute("""
+        select
+            (select count(*) from main_gold.fct_job_postings),
+            (select count(*) from main_silver.int_posting_canonical),
+            (select count(distinct posting_key) from main_silver.int_posting_canonical)
+    """).fetchone()
+    assert fact == canonical == distinct_keys
+
+
+def test_source_scorecard_covers_every_posting_source(warehouse):
+    missing = warehouse.execute("""
+        select distinct p.source_key
+        from main_gold.fct_job_postings p
+        left join main_gold.mart_source_quality_scorecard s using (source_key)
+        where s.source_key is null
+    """).fetchall()
+    assert missing == []
+    bad = warehouse.execute("""
+        select count(*) from main_gold.mart_source_quality_scorecard
+        where quality_score < 0 or quality_score > 1
+           or country_identified_share < 0 or country_identified_share > 1
+           or salary_disclosed_share < 0 or salary_disclosed_share > 1
+    """).fetchone()[0]
+    assert bad == 0
+
+
+def test_duplicate_groups_are_consistent(warehouse):
+    bad = warehouse.execute("""
+        select count(*) from main_gold.mart_posting_duplicates
+        where n_postings < 2 or n_sources < 1 or n_sources > n_postings
+           or (is_cross_source and n_sources < 2)
+    """).fetchone()[0]
+    assert bad == 0
+
+
+def test_country_source_shares_are_bounded(warehouse):
+    bad = warehouse.execute("""
+        select count(*) from main_gold.mart_country_source_coverage
+        where share_of_source < 0 or share_of_source > 1
+           or share_of_country < 0 or share_of_country > 1
+    """).fetchone()[0]
+    assert bad == 0
+
+
 def test_exposure_indices_are_bounded(warehouse):
     assert scalar(warehouse, """
         select count(*) from main_silver.int_occupation_exposure

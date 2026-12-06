@@ -8,6 +8,11 @@ semantic versioning.
 
 ### Added
 
+- Posting quality intelligence: canonical employer/title identity, cross-source
+  duplicate detection, a measured source quality scorecard and country-source
+  coverage (`int_posting_canonical`, `mart_posting_duplicates`,
+  `mart_source_quality_scorecard`, `mart_country_source_coverage`), with
+  dashboard views and `docs/JOB_POSTING_QUALITY.md`.
 - Jobicy and Himalayas posting adapters (catalogue now 24 sources) and CES
   average hourly earnings series.
 - Salary evolution, industry wage index, role momentum and country skill
