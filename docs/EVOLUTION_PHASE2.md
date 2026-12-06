@@ -166,8 +166,15 @@ duplicate detection, a measured source quality scorecard and country-source
 coverage. After it, `dbt build` passes 219/219 nodes. Details in
 [JOB_POSTING_QUALITY.md](JOB_POSTING_QUALITY.md).
 
-## 7. Remaining roadmap
+## 7. Initiative progress
 
-In order: observability (Initiative 4), incremental fact models with
-reconciliation (Initiative 1), and SCD2 only when taxonomy history exists
-(Initiative 3).
+| Initiative | Status |
+| --- | --- |
+| 2. Data contracts and quality | **Done** |
+| 5. Posting quality | **Done** |
+| 4. Data observability | **Done** -- see [DATA_OBSERVABILITY.md](DATA_OBSERVABILITY.md) |
+| 1. Incremental processing | Proposed |
+| 3. SCD2 | Deferred until taxonomy history exists |
+
+Remaining, in order: incremental fact models with reconciliation (Initiative 1),
+and SCD2 only when taxonomy history exists (Initiative 3).

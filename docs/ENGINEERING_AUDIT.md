@@ -19,7 +19,7 @@ configuration file is not evidence that a service runs.
 | dbt nodes (models, seeds, tests) | 219 | `dbt build` -- all pass |
 | Pytest tests | 101 | `pytest -q` -- all pass |
 | Gold tables | 40 | DuckDB `main_gold` |
-| Dashboard tabs | 8, containing the 9 required views plus outlook | Streamlit AppTest |
+| Dashboard tabs | 9, containing the 9 required views plus outlook and operations | Streamlit AppTest |
 | Documentation pages | 8 + README | `docs/` |
 
 ## 2. What was executed and verified
@@ -43,9 +43,13 @@ configuration file is not evidence that a service runs.
 - The Streamlit dashboard renders without exception under `AppTest`, with all
   seven tabs, four KPI cards and working filters.
 - The export script wrote 40 Gold tables to Parquet plus a manifest.
+- The observability layer was executed on real ingestion manifests and dbt
+  artifacts: 27 runs registered (24 success, 3 historical failures), 274 dbt
+  quality checks, 0 active anomalies. Anomaly rules are validated with
+  controlled fixtures, not production incidents.
 
 ### Tests
-- 101 Pytest tests pass: text classification, salary parsing, country mapping,
+- 122 Pytest tests pass: text classification, salary parsing, country mapping,
   seed consistency, storage atomicity, freshness evaluation, adapter registry,
   forecasting, warehouse business rules and dashboard smoke tests.
 

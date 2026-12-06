@@ -35,8 +35,7 @@ SOURCE_TYPE_LABEL = {
     "search_interest": "Search interest",
 }
 
-TABLE_META = {
-    "dim_date": ("Date dimension", "One row per calendar day, 2019-2026.", "Generated."),
+TABLE_META = {    "dim_date": ("Date dimension", "One row per calendar day, 2019-2026.", "Generated."),
     "dim_country": ("Country dimension", "One row per country code, including XX (unknown/global).",
                     "US and MX are the primary markets. Macro columns are the latest World Bank year."),
     "dim_occupation": ("Occupation dimension", "One row per OEWS SOC (6-digit).",
@@ -110,6 +109,16 @@ TABLE_META = {
                                           "One row per country and skill (>= 10 postings).",
                                           "Location quotient of skill share versus the global share in "
                                           "the latest 12 months of postings."),
+    "mart_source_quality_scorecard": ("Posting source quality scorecard", "One row per posting source.",
+                                      "Measured coverage, disclosure, richness, freshness and duplication, "
+                                      "plus a weighted percentile score. The score ranks collected sources; "
+                                      "it is not a representativeness measure."),
+    "mart_posting_duplicates": ("Posting duplicate groups", "One row per canonical posting group with >= 2 postings.",
+                                "Canonical key is employer + title + country + month. Cross-source groups are "
+                                "the candidates for de-duplication; within-source groups are reposts."),
+    "mart_country_source_coverage": ("Country-source posting coverage", "One row per country and source.",
+                                     "share_of_source is the country mix of a source; share_of_country is "
+                                     "the source mix of a country."),
     "mart_skill_cooccurrence": ("Skill co-occurrence mart", "One row per unordered skill pair (>= 20 postings).",
                                 "Support, directional confidence and lift. Lift > 1 means the pair appears "
                                 "together more than independence predicts; this is association, not causation."),
@@ -124,6 +133,25 @@ TABLE_META = {
     "mart_data_quality": ("Data quality mart", "One row per dataset and check.",
                           "Row counts, duplicate keys, null keys, freshness and coverage. "
                           "status is pass, warn, fail or info."),
+}
+
+OBS_META = {
+    "pipeline_runs": ("Pipeline run registry", "One row per run_id.",
+                      "Status, timings, environment, git commit, source and row counts, error details. "
+                      "Imported history is marked imported-manifest."),
+    "source_events": ("Source execution events", "One row per run_id and source.",
+                      "Per-source attempt with status, duration, rows and error."),
+    "dataset_metrics": ("Dataset metrics", "One row per run, source, dataset and batch.",
+                        "Records, duplicates, nulls, columns, schema hash, freshness and write time."),
+    "quality_results": ("dbt quality history", "One row per run_id and dbt test.",
+                        "Status, severity, failures, execution time and message from dbt artifacts."),
+    "anomalies": ("Detected anomalies", "One row per anomaly_id.",
+                  "Explainable alerts: type, severity, observed value, expected range, message and time."),
+    "source_health": ("Source health", "One row per source.",
+                      "Last attempt and success, consecutive failures, rows last run, rolling median and "
+                      "volume change."),
+    "quality_by_run": ("Quality summary view", "One row per run_id.",
+                       "Passed, warned and failed dbt checks per run."),
 }
 
 
@@ -231,6 +259,39 @@ def generate_data_dictionary(db_path: Path, path: Path) -> None:
             for col in columns:
                 lines.append(f"| `{col[0]}` | `{col[1]}` |")
             lines.append("")
+
+        obs_tables = con.execute(
+            "select table_name, table_type from information_schema.tables "
+            "where table_schema = 'observability' order by 1"
+        ).fetchall()
+        if obs_tables:
+            lines += [
+                "## Observability tables and views",
+                "",
+                "Operational metadata written by `src/tech_jobs/observability.py` and "
+                "`scripts/obs.py`. See [DATA_OBSERVABILITY.md](DATA_OBSERVABILITY.md).",
+                "",
+            ]
+            for table, table_type in obs_tables:
+                purpose, grain, notes = OBS_META.get(
+                    table, ("Observability object", "n/a", "")
+                )
+                columns = con.execute(f'describe observability."{table}"').fetchall()
+                rows = con.execute(f'select count(*) from observability."{table}"').fetchone()[0]
+                lines += [
+                    f"### `observability.{table}` ({table_type.lower()})",
+                    "",
+                    f"**Purpose:** {purpose}  ",
+                    f"**Grain:** {grain}  ",
+                    f"**Rows in this build:** {rows:,}",
+                    "",
+                ]
+                if notes:
+                    lines += [notes, ""]
+                lines += ["| column | type |", "| --- | --- |"]
+                for col in columns:
+                    lines.append(f"| `{col[0]}` | `{col[1]}` |")
+                lines.append("")
     finally:
         con.close()
     path.write_text("\n".join(lines), encoding="utf-8")

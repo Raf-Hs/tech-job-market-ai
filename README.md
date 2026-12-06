@@ -144,10 +144,11 @@ pytest -q -m "not integration" # unit tests only (no warehouse needed)
 
 ```
 config/                source catalog and settings (single source of truth)
-src/tech_jobs/         ingestion adapters, storage, text classification, config
-scripts/               pipeline CLI, exports, documentation generator
+src/tech_jobs/         ingestion adapters, storage, text classification,
+                       config, forecasting, statistics, observability
+scripts/               pipeline CLI, observability CLI, exports, docs generator
 dbt_project/           staging / intermediate / marts models, seeds, tests
-dashboard/             Streamlit application (9 required visualisations)
+dashboard/             Streamlit application (9 required visualisations, 9 tabs)
 airflow/dags/          orchestration DAG
 spark/                 optional PySpark + Delta scale-out job
 tests/                 Pytest unit, warehouse and dashboard tests
@@ -191,6 +192,7 @@ Table and column definitions: [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Data sources](docs/DATA_SOURCES.md)
 - [Data dictionary](docs/DATA_DICTIONARY.md)
+- [Data observability](docs/DATA_OBSERVABILITY.md)
 - [Analytical methodology](docs/ANALYTICAL_METHODOLOGY.md)
 - [Engineering audit](docs/ENGINEERING_AUDIT.md)
 - [Improvement roadmap](docs/IMPROVEMENT_ROADMAP.md)
@@ -208,6 +210,9 @@ Table and column definitions: [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md)
 - `data/` is gitignored: no downloaded microdata or full postings are committed.
   Rebuild with the ingestion CLI.
 - The snapshot date for this build is 2026-12-04.
+- Pipeline runs, dataset metrics and dbt quality results are recorded in the
+  `observability` schema (`python scripts/obs.py status`). It is separate from
+  the dbt-managed schemas, so a warehouse rebuild does not erase history.
 
 ## Limitations
 

@@ -8,6 +8,10 @@ semantic versioning.
 
 ### Added
 
+- Data observability: DuckDB `observability` schema with a pipeline run registry,
+  per-dataset metrics, dbt quality history, source health, explainable anomaly
+  detection and retention pruning; `scripts/obs.py` CLI and a Streamlit
+  Operations tab with drill-down (`docs/DATA_OBSERVABILITY.md`).
 - Posting quality intelligence: canonical employer/title identity, cross-source
   duplicate detection, a measured source quality scorecard and country-source
   coverage (`int_posting_canonical`, `mart_posting_duplicates`,

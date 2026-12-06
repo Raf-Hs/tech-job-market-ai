@@ -276,7 +276,7 @@ Felten AIOE industry exposure and its percentile.
 
 **Purpose:** Posting fact  
 **Grain:** One row per distinct posting.  
-**Rows in this build:** 51,306
+**Rows in this build:** 51,305
 
 Atomic posting grain behind the role and skill demand facts. source_key maps to dim_data_source; salary fields are annualised but not yet converted.
 
@@ -529,9 +529,11 @@ Location quotient of skill share versus the global share in the latest 12 months
 
 ### `mart_country_source_coverage`
 
-**Purpose:** Gold table  
-**Grain:** n/a  
+**Purpose:** Country-source posting coverage  
+**Grain:** One row per country and source.  
 **Rows in this build:** 30
+
+share_of_source is the country mix of a source; share_of_country is the source mix of a country.
 
 | column | type |
 | --- | --- |
@@ -691,9 +693,11 @@ Employment, wage ratios and exposure. Mexico SINCO mapping is coarse.
 
 ### `mart_posting_duplicates`
 
-**Purpose:** Gold table  
-**Grain:** n/a  
-**Rows in this build:** 227
+**Purpose:** Posting duplicate groups  
+**Grain:** One row per canonical posting group with >= 2 postings.  
+**Rows in this build:** 226
+
+Canonical key is employer + title + country + month. Cross-source groups are the candidates for de-duplication; within-source groups are reposts.
 
 | column | type |
 | --- | --- |
@@ -969,9 +973,11 @@ Posting counts, penetration, 3-month average, YoY growth and monthly rank.
 
 ### `mart_source_quality_scorecard`
 
-**Purpose:** Gold table  
-**Grain:** n/a  
+**Purpose:** Posting source quality scorecard  
+**Grain:** One row per posting source.  
 **Rows in this build:** 6
+
+Measured coverage, disclosure, richness, freshness and duplication, plus a weighted percentile score. The score ranks collected sources; it is not a representativeness measure.
 
 | column | type |
 | --- | --- |
@@ -1005,3 +1011,170 @@ Posting counts, penetration, 3-month average, YoY growth and monthly rank.
 | `p_uniqueness` | `DOUBLE` |
 | `quality_score` | `DOUBLE` |
 | `quality_rank` | `BIGINT` |
+
+## Observability tables and views
+
+Operational metadata written by `src/tech_jobs/observability.py` and `scripts/obs.py`. See [DATA_OBSERVABILITY.md](DATA_OBSERVABILITY.md).
+
+### `observability.anomalies` (base table)
+
+**Purpose:** Detected anomalies  
+**Grain:** One row per anomaly_id.  
+**Rows in this build:** 0
+
+Explainable alerts: type, severity, observed value, expected range, message and time.
+
+| column | type |
+| --- | --- |
+| `anomaly_id` | `VARCHAR` |
+| `run_id` | `VARCHAR` |
+| `detected_at` | `TIMESTAMP` |
+| `source_name` | `VARCHAR` |
+| `dataset_name` | `VARCHAR` |
+| `anomaly_type` | `VARCHAR` |
+| `severity` | `VARCHAR` |
+| `observed_value` | `DOUBLE` |
+| `expected_low` | `DOUBLE` |
+| `expected_high` | `DOUBLE` |
+| `message` | `VARCHAR` |
+| `details_json` | `VARCHAR` |
+
+### `observability.dataset_metrics` (base table)
+
+**Purpose:** Dataset metrics  
+**Grain:** One row per run, source, dataset and batch.  
+**Rows in this build:** 58
+
+Records, duplicates, nulls, columns, schema hash, freshness and write time.
+
+| column | type |
+| --- | --- |
+| `run_id` | `VARCHAR` |
+| `source_name` | `VARCHAR` |
+| `dataset_name` | `VARCHAR` |
+| `batch_id` | `VARCHAR` |
+| `written_at` | `TIMESTAMP` |
+| `recorded_at` | `TIMESTAMP` |
+| `records_read` | `BIGINT` |
+| `records_written` | `BIGINT` |
+| `records_rejected` | `BIGINT` |
+| `duplicate_count` | `BIGINT` |
+| `null_count` | `BIGINT` |
+| `column_count` | `BIGINT` |
+| `schema_hash` | `VARCHAR` |
+| `schema_version` | `VARCHAR` |
+| `data_freshness_hours` | `DOUBLE` |
+| `processing_duration_seconds` | `DOUBLE` |
+| `snapshot_date` | `VARCHAR` |
+| `source_url` | `VARCHAR` |
+
+### `observability.pipeline_runs` (base table)
+
+**Purpose:** Pipeline run registry  
+**Grain:** One row per run_id.  
+**Rows in this build:** 27
+
+Status, timings, environment, git commit, source and row counts, error details. Imported history is marked imported-manifest.
+
+| column | type |
+| --- | --- |
+| `run_id` | `VARCHAR` |
+| `pipeline_name` | `VARCHAR` |
+| `execution_status` | `VARCHAR` |
+| `started_at` | `TIMESTAMP` |
+| `completed_at` | `TIMESTAMP` |
+| `duration_seconds` | `DOUBLE` |
+| `execution_environment` | `VARCHAR` |
+| `git_commit` | `VARCHAR` |
+| `host` | `VARCHAR` |
+| `sources_attempted` | `BIGINT` |
+| `sources_succeeded` | `BIGINT` |
+| `sources_failed` | `BIGINT` |
+| `datasets_written` | `BIGINT` |
+| `rows_written` | `BIGINT` |
+| `error_type` | `VARCHAR` |
+| `error_message` | `VARCHAR` |
+| `metadata_json` | `VARCHAR` |
+| `recorded_at` | `TIMESTAMP` |
+
+### `observability.quality_by_run` (view)
+
+**Purpose:** Quality summary view  
+**Grain:** One row per run_id.  
+**Rows in this build:** 2
+
+Passed, warned and failed dbt checks per run.
+
+| column | type |
+| --- | --- |
+| `run_id` | `VARCHAR` |
+| `checks` | `BIGINT` |
+| `passed` | `HUGEINT` |
+| `warnings` | `HUGEINT` |
+| `failed` | `HUGEINT` |
+| `avg_execution_seconds` | `DOUBLE` |
+| `last_recorded_at` | `TIMESTAMP` |
+
+### `observability.quality_results` (base table)
+
+**Purpose:** dbt quality history  
+**Grain:** One row per run_id and dbt test.  
+**Rows in this build:** 274
+
+Status, severity, failures, execution time and message from dbt artifacts.
+
+| column | type |
+| --- | --- |
+| `run_id` | `VARCHAR` |
+| `test_unique_id` | `VARCHAR` |
+| `dataset_name` | `VARCHAR` |
+| `check_name` | `VARCHAR` |
+| `status` | `VARCHAR` |
+| `severity` | `VARCHAR` |
+| `failures` | `BIGINT` |
+| `execution_time_seconds` | `DOUBLE` |
+| `message` | `VARCHAR` |
+| `recorded_at` | `TIMESTAMP` |
+
+### `observability.source_events` (base table)
+
+**Purpose:** Source execution events  
+**Grain:** One row per run_id and source.  
+**Rows in this build:** 26
+
+Per-source attempt with status, duration, rows and error.
+
+| column | type |
+| --- | --- |
+| `run_id` | `VARCHAR` |
+| `source_name` | `VARCHAR` |
+| `started_at` | `TIMESTAMP` |
+| `finished_at` | `TIMESTAMP` |
+| `duration_seconds` | `DOUBLE` |
+| `status` | `VARCHAR` |
+| `rows_written` | `BIGINT` |
+| `dataset_count` | `BIGINT` |
+| `error_type` | `VARCHAR` |
+| `error_message` | `VARCHAR` |
+| `recorded_at` | `TIMESTAMP` |
+
+### `observability.source_health` (base table)
+
+**Purpose:** Source health  
+**Grain:** One row per source.  
+**Rows in this build:** 16
+
+Last attempt and success, consecutive failures, rows last run, rolling median and volume change.
+
+| column | type |
+| --- | --- |
+| `source_name` | `VARCHAR` |
+| `last_attempt_at` | `TIMESTAMP` |
+| `last_success_at` | `TIMESTAMP` |
+| `last_status` | `VARCHAR` |
+| `consecutive_failures` | `BIGINT` |
+| `runs_observed` | `BIGINT` |
+| `rows_last_run` | `BIGINT` |
+| `rows_median_last5` | `DOUBLE` |
+| `volume_change_pct` | `DOUBLE` |
+| `refreshed_at` | `TIMESTAMP` |

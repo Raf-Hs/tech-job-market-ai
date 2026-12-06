@@ -151,7 +151,29 @@ flowchart TB
 - Dashboard smoke tests with Streamlit `AppTest`.
 - Airflow quality gate fails the DAG if `mart_data_quality` has a `fail` row.
 
-## 7. Deployment topology
+## 7. Observability
+
+A lightweight observability layer records what the pipeline actually did in an
+`observability` schema of the DuckDB warehouse (separate from dbt-managed
+schemas, so history survives rebuilds).
+
+| Object | Content |
+| --- | --- |
+| `pipeline_runs` | Status, timings, environment, git commit, source and row counts, errors |
+| `source_events` | Per-source attempt status, duration, rows and error |
+| `dataset_metrics` | Records, duplicates, nulls, columns, schema hash and freshness per write |
+| `quality_results` | dbt test outcomes imported from `run_results.json` |
+| `anomalies` | Explainable alerts with observed value and expected range |
+| `source_health` | Last attempt/success, consecutive failures, rolling volume |
+
+Recording is automatic in `scripts/run_pipeline.py` (disable with
+`--no-observability`). Historical data can be imported with
+`scripts/obs.py collect-manifest` and `collect-dbt`. Anomaly rules use fixed
+thresholds from `config/settings.yaml`; no machine learning is applied to a
+handful of runs. The same layer is exposed through the CLI and the Streamlit
+Operations tab. Details in [DATA_OBSERVABILITY.md](DATA_OBSERVABILITY.md).
+
+## 8. Deployment topology
 
 Local (validated):
 
@@ -173,7 +195,7 @@ docker compose:
 Spark/Delta scale-out: `spark/jobs/onet_silver_features.py` reads Bronze Parquet
 and writes a Delta Silver table inside a Spark container.
 
-## 8. Security and configuration
+## 9. Security and configuration
 
 - No credentials are required for the validated sources. Optional `BLS_API_KEY`
   is read from the environment and never committed.
