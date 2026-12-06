@@ -43,6 +43,9 @@ vars:
   # Salary plausibility bounds in USD per year, applied after FX conversion.
   salary_min_usd: 5000
   salary_max_usd: 1500000
+  # Incremental facts reprocess this many months of history on every run so
+  # late-arriving postings are not lost. Older changes need --full-refresh.
+  incremental_lookback_months: 24
   # Weights of the posting source quality scorecard (a relative ranking among
   # collected sources, not an absolute representativeness measure).
   posting_quality_weights:

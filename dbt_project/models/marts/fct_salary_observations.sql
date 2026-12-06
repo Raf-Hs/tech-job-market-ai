@@ -1,4 +1,9 @@
-{{ config(materialized='table') }}
+{{ config(
+    materialized='incremental',
+    unique_key='salary_observation_key',
+    incremental_strategy='delete+insert',
+    on_schema_change='append_new_columns'
+) }}
 
 -- Posting-level explicit salary observations, converted to USD with official
 -- annual average exchange rates (World Bank PA.NUS.FCRF).
@@ -7,6 +12,10 @@
 -- USD are flagged as implausible. Regex extraction from free text occasionally
 -- mistakes a bare number range for a salary; these bounds keep such parse
 -- errors out of medians without silently deleting the raw values.
+--
+-- Incremental: the last `incremental_lookback_months` are reprocessed so
+-- late-arriving postings and corrected salaries are picked up. Older rows are
+-- kept; use --full-refresh to rebuild them.
 
 with base as (
     select
@@ -31,6 +40,16 @@ with base as (
       and s.annual_salary_min is not null
       and s.annual_salary_max is not null
       and s.posted_date is not null
+{% if is_incremental() %}
+      and (
+          s.posted_month is null
+          or s.posted_month >= (
+              select coalesce(max(posted_month), timestamp '1900-01-01')
+                     - interval '{{ var("incremental_lookback_months") }} month'
+              from {{ this }}
+          )
+      )
+{% endif %}
 ),
 converted as (
     select
