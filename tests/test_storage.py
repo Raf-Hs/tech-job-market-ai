@@ -55,6 +55,9 @@ def test_write_bronze_creates_snapshot_latest_and_manifest(bronze_dir):
     assert record["event"] == "write"
     assert record["rows"] == 3
     assert record["sha256"] == result.sha256
+    assert record["null_count"] == 0
+    assert record["column_count"] == 2
+    assert record["schema_hash"] == result.schema_hash
 
     dataset_manifest = json.loads(
         (bronze_dir / "demo" / "items" / "_manifest.json").read_text(encoding="utf-8")
@@ -95,6 +98,21 @@ def test_record_hash_is_deterministic_with_key_columns(bronze_dir):
     hb = pd.read_parquet(b.path)["_record_hash"].tolist()
     assert ha == hb
     assert len(set(ha)) == 3
+
+
+def test_write_bronze_reports_duplicates_and_nulls(bronze_dir):
+    frame = pd.DataFrame({"id": [1, 1, 2], "value": ["a", None, "c"]})
+    result = write_bronze(frame, "demo", "items", snapshot_date="2026-01-02", key_cols=["id"])
+    assert result.rows == 3
+    assert result.duplicate_count == 1
+    assert result.null_count == 1
+    assert result.column_count == 2
+    assert result.schema_hash
+
+    manifest = get_settings().quality_dir / "ingestion_manifest.jsonl"
+    record = json.loads(manifest.read_text(encoding="utf-8").splitlines()[-1])
+    assert record["duplicate_count"] == 1
+    assert record["null_count"] == 1
 
 
 def test_partitioned_write_does_not_publish_latest(bronze_dir):

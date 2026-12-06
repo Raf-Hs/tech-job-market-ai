@@ -60,6 +60,7 @@ class Settings:
     max_retries: int
     backoff_seconds: float
     quality: dict[str, Any] = field(default_factory=dict)
+    observability: dict[str, Any] = field(default_factory=dict)
     analysis: dict[str, Any] = field(default_factory=dict)
     dashboard: dict[str, Any] = field(default_factory=dict)
     raw: dict[str, Any] = field(default_factory=dict)
@@ -115,6 +116,7 @@ def get_settings() -> Settings:
         max_retries=int(ing.get("max_retries", 4)),
         backoff_seconds=float(ing.get("backoff_seconds", 2)),
         quality=cfg.get("quality", {}),
+        observability=cfg.get("observability", {}),
         analysis=cfg.get("analysis", {}),
         dashboard=cfg.get("dashboard", {}),
         raw=cfg,

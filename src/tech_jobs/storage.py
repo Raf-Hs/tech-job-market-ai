@@ -47,6 +47,11 @@ class WriteResult:
     sha256: str
     snapshot_date: str
     batch_id: str
+    # Ingestion-time health metrics, used by the observability layer.
+    duplicate_count: int | None = None
+    null_count: int | None = None
+    column_count: int | None = None
+    schema_hash: str | None = None
 
     def as_dict(self) -> dict[str, Any]:
         return {
@@ -57,6 +62,10 @@ class WriteResult:
             "sha256": self.sha256,
             "snapshot_date": self.snapshot_date,
             "batch_id": self.batch_id,
+            "duplicate_count": self.duplicate_count,
+            "null_count": self.null_count,
+            "column_count": self.column_count,
+            "schema_hash": self.schema_hash,
         }
 
 
@@ -183,7 +192,23 @@ def write_bronze(
         latest_tmp = latest_dir / f".part-{uuid.uuid4().hex[:8]}.tmp"
         shutil.copy2(dest, latest_tmp)
         os.replace(latest_tmp, latest_dir / "part-000.parquet")
-    result = WriteResult(source, dataset, str(dest), int(len(frame)), digest, snap, batch_id)
+    result = WriteResult(
+        source,
+        dataset,
+        str(dest),
+        int(len(frame)),
+        digest,
+        snap,
+        batch_id,
+        duplicate_count=(
+            int(df.duplicated(subset=key_cols).sum())
+            if key_cols and all(c in df.columns for c in key_cols)
+            else None
+        ),
+        null_count=int(df.isna().sum().sum()),
+        column_count=int(df.shape[1]),
+        schema_hash=hashlib.md5("|".join(map(str, df.columns)).encode("utf-8")).hexdigest()[:16],
+    )
     written_at = utc_iso()
     append_manifest(
         {

@@ -41,6 +41,21 @@ quality:
   max_tech_salary_null_share: 0.85
   freshness_hours: 48
 
+observability:
+  # Anomaly thresholds. Severities are warning/critical; every alert records
+  # the observed value and the expected range.
+  volume_warn_pct: 0.50
+  volume_critical_pct: 0.80
+  min_history_runs: 3
+  min_median_records: 20
+  stale_warn_hours: 48
+  stale_critical_hours: 168
+  duplicate_rate_warn: 0.05
+  duplicate_rate_critical: 0.20
+  null_rate_warn: 0.30
+  active_anomaly_days: 14
+  retention_days: 730
+
 analysis:
   ai_exposure_weights:
     eloundou_gamma: 0.65
