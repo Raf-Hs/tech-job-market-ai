@@ -8,6 +8,9 @@ semantic versioning.
 
 ### Added
 
+- Incremental dbt facts (`fct_job_postings`, `fct_salary_observations`) with a
+  24-month lookback, full-refresh support and a reconciliation verifier
+  (`scripts/verify_incremental.py`, `docs/INCREMENTAL_PROCESSING.md`).
 - Data observability: DuckDB `observability` schema with a pipeline run registry,
   per-dataset metrics, dbt quality history, source health, explainable anomaly
   detection and retention pruning; `scripts/obs.py` CLI and a Streamlit

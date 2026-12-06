@@ -130,9 +130,12 @@ flowchart TB
   atomic pointer swap. dbt tables are rebuilt from the current snapshot, so a
   rerun converges to the same state for the same inputs.
 - **Incrementality:** ingestion is incremental at the source-snapshot level
-  (cached downloads, new batches). At warehouse scale the natural next step is
-  dbt incremental models on fact tables keyed by date; this is listed in the
-  roadmap rather than claimed.
+  (cached downloads, new batches). Two facts (`fct_job_postings`,
+  `fct_salary_observations`) are dbt incremental models with a 24-month
+  lookback and `delete+insert` on a single key; all other models are views or
+  tables. Reconciliation against a full refresh is exact, and the measured
+  runtime benefit at this scale is negligible (see
+  [INCREMENTAL_PROCESSING.md](INCREMENTAL_PROCESSING.md)).
 - **Lineage:** every Bronze row carries source URL and batch id; `dim_data_source`
   records the catalog entry; dbt's manifest and `target/` provide model-level
   lineage; the docs generator reads the same catalog so documentation cannot

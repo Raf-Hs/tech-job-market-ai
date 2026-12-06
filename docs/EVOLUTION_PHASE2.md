@@ -173,8 +173,7 @@ coverage. After it, `dbt build` passes 219/219 nodes. Details in
 | 2. Data contracts and quality | **Done** |
 | 5. Posting quality | **Done** |
 | 4. Data observability | **Done** -- see [DATA_OBSERVABILITY.md](DATA_OBSERVABILITY.md) |
-| 1. Incremental processing | Proposed |
+| 1. Incremental processing | **Done** -- see [INCREMENTAL_PROCESSING.md](INCREMENTAL_PROCESSING.md) |
 | 3. SCD2 | Deferred until taxonomy history exists |
 
-Remaining, in order: incremental fact models with reconciliation (Initiative 1),
-and SCD2 only when taxonomy history exists (Initiative 3).
+Remaining: SCD2 only when taxonomy history exists (Initiative 3).

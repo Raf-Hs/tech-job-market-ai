@@ -17,7 +17,7 @@ configuration file is not evidence that a service runs.
 | Bronze rows | 824,963 | Parquet row counts |
 | dbt models | 70 | `dbt ls` |
 | dbt nodes (models, seeds, tests) | 219 | `dbt build` -- all pass |
-| Pytest tests | 101 | `pytest -q` -- all pass |
+| Pytest tests | 126 | `pytest -q` -- all pass |
 | Gold tables | 40 | DuckDB `main_gold` |
 | Dashboard tabs | 9, containing the 9 required views plus outlook and operations | Streamlit AppTest |
 | Documentation pages | 8 + README | `docs/` |
@@ -49,7 +49,7 @@ configuration file is not evidence that a service runs.
   controlled fixtures, not production incidents.
 
 ### Tests
-- 122 Pytest tests pass: text classification, salary parsing, country mapping,
+- 126 Pytest tests pass: text classification, salary parsing, country mapping,
   seed consistency, storage atomicity, freshness evaluation, adapter registry,
   forecasting, warehouse business rules and dashboard smoke tests.
 
