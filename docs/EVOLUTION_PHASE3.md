@@ -98,15 +98,29 @@ part of Phase 3 validation instead of being duplicated.
 
 ### 4.4 Acceptance criteria
 
-- [ ] Stale runs are reconciled; recent runs are untouched.
-- [ ] Reliability tests cover success, repetition, partial failure, recovery,
+- [x] Stale runs are reconciled; recent runs are untouched.
+- [x] Reliability tests cover success, repetition, partial failure, recovery,
       missing source, schema change and zero-volume anomaly.
-- [ ] Existing suite and dbt build stay green.
-- [ ] Runbook documents the contract and the infrastructure blocker.
-- [ ] Changes committed and pushed with CI green.
+- [x] Existing suite and dbt build stay green.
+- [x] Runbook documents the contract and the infrastructure blocker.
+- [x] Changes committed and pushed with CI green.
 
 ## 5. Remaining roadmap
 
 Initiative 3 (historical labour intelligence), Initiative 4 (advanced skills
 intelligence) and Initiative 5 (analytical reproducibility) follow. Initiative 1
 stays blocked until an environment with Docker and Java is available.
+
+## 6. Initiative 2 result
+
+Implemented `reconcile_stale_runs` (CLI `obs.py reconcile`, called automatically
+at the start of each pipeline run), automatic source-health refresh at run close,
+and an 8-test failure-injection suite covering initial run, repetition, partial
+failure, recovery, missing source, schema change, zero-volume anomaly and stale
+run reconciliation.
+
+Actual results: `pytest` 135 tests pass, `dbt build` 219/219, ruff clean, CI
+green. Late-arrival and full-refresh reconciliation were re-executed from
+Phase 2 (`scripts/verify_incremental.py`) rather than duplicated.
+
+Procedure documentation: [OPERATIONS_RUNBOOK.md](OPERATIONS_RUNBOOK.md).

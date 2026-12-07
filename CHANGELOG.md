@@ -8,6 +8,9 @@ semantic versioning.
 
 ### Added
 
+- Reliability: abandoned-run reconciliation (`obs.py reconcile`, automatic
+  at pipeline start), automatic source-health refresh, an execution contract
+  and an operations runbook, plus an 8-test failure-injection suite.
 - Incremental dbt facts (`fct_job_postings`, `fct_salary_observations`) with a
   24-month lookback, full-refresh support and a reconciliation verifier
   (`scripts/verify_incremental.py`, `docs/INCREMENTAL_PROCESSING.md`).
