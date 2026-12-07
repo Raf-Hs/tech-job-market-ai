@@ -230,3 +230,19 @@ models:
           - between_bounds:
               lower: 0
               upper: 1
+  - name: mart_role_demand_vs_employment
+    columns:
+      - name: role_id
+        tests:
+          - not_null
+          - unique
+      - name: posting_share
+        tests:
+          - between_bounds:
+              lower: 0
+              upper: 1
+      - name: demand_concentration
+        tests:
+          - between_bounds:
+              lower: 0
+              upper: 1000

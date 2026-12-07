@@ -138,6 +138,10 @@ TABLE_META = {    "dim_date": ("Date dimension", "One row per calendar day, 2019
                                "causation, and mentions are not proficiency."),
     "mart_skill_role_shift": ("Skill-role shift mart", "One row per year, skill and role.",
                               "Role composition of each skill, with 3-year share change and role rank."),
+    "mart_role_demand_vs_employment": ("Demand vs employment mart", "One row per technology role.",
+                                       "Compares posting share with official employment share. "
+                                       "demand_concentration > 1 means more posting demand than employment share. "
+                                       "Roles without a dedicated SOC have no official denominator."),
     "mart_data_quality": ("Data quality mart", "One row per dataset and check.",
                           "Row counts, duplicate keys, null keys, freshness and coverage. "
                           "status is pass, warn, fail or info."),

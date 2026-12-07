@@ -186,6 +186,21 @@ def test_skill_pair_counts_are_consistent(warehouse):
     assert bad == 0
 
 
+def test_demand_vs_employment_shares_are_consistent(warehouse):
+    row = warehouse.execute("""
+        select round(sum(employment_share), 4), round(sum(posting_share), 4)
+        from main_gold.mart_role_demand_vs_employment
+    """).fetchone()
+    assert abs(row[0] - 1) < 0.01
+    assert abs(row[1] - 1) < 0.01
+    bad = warehouse.execute("""
+        select count(*) from main_gold.mart_role_demand_vs_employment
+        where official_employment_2025 is null
+          and (employment_share is not null or demand_concentration is not null)
+    """).fetchone()[0]
+    assert bad == 0
+
+
 def test_exposure_indices_are_bounded(warehouse):
     assert scalar(warehouse, """
         select count(*) from main_silver.int_occupation_exposure

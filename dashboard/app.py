@@ -183,6 +183,7 @@ def main() -> None:
     skill_salary = get_data("mart_skill_salary")
     skill_matrix = get_data("mart_skill_role_matrix")
     skill_momentum = get_data("mart_skill_momentum")
+    demand_vs_employment = get_data("mart_role_demand_vs_employment")
     source_scorecard = get_data("mart_source_quality_scorecard")
     posting_duplicates = get_data("mart_posting_duplicates")
     country_source = get_data("mart_country_source_coverage")
@@ -397,6 +398,37 @@ def main() -> None:
             )
             fig.update_layout(margin=dict(l=10, r=10, t=50, b=10), coloraxis_showscale=False)
             st.plotly_chart(fig, width='stretch')
+
+        st.subheader("Posting demand vs official employment")
+        if not demand_vs_employment.empty:
+            compare = demand_vs_employment.dropna(subset=["employment_share", "posting_share"])
+            if not compare.empty:
+                limit = max(compare["employment_share"].max(), compare["posting_share"].max()) * 1.05
+                fig = px.scatter(
+                    compare, x="employment_share", y="posting_share",
+                    hover_name="role_name", text="role_id",
+                    size=compare["postings_last_12m"].fillna(1).clip(lower=1),
+                    title="Above the diagonal: more posting demand than employment share",
+                    color="demand_concentration", color_continuous_scale="RdYlGn",
+                    color_continuous_midpoint=1,
+                )
+                fig.add_shape(type="line", x0=0, y0=0, x1=limit, y1=limit,
+                              line=dict(dash="dot", color="grey"))
+                fig.update_xaxes(range=[0, limit], title="Share of official technology employment")
+                fig.update_yaxes(range=[0, limit], title="Share of technology postings")
+                fig.update_layout(margin=dict(l=10, r=10, t=50, b=10))
+                st.plotly_chart(fig, width='stretch')
+                st.dataframe(
+                    demand_vs_employment[[
+                        "role_name", "official_employment_2025", "postings_last_12m",
+                        "postings_per_1000_workers", "demand_concentration",
+                    ]].sort_values("demand_concentration", ascending=False),
+                    width='stretch', hide_index=True,
+                )
+                st.caption(
+                    "Posting shares come from a biased sample; roles without a dedicated SOC "
+                    "have no official employment share and are excluded from the chart."
+                )
 
         st.subheader("Technology industry employment (CES)")
         if not labor.empty:
