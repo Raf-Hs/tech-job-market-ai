@@ -99,9 +99,12 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     sources = _parse_sources(args.source)
-    run_id = None if args.no_observability else obs.start_run(
-        "tech_job_market_ai", metadata={"sources": sources}
-    )
+    run_id = None
+    if not args.no_observability:
+        reconciled = obs.reconcile_stale_runs(older_than_hours=6)
+        if reconciled:
+            LOG.warning("Reconciled %s abandoned run(s) left in 'running' state", reconciled)
+        run_id = obs.start_run("tech_job_market_ai", metadata={"sources": sources})
     summary = []
     started = time.time()
     failures = 0
@@ -165,6 +168,7 @@ def main(argv: list[str] | None = None) -> int:
                 sources_failed=failed, datasets_written=datasets_written,
                 rows_written=rows_written,
             )
+            obs.refresh_source_health()
 
     elapsed = round(time.time() - started, 1)
     report = {

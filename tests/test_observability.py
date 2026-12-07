@@ -421,3 +421,18 @@ def test_cli_refresh_health_and_prune(db: Path, capsys):
     assert obs_cli.main(["--database", str(db), "prune", "--days", "730"]) == 0
     payload = json.loads(capsys.readouterr().out)
     assert payload["source_events"] == 1
+
+
+def test_cli_reconcile(db: Path, capsys):
+    obs.start_run("demo", db_path=db, run_id="stale-run")
+    con = duckdb.connect(str(db))
+    try:
+        con.execute(
+            "update observability.pipeline_runs "
+            "set started_at = now() - interval 10 hour where run_id = 'stale-run'"
+        )
+    finally:
+        con.close()
+    assert obs_cli.main(["--database", str(db), "reconcile", "--hours", "6"]) == 0
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["runs_reconciled"] == 1

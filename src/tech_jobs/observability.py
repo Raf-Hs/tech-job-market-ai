@@ -183,7 +183,9 @@ VIEWS = [
 
 
 def utc_now() -> datetime:
-    return datetime.now(UTC).replace(tzinfo=None, microsecond=0)
+    # Microseconds are kept so events from the same second (for example a
+    # failed run immediately followed by a successful retry) order correctly.
+    return datetime.now(UTC).replace(tzinfo=None)
 
 
 def parse_timestamp(value: Any) -> datetime | None:
@@ -740,7 +742,7 @@ def refresh_source_health(db_path: Path | str | None = None) -> int:
             select source_name, started_at, status, rows_written
             from {SCHEMA}.source_events
             where started_at is not null
-            order by source_name, started_at desc
+            order by source_name, started_at desc, recorded_at desc
             """
         ).fetchdf()
         refreshed = utc_now()
@@ -1212,3 +1214,43 @@ def prune(db_path: Path | str | None = None, days: int | None = None) -> dict:
     finally:
         con.close()
     return removed
+
+
+def reconcile_stale_runs(
+    db_path: Path | str | None = None, older_than_hours: float = 6
+) -> int:
+    """Mark runs stuck in 'running' past a threshold as failed.
+
+    A killed process leaves a run open forever. Reconciliation is idempotent and
+    is called at the start of every pipeline run, so the next execution cleans
+    up an abandoned one. Recent runs are never touched.
+    """
+    con = connect(db_path)
+    try:
+        ensure_schema(con)
+        cutoff = utc_now() - timedelta(hours=older_than_hours)
+        stale = con.execute(
+            f"""
+            select run_id from {SCHEMA}.pipeline_runs
+            where execution_status = 'running' and started_at < ?
+            """,
+            [cutoff],
+        ).fetchall()
+        if stale:
+            con.execute(
+                f"""
+                update {SCHEMA}.pipeline_runs set
+                    execution_status = 'failed',
+                    error_type = 'AbandonedRun',
+                    error_message = ?
+                where execution_status = 'running' and started_at < ?
+                """,
+                [
+                    "Run was still 'running' after the reconciliation threshold; "
+                    "marked failed by reconcile_stale_runs.",
+                    cutoff,
+                ],
+            )
+        return len(stale)
+    finally:
+        con.close()

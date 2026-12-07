@@ -38,6 +38,7 @@ from tech_jobs.observability import (  # noqa: E402
     detect_anomalies,
     prune,
     quality_history,
+    reconcile_stale_runs,
     refresh_source_health,
     run_history,
     source_health,
@@ -106,6 +107,9 @@ def main(argv: list[str] | None = None) -> int:
     prune_cmd = sub.add_parser("prune", help="Delete history older than the retention window")
     prune_cmd.add_argument("--days", type=int)
 
+    reconcile = sub.add_parser("reconcile", help="Mark abandoned 'running' runs as failed")
+    reconcile.add_argument("--hours", type=float, default=6)
+
     args = parser.parse_args(argv)
 
     if args.command == "status":
@@ -167,6 +171,12 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "prune":
         print(json.dumps(prune(args.database, args.days), indent=2))
+        return 0
+
+    if args.command == "reconcile":
+        print(json.dumps(
+            {"runs_reconciled": reconcile_stale_runs(args.database, args.hours)}, indent=2
+        ))
         return 0
 
     parser.error(f"Unknown command: {args.command}")
