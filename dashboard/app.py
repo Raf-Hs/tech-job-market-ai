@@ -182,6 +182,7 @@ def main() -> None:
     skill_pairs = get_data("mart_skill_cooccurrence")
     skill_salary = get_data("mart_skill_salary")
     skill_matrix = get_data("mart_skill_role_matrix")
+    skill_momentum = get_data("mart_skill_momentum")
     source_scorecard = get_data("mart_source_quality_scorecard")
     posting_duplicates = get_data("mart_posting_duplicates")
     country_source = get_data("mart_country_source_coverage")
@@ -514,6 +515,29 @@ def main() -> None:
                                   "median_salary_usd", "premium_vs_all", "is_reliable"]]
                     .sort_values("median_salary_usd", ascending=False),
                     width='stretch', hide_index=True,
+                )
+
+        st.subheader("Source-adjusted skill momentum")
+        if not skill_momentum.empty:
+            latest_year = int(skill_momentum["year"].max())
+            snap = skill_momentum[
+                (skill_momentum["year"] == latest_year) & skill_momentum["is_reliable"]
+            ].dropna(subset=["change_3y"])
+            if not snap.empty:
+                snap = snap.sort_values("change_3y")
+                selected = pd.concat([snap.head(8), snap.tail(8)]).drop_duplicates("skill_id")
+                fig = px.bar(
+                    selected, x="change_3y", y="skill_name", orientation="h",
+                    title=f"3-year change in skill penetration, {latest_year} (single-source, reliable skills)",
+                    color="change_3y", color_continuous_scale="RdYlGn",
+                    color_continuous_midpoint=0,
+                )
+                fig.update_layout(margin=dict(l=10, r=10, t=50, b=10),
+                                  coloraxis_showscale=False)
+                st.plotly_chart(fig, width='stretch')
+                st.caption(
+                    "Computed on one posting source to hold source composition constant. "
+                    "Skill mentions are not proficiency, and small bases are excluded."
                 )
 
         st.subheader("AI skill adoption")

@@ -46,6 +46,9 @@ vars:
   # Incremental facts reprocess this many months of history on every run so
   # late-arriving postings are not lost. Older changes need --full-refresh.
   incremental_lookback_months: 24
+  # Skills intelligence is computed on a single source with long history so
+  # that source-composition changes cannot masquerade as skill growth.
+  skills_trend_source: hackernews
   # Weights of the posting source quality scorecard (a relative ranking among
   # collected sources, not an absolute representativeness measure).
   posting_quality_weights:

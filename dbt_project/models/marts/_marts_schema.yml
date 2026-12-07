@@ -186,3 +186,47 @@ models:
       - name: postings
         tests:
           - not_null
+  - name: mart_skill_momentum
+    tests:
+      - unique_combination_of_columns:
+          combination_of_columns: ['skill_id', 'year']
+    columns:
+      - name: skill_id
+        tests:
+          - not_null
+      - name: penetration
+        tests:
+          - between_bounds:
+              lower: 0
+              upper: 1
+      - name: is_reliable
+        tests:
+          - not_null
+  - name: mart_skill_pair_trends
+    tests:
+      - unique_combination_of_columns:
+          combination_of_columns: ['year', 'skill_a', 'skill_b']
+    columns:
+      - name: support
+        tests:
+          - between_bounds:
+              lower: 0
+              upper: 1
+      - name: lift
+        tests:
+          - not_null
+      - name: n_pairs
+        tests:
+          - between_bounds:
+              lower: 20
+              upper: 100000000
+  - name: mart_skill_role_shift
+    tests:
+      - unique_combination_of_columns:
+          combination_of_columns: ['year', 'skill_id', 'role_id']
+    columns:
+      - name: role_share
+        tests:
+          - between_bounds:
+              lower: 0
+              upper: 1

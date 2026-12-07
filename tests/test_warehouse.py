@@ -142,6 +142,50 @@ def test_country_source_shares_are_bounded(warehouse):
     assert bad == 0
 
 
+def test_skill_momentum_uses_the_posting_source_consistently(warehouse):
+    # The HN-only restriction is what prevents source-mix changes from looking
+    # like skill growth. tech_postings must equal the HN tech postings per year.
+    mismatches = warehouse.execute("""
+        with momentum as (
+            select distinct year, tech_postings from main_gold.mart_skill_momentum
+        ),
+        postings as (
+            select cast(year(posted_month) as integer) as year, count(*) as tech_postings
+            from main_gold.fct_job_postings
+            where source = 'hackernews' and is_tech and posted_month is not null
+            group by 1
+        )
+        select count(*) from (
+            (select * from momentum except select * from postings)
+            union all
+            (select * from postings except select * from momentum)
+        )
+    """).fetchone()[0]
+    assert mismatches == 0
+
+
+def test_skill_role_shares_sum_to_one(warehouse):
+    bad = warehouse.execute("""
+        select count(*) from (
+            select year, skill_id, sum(role_share) as total
+            from main_gold.mart_skill_role_shift
+            group by 1, 2
+            having abs(sum(role_share) - 1) > 0.01
+        )
+    """).fetchone()[0]
+    assert bad == 0
+
+
+def test_skill_pair_counts_are_consistent(warehouse):
+    bad = warehouse.execute("""
+        select count(*) from main_gold.mart_skill_pair_trends
+        where n_pairs > least(n_postings_a, n_postings_b)
+           or n_pairs < 20
+           or lift <= 0
+    """).fetchone()[0]
+    assert bad == 0
+
+
 def test_exposure_indices_are_bounded(warehouse):
     assert scalar(warehouse, """
         select count(*) from main_silver.int_occupation_exposure
