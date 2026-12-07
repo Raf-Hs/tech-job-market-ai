@@ -8,6 +8,7 @@ semantic versioning.
 
 ### Added
 
+- Demand-vs-employment comparison by role (`mart_role_demand_vs_employment`) with posting concentration and a dashboard view.
 - Reproducible analytical reports: `scripts/analytics.py` regenerates eight key findings with metric definitions, sources, filters, methodology, sample sizes and limitations into `docs/reports/`.
 - Skills intelligence: source-adjusted annual skill momentum, yearly skill-pair
   co-occurrence and skill-role shifts (`mart_skill_momentum`,

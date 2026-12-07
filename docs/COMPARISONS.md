@@ -88,7 +88,37 @@ Mexico cannot be compared at skill level with this posting sample; its
 conclusions rely on ENOE and ILOSTAT instead. This is a documented limitation,
 not a missing computation.
 
-## 5. Skill intelligence
+## 5. Posting demand versus official employment
+
+`mart_role_demand_vs_employment`. `demand_concentration` = posting share /
+official employment share in the latest 12 months. Above 1 means the role
+attracts more posting demand than its current employment share.
+
+| Role | Official employment | Postings (12m) | Postings per 1,000 workers | Concentration |
+| --- | ---: | ---: | ---: | ---: |
+| Other computer occupations | 435,370 | 889 | 2.04 | **3.39** |
+| Cybersecurity | 190,650 | 214 | 1.12 | 1.86 |
+| Data engineering | 137,130 | 142 | 1.04 | 1.72 |
+| Software development | 1,850,310 | 1,213 | 0.66 | 1.09 |
+| Web and UX design | 113,330 | 61 | 0.54 | 0.89 |
+| DevOps and cloud | 494,080 | 227 | 0.46 | 0.76 |
+| IT management | 670,570 | 183 | 0.27 | 0.45 |
+| QA and testing | 186,740 | 49 | 0.26 | 0.44 |
+| Computer research | 37,200 | 7 | 0.19 | 0.31 |
+| Data science | 403,700 | 45 | 0.11 | 0.19 |
+| IT support | 863,380 | 37 | 0.04 | 0.07 |
+| Systems analysis | 519,530 | 0 | 0.00 | 0.00 |
+
+Cybersecurity, data engineering and "other computer" roles post far more than
+their employment share, consistent with the BLS growth projections for the
+first two. IT support and systems analysis post far less. Data science posts
+little relative to its official SOC employment, but that SOC also includes
+statisticians and operations research analysts, so it is not a clean
+data-scientist measure. Roles without a dedicated SOC (ML/AI engineering 11.3%
+of postings, data analysis 2.5%) have no official denominator and are kept out
+of the ratio rather than given an invented one.
+
+## 6. Skill intelligence
 
 `mart_skill_cooccurrence`, `mart_skill_salary` and `mart_skill_role_matrix`.
 
@@ -129,7 +159,7 @@ samples overlap, and medians are unadjusted for role, seniority and country. The
 low Snowflake and Azure medians, for example, likely reflect European and
 non-US postings rather than the value of those skills.
 
-## 6. What changed in the data
+## 7. What changed in the data
 
 - Added **Jobicy** (100 postings) and **Himalayas** (100 postings) as posting
   sources; the catalogue now has **24 sources**.

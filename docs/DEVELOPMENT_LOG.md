@@ -36,3 +36,13 @@ One entry per completed development cycle.
 - **Results:** eight reports generated (role exposure, automation vs augmentation, country comparison, Mexico vs US, salary benchmarks, skill momentum, skill pairs, exposure outcomes), each with question, metric definition, source datasets, transformation models, filters, period, methodology, results, sample size, limitations and a reproduction command.
 - **Remaining issues:** reports are regenerated on demand and can go stale after a warehouse rebuild; the committed copies state their generation timestamp.
 - **Next task:** dbt deprecation cleanup (roadmap item 5).
+
+## 2026-12-07 -- Cycle 3: posting demand versus official employment
+
+- **Commit:** `9754acf` (code) plus the documentation commit that adds this log.
+- **Objective:** compare posting-based demand with official employment shares (Priority A).
+- **Files:** `dbt_project/models/marts/mart_role_demand_vs_employment.sql`, `_marts_schema.yml`, `tests/test_warehouse.py`, `dashboard/app.py`, `scripts/generate_docs.py`, `docs/COMPARISONS.md`, `CHANGELOG.md`.
+- **Tests executed:** `dbt build` -> **237/237 pass**; `pytest -q` -> **145 pass**; `ruff` -> clean.
+- **Results:** demand concentration is highest for other computer (3.39), cybersecurity (1.86), data engineering (1.72) and lowest for IT support (0.07) and systems analysis (0.00). ML/AI engineering has 11.3% of postings but no official SOC denominator.
+- **Remaining issues:** posting shares are sample-biased; data science's SOC includes statisticians and OR analysts.
+- **Next task:** dbt deprecation cleanup (roadmap item 5).

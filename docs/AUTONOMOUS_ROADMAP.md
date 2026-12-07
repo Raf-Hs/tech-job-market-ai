@@ -15,7 +15,7 @@ operational infrastructure.
 | 3 | Skill-role shifts | B | Shows diffusion of skills across roles | #1 | **Done** | shares sum to 1 | `mart_skill_role_shift` |
 | 4 | Reproducible analytical reports | C | Every headline finding independently reproducible | Warehouse | **Done** | Report regeneration test | `scripts/analytics.py`, `docs/reports/` |
 | 5 | dbt deprecation cleanup (`arguments:` property) | D | Removes 12 deprecation warnings, future-proofs YAML | dbt 1.12 | Planned | `dbt build` warning-free | -- |
-| 6 | Estimated vs observed employment gap | A | Compares posting-based demand with official employment | #4 | Planned | Documented comparison | -- |
+| 6 | Estimated vs observed employment gap | A | Compares posting-based demand with official employment | #4 | **Done** | Share consistency tests | `mart_role_demand_vs_employment`, `COMPARISONS.md` |
 | 7 | Surface Mexico state-level ENOE marts | A | Uses already-built `int_mexico_state_role` | Mexico data | Planned | New mart + dashboard | -- |
 | 8 | Methodology and sources tab in dashboard | C | Traceability in the product | #4 | Planned | AppTest | -- |
 | 9 | Laspeyres source-adjusted posting index | A | Quantifies source-composition bias in posting trends | Posting history | Planned | Backtest vs raw index | -- |

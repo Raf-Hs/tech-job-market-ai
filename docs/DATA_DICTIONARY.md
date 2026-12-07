@@ -807,6 +807,33 @@ Blended exposure, automation, augmentation, salary and posting demand. Exposure 
 | `augmentation_rank_pct` | `DOUBLE` |
 | `pressure_tier` | `VARCHAR` |
 
+### `mart_role_demand_vs_employment`
+
+**Purpose:** Demand vs employment mart  
+**Grain:** One row per technology role.  
+**Rows in this build:** 14
+
+Compares posting share with official employment share. demand_concentration > 1 means more posting demand than employment share. Roles without a dedicated SOC have no official denominator.
+
+| column | type |
+| --- | --- |
+| `role_id` | `VARCHAR` |
+| `role_name` | `VARCHAR` |
+| `role_family` | `VARCHAR` |
+| `is_derived` | `BOOLEAN` |
+| `official_measurement` | `VARCHAR` |
+| `official_employment_2025` | `DOUBLE` |
+| `postings_last_12m` | `HUGEINT` |
+| `postings_per_1000_workers` | `DOUBLE` |
+| `employment_share` | `DOUBLE` |
+| `posting_share` | `DOUBLE` |
+| `demand_concentration` | `DOUBLE` |
+| `official_median_wage_usd` | `DOUBLE` |
+| `projected_change_pct` | `DOUBLE` |
+| `overall_exposure_index` | `DOUBLE` |
+| `automation_index` | `DOUBLE` |
+| `augmentation_index` | `DOUBLE` |
+
 ### `mart_role_momentum`
 
 **Purpose:** Role momentum mart  

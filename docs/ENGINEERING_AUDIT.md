@@ -15,10 +15,10 @@ configuration file is not evidence that a service runs.
 | Sources ingested | 16 (15 validated + 1 with limits) | Bronze manifests |
 | Bronze datasets | 34 | `data/bronze/*/*/latest` |
 | Bronze rows | 824,963 | Parquet row counts |
-| dbt models | 73 | `dbt ls` |
-| dbt nodes (models, seeds, tests) | 232 | `dbt build` -- all pass |
-| Pytest tests | 138 | `pytest -q` -- all pass |
-| Gold tables | 43 | DuckDB `main_gold` |
+| dbt models | 74 | `dbt ls` |
+| dbt nodes (models, seeds, tests) | 237 | `dbt build` -- all pass |
+| Pytest tests | 145 | `pytest -q` -- all pass |
+| Gold tables | 44 | DuckDB `main_gold` |
 | Dashboard tabs | 9, containing the 9 required views plus outlook and operations | Streamlit AppTest |
 | Documentation pages | 8 + README | `docs/` |
 
@@ -34,7 +34,7 @@ configuration file is not evidence that a service runs.
   was not stable; the source hash is stored in the Bronze rows.
 
 ### Transformation
-- `dbt build` completed with **232/232 nodes passing**: 73 models, 12 seeds, 147 tests,
+- `dbt build` completed with **237/237 nodes passing**: 74 models, 12 seeds, 151 tests,
   schema tests and singular tests.
 - Grain uniqueness, referential integrity and exposure bounds are enforced both
   as dbt tests and as Pytest integration tests.
@@ -42,14 +42,14 @@ configuration file is not evidence that a service runs.
 ### Application
 - The Streamlit dashboard renders without exception under `AppTest`, with all
   seven tabs, four KPI cards and working filters.
-- The export script wrote 43 Gold tables to Parquet plus a manifest.
+- The export script wrote 44 Gold tables to Parquet plus a manifest.
 - The observability layer was executed on real ingestion manifests and dbt
   artifacts: 27 runs registered (24 success, 3 historical failures), 274 dbt
   quality checks, 0 active anomalies. Anomaly rules are validated with
   controlled fixtures, not production incidents.
 
 ### Tests
-- 138 Pytest tests pass: text classification, salary parsing, country mapping,
+- 145 Pytest tests pass: text classification, salary parsing, country mapping,
   seed consistency, storage atomicity, freshness evaluation, adapter registry,
   forecasting, warehouse business rules and dashboard smoke tests.
 
