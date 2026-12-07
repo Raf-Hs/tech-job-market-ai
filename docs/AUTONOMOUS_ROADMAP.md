@@ -13,7 +13,7 @@ operational infrastructure.
 | 1 | Source-adjusted skill momentum | B | Distinguishes real skill trends from source-mix changes | Posting history | **Done** | dbt + warehouse tests | `mart_skill_momentum`, `SKILLS_INTELLIGENCE.md` |
 | 2 | Skill-pair trends by year | B | Shows stack evolution and AI clusters | #1 | **Done** | dbt + pair consistency test | `mart_skill_pair_trends` |
 | 3 | Skill-role shifts | B | Shows diffusion of skills across roles | #1 | **Done** | shares sum to 1 | `mart_skill_role_shift` |
-| 4 | Reproducible analytical reports | C | Every headline finding independently reproducible | Warehouse | Planned | Report regeneration test | -- |
+| 4 | Reproducible analytical reports | C | Every headline finding independently reproducible | Warehouse | **Done** | Report regeneration test | `scripts/analytics.py`, `docs/reports/` |
 | 5 | dbt deprecation cleanup (`arguments:` property) | D | Removes 12 deprecation warnings, future-proofs YAML | dbt 1.12 | Planned | `dbt build` warning-free | -- |
 | 6 | Estimated vs observed employment gap | A | Compares posting-based demand with official employment | #4 | Planned | Documented comparison | -- |
 | 7 | Surface Mexico state-level ENOE marts | A | Uses already-built `int_mexico_state_role` | Mexico data | Planned | New mart + dashboard | -- |

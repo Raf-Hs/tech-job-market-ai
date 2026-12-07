@@ -26,3 +26,13 @@ One entry per completed development cycle.
 - **Remaining issues:** Hacker News remains the only source with enough history;
   mentions are not proficiency; individual rare-skill shifts are illustrative.
 - **Next task:** reproducible analytical reports (roadmap item 4).
+
+## 2026-12-07 -- Cycle 2: reproducible analytical reports
+
+- **Commit:** `87a8580` (code) plus the documentation commit that adds this log.
+- **Objective:** make every headline finding independently reproducible (Priority C).
+- **Files:** `scripts/analytics.py`, `tests/test_analytics.py`, `docs/reports/*.md`, `Makefile`, `README.md`, `CHANGELOG.md`.
+- **Tests executed:** `pytest -q` -> **144 pass**; `ruff check` -> clean.
+- **Results:** eight reports generated (role exposure, automation vs augmentation, country comparison, Mexico vs US, salary benchmarks, skill momentum, skill pairs, exposure outcomes), each with question, metric definition, source datasets, transformation models, filters, period, methodology, results, sample size, limitations and a reproduction command.
+- **Remaining issues:** reports are regenerated on demand and can go stale after a warehouse rebuild; the committed copies state their generation timestamp.
+- **Next task:** dbt deprecation cleanup (roadmap item 5).
