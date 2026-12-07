@@ -8,6 +8,10 @@ semantic versioning.
 
 ### Added
 
+- Skills intelligence: source-adjusted annual skill momentum, yearly skill-pair
+  co-occurrence and skill-role shifts (`mart_skill_momentum`,
+  `mart_skill_pair_trends`, `mart_skill_role_shift`), with `docs/SKILLS_INTELLIGENCE.md`
+  and a dashboard momentum view.
 - Reliability: abandoned-run reconciliation (`obs.py reconcile`, automatic
   at pipeline start), automatic source-health refresh, an execution contract
   and an operations runbook, plus an 8-test failure-injection suite.

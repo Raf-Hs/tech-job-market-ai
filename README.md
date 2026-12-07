@@ -177,8 +177,8 @@ Source-by-source owners, URLs, licenses and limitations:
 
 ## Analytical outputs
 
-The Gold layer contains 7 dimensions, 10 facts and 20 analytics marts, plus a
-backtested forecast table and two exposure-analysis tables (40 tables). The
+The Gold layer contains 7 dimensions, 10 facts and 23 analytics marts, plus a
+backtested forecast table and two exposure-analysis tables (43 tables). The
 dashboard exposes the nine required views: AI exposure ranking, market overview,
 demand over time, salary comparison, skills evolution, automation vs augmentation
 matrix, country comparison, occupation growth forecast, and emerging/declining
@@ -194,6 +194,8 @@ Table and column definitions: [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md)
 - [Data dictionary](docs/DATA_DICTIONARY.md)
 - [Data observability](docs/DATA_OBSERVABILITY.md)
 - [Incremental processing](docs/INCREMENTAL_PROCESSING.md)
+- [Skills intelligence](docs/SKILLS_INTELLIGENCE.md)
+- [Operations runbook](docs/OPERATIONS_RUNBOOK.md)
 - [Analytical methodology](docs/ANALYTICAL_METHODOLOGY.md)
 - [Engineering audit](docs/ENGINEERING_AUDIT.md)
 - [Improvement roadmap](docs/IMPROVEMENT_ROADMAP.md)

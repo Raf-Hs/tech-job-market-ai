@@ -130,6 +130,14 @@ TABLE_META = {    "dim_date": ("Date dimension", "One row per calendar day, 2019
     "mart_posting_forecast": ("Posting forecast mart", "One row per series and month (history + 12-month forecast).",
                               "Produced by scripts/run_forecasts.py, not dbt. Methods are backtested against "
                               "a naive baseline; intervals are approximate 95% bands."),
+    "mart_skill_momentum": ("Skill momentum mart", "One row per skill and year.",
+                            "Annual penetration, YoY and 3-year change and a descriptive trend label on a "
+                            "single posting source, so source-mix changes cannot look like skill growth."),
+    "mart_skill_pair_trends": ("Skill pair trends mart", "One row per year and unordered skill pair (>= 20 postings).",
+                               "Support, lift, year-over-year lift change and AI-pair flags. Association, not "
+                               "causation, and mentions are not proficiency."),
+    "mart_skill_role_shift": ("Skill-role shift mart", "One row per year, skill and role.",
+                              "Role composition of each skill, with 3-year share change and role rank."),
     "mart_data_quality": ("Data quality mart", "One row per dataset and check.",
                           "Row counts, duplicate keys, null keys, freshness and coverage. "
                           "status is pass, warn, fail or info."),

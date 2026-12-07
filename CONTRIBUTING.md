@@ -38,8 +38,8 @@ python -m dbt.cli.main build --project-dir dbt_project --profiles-dir dbt_projec
 
 ## Pull request checklist
 
-- [ ] `pytest -q` passes (135 tests with a built warehouse).
-- [ ] `dbt build` passes (137 nodes).
+- [ ] `pytest -q` passes (138 tests with a built warehouse).
+- [ ] `dbt build` passes (232 nodes).
 - [ ] New SQL has a documented grain and a uniqueness test if it is a fact.
 - [ ] No secrets or data files in the diff.
 - [ ] Documentation updated or regenerated.

@@ -2,7 +2,7 @@
 
 > Generated from the live DuckDB Gold schema by `scripts/generate_docs.py`. Do not edit by hand.
 
-Warehouse: `data/warehouse/tech_jobs.duckdb` (built 2026-12-06).
+Warehouse: `data/warehouse/tech_jobs.duckdb` (built 2026-12-07).
 
 Schemas:
 
@@ -901,6 +901,65 @@ Support, directional confidence and lift. Lift > 1 means the pair appears togeth
 | `confidence_b_to_a` | `DOUBLE` |
 | `lift` | `DOUBLE` |
 
+### `mart_skill_momentum`
+
+**Purpose:** Skill momentum mart  
+**Grain:** One row per skill and year.  
+**Rows in this build:** 521
+
+Annual penetration, YoY and 3-year change and a descriptive trend label on a single posting source, so source-mix changes cannot look like skill growth.
+
+| column | type |
+| --- | --- |
+| `year` | `INTEGER` |
+| `skill_id` | `VARCHAR` |
+| `skill_name` | `VARCHAR` |
+| `category` | `VARCHAR` |
+| `is_ai_related` | `BOOLEAN` |
+| `is_legacy` | `BOOLEAN` |
+| `postings_with_skill` | `BIGINT` |
+| `tech_postings` | `BIGINT` |
+| `penetration` | `DOUBLE` |
+| `prior_postings` | `BIGINT` |
+| `prior_penetration` | `DOUBLE` |
+| `penetration_3y_ago` | `DOUBLE` |
+| `postings_3y_ago` | `BIGINT` |
+| `yoy_change` | `DOUBLE` |
+| `change_3y` | `DOUBLE` |
+| `is_reliable` | `BOOLEAN` |
+| `trend_label` | `VARCHAR` |
+| `yoy_rank` | `BIGINT` |
+
+### `mart_skill_pair_trends`
+
+**Purpose:** Skill pair trends mart  
+**Grain:** One row per year and unordered skill pair (>= 20 postings).  
+**Rows in this build:** 3,197
+
+Support, lift, year-over-year lift change and AI-pair flags. Association, not causation, and mentions are not proficiency.
+
+| column | type |
+| --- | --- |
+| `year` | `INTEGER` |
+| `skill_a` | `VARCHAR` |
+| `skill_a_name` | `VARCHAR` |
+| `skill_a_is_ai` | `BOOLEAN` |
+| `skill_b` | `VARCHAR` |
+| `skill_b_name` | `VARCHAR` |
+| `skill_b_is_ai` | `BOOLEAN` |
+| `n_pairs` | `BIGINT` |
+| `n_postings_a` | `BIGINT` |
+| `n_postings_b` | `BIGINT` |
+| `tech_postings` | `BIGINT` |
+| `support` | `DOUBLE` |
+| `lift` | `DOUBLE` |
+| `is_ai_pair` | `BOOLEAN` |
+| `is_both_ai` | `BOOLEAN` |
+| `prior_year_lift` | `DOUBLE` |
+| `lift_yoy_change` | `DOUBLE` |
+| `lift_rank_in_year` | `BIGINT` |
+| `volume_rank_in_year` | `BIGINT` |
+
 ### `mart_skill_role_matrix`
 
 **Purpose:** Skill-role matrix mart  
@@ -921,6 +980,29 @@ Skill penetration within a role and the skill's rank in that role.
 | `role_postings` | `BIGINT` |
 | `penetration` | `DOUBLE` |
 | `skill_rank_in_role` | `BIGINT` |
+
+### `mart_skill_role_shift`
+
+**Purpose:** Skill-role shift mart  
+**Grain:** One row per year, skill and role.  
+**Rows in this build:** 4,285
+
+Role composition of each skill, with 3-year share change and role rank.
+
+| column | type |
+| --- | --- |
+| `year` | `INTEGER` |
+| `skill_id` | `VARCHAR` |
+| `skill_name` | `VARCHAR` |
+| `is_ai_related` | `BOOLEAN` |
+| `role_id` | `VARCHAR` |
+| `role_name` | `VARCHAR` |
+| `postings` | `BIGINT` |
+| `skill_postings` | `HUGEINT` |
+| `role_share` | `DOUBLE` |
+| `role_share_3y_ago` | `DOUBLE` |
+| `share_change_3y` | `DOUBLE` |
+| `role_rank` | `BIGINT` |
 
 ### `mart_skill_salary`
 
