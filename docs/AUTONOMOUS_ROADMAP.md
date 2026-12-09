@@ -24,6 +24,7 @@ operational infrastructure.
 | 12 | SCD2 for taxonomies | D | Historical dimension joins | Real taxonomy versions | **Deferred** | -- | No historical versions exist |
 | 13 | Incremental models beyond the two facts | D | Scale headroom | Measured benefit | **Deferred** | -- | No measured benefit at current scale |
 | 14 | World Bank human-capital expansion and tech-readiness comparison | A | Adds country context from official indicators | World Bank API | **Done** | Latest-year and bound tests | `mart_country_indicator_context`, `mart_country_tech_readiness` |
+| 15 | O*NET abilities, knowledge and interests | A | Richer occupational profile; new exposure correlates | Cached O*NET ZIP | **Done** | Bounded-feature tests | `int_onet_ability_profile`, `dim_occupation`, `EXPOSURE_EVIDENCE.md` |
 
 ## Rules
 

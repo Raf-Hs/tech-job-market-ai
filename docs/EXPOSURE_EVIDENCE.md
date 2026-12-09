@@ -88,6 +88,33 @@ associated with 16 points **more**. The two constructs are not opposites in the
 data (they correlate -0.64), and this model shows why the decomposition matters
 more than the aggregate exposure score.
 
+## Ability, knowledge and interest profile (O*NET 29.3)
+
+New O*NET domains were added (abilities, knowledge, RIASEC interests) and joined to
+`dim_occupation` as `int_onet_ability_profile`. Selected correlations with
+bootstrap 95% intervals:
+
+| Outcome | Predictor | Pearson [95% CI] | n |
+| --- | --- | --- | ---: |
+| Overall exposure | Investigative interest | **+0.507** [0.458, 0.555] | 771 |
+| Overall exposure | Technical knowledge | **+0.400** [0.343, 0.455] | 742 |
+| Automation | Conventional interest | **+0.604** [0.558, 0.650] | 742 |
+| Log median wage | Analytical ability | **+0.768** [0.743, 0.792] | 739 |
+
+Reading:
+
+- AI-exposed occupations are more investigative (science/analysis-oriented) and
+  require more technical knowledge.
+- Automation leans toward conventional interests (structure, procedure, detail),
+  which is consistent with routine task intensity.
+- Analytical ability is the strongest single correlate of wages in the whole
+  analysis.
+
+**Circularity warning:** exposure, ability and interest measures all derive from
+O*NET ratings, so these correlations partly reflect shared survey structure, not
+independent evidence. They describe occupational profiles; they do not identify
+what AI does to them.
+
 ## Confounders and limits
 
 - **Education and experience:** proxied only by job zone.

@@ -15,9 +15,9 @@ configuration file is not evidence that a service runs.
 | Sources ingested | 16 (15 validated + 1 with limits) | Bronze manifests |
 | Bronze datasets | 34 | `data/bronze/*/*/latest` |
 | Bronze rows | 824,963 | Parquet row counts |
-| dbt models | 76 | `dbt ls` |
-| dbt nodes (models, seeds, tests) | 246 | `dbt build` -- all pass |
-| Pytest tests | 148 | `pytest -q` -- all pass |
+| dbt models | 80 | `dbt ls` |
+| dbt nodes (models, seeds, tests) | 255 | `dbt build` -- all pass |
+| Pytest tests | 149 | `pytest -q` -- all pass |
 | Gold tables | 46 | DuckDB `main_gold` |
 | Dashboard tabs | 9, containing the 9 required views plus outlook and operations | Streamlit AppTest |
 | Documentation pages | 8 + README | `docs/` |
@@ -34,7 +34,7 @@ configuration file is not evidence that a service runs.
   was not stable; the source hash is stored in the Bronze rows.
 
 ### Transformation
-- `dbt build` completed with **246/246 nodes passing**: 76 models, 12 seeds, 158 tests,
+- `dbt build` completed with **255/255 nodes passing**: 80 models, 12 seeds, 163 tests,
   schema tests and singular tests.
 - Grain uniqueness, referential integrity and exposure bounds are enforced both
   as dbt tests and as Pytest integration tests.
@@ -49,7 +49,7 @@ configuration file is not evidence that a service runs.
   controlled fixtures, not production incidents.
 
 ### Tests
-- 148 Pytest tests pass: text classification, salary parsing, country mapping,
+- 149 Pytest tests pass: text classification, salary parsing, country mapping,
   seed consistency, storage atomicity, freshness evaluation, adapter registry,
   forecasting, warehouse business rules and dashboard smoke tests.
 

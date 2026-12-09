@@ -147,6 +147,12 @@ Combines OEWS employment and wages, BLS projections, O*NET features and AI expos
 | `exposure_band` | `VARCHAR` |
 | `aioe_percentile` | `DOUBLE` |
 | `eloundou_gamma` | `DOUBLE` |
+| `analytical_ability` | `DOUBLE` |
+| `communication_ability` | `DOUBLE` |
+| `technical_knowledge` | `DOUBLE` |
+| `investigative_interest` | `DOUBLE` |
+| `social_interest` | `DOUBLE` |
+| `conventional_interest` | `DOUBLE` |
 
 ### `dim_role`
 
@@ -659,7 +665,7 @@ Headline metrics used by the dashboard and the executive report. Every row carri
 
 **Purpose:** Gold table  
 **Grain:** n/a  
-**Rows in this build:** 14
+**Rows in this build:** 22
 
 | column | type |
 | --- | --- |
@@ -1195,7 +1201,7 @@ Explainable alerts: type, severity, observed value, expected range, message and 
 
 **Purpose:** Dataset metrics  
 **Grain:** One row per run, source, dataset and batch.  
-**Rows in this build:** 60
+**Rows in this build:** 73
 
 Records, duplicates, nulls, columns, schema hash, freshness and write time.
 
@@ -1224,7 +1230,7 @@ Records, duplicates, nulls, columns, schema hash, freshness and write time.
 
 **Purpose:** Pipeline run registry  
 **Grain:** One row per run_id.  
-**Rows in this build:** 28
+**Rows in this build:** 29
 
 Status, timings, environment, git commit, source and row counts, error details. Imported history is marked imported-manifest.
 
@@ -1292,7 +1298,7 @@ Status, severity, failures, execution time and message from dbt artifacts.
 
 **Purpose:** Source execution events  
 **Grain:** One row per run_id and source.  
-**Rows in this build:** 27
+**Rows in this build:** 28
 
 Per-source attempt with status, duration, rows and error.
 

@@ -56,3 +56,13 @@ One entry per completed development cycle.
 - **Results:** World Bank Bronze grew to 1,920 indicator rows across 20 indicators. Readiness score: UK 0.767, US 0.733, Germany 0.667, Canada 0.500, Mexico 0.233, India 0.100. The US leads on R&D (3.45% of GDP) but Mexico has 438 researchers per million vs 4,937 in the US.
 - **Remaining issues:** the composite is an equal-weight heuristic over six countries; indicators are context, not AI-impact measures.
 - **Next task:** O*NET abilities/knowledge/interests expansion for richer occupational features.
+
+## 2026-12-09 -- Cycle 5: O*NET abilities, knowledge and interests
+
+- **Commit:** `d2da5b9` (code) plus the documentation commit that adds this log.
+- **Objective:** enrich occupational profiles with three more official O*NET domains (Priority A).
+- **Files:** `src/tech_jobs/ingestion/onet.py`, `stg_onet_abilities.sql`, `stg_onet_knowledge.sql`, `stg_onet_interests.sql`, `_sources.yml`, `int_onet_ability_profile.sql`, `_intermediate_schema.yml`, `dim_occupation.sql`, `scripts/run_exposure_analysis.py`, `tests/test_warehouse.py`.
+- **Tests executed:** `dbt build` -> **255/255 pass**; `pytest -q` -> **149 pass**; `ruff` -> clean.
+- **Results:** O*NET Bronze grew to 734,479 rows over 13 datasets. New correlations: exposure vs investigative interest 0.507, exposure vs technical knowledge 0.400, automation vs conventional interest 0.604, wage vs analytical ability 0.768.
+- **Remaining issues:** all measures derive from O*NET, so the correlations share survey structure (circularity documented in EXPOSURE_EVIDENCE.md).
+- **Next task:** dbt deprecation cleanup (roadmap item 5).
