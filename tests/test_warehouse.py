@@ -355,3 +355,35 @@ def test_source_catalog_is_traceable(warehouse):
         select count(*) from main_gold.dim_data_source
         where limitations is null or trim(limitations) = ''
     """) == 0
+
+
+def test_onet_ability_profile_is_bounded_and_broad(warehouse):
+    rows, lowest, highest = warehouse.execute("""
+        select count(*),
+               min(least(analytical_ability, communication_ability,
+                         technical_knowledge, investigative_interest)),
+               max(greatest(analytical_ability, communication_ability,
+                            technical_knowledge, investigative_interest))
+        from main_silver.int_onet_ability_profile
+    """).fetchone()
+    assert rows > 500
+    assert lowest >= 0 and highest <= 1
+
+
+def test_exposure_analysis_includes_ability_findings(warehouse):
+    exists = warehouse.execute("""
+        select count(*) from information_schema.tables
+        where table_schema = 'main_gold' and table_name = 'mart_exposure_outcomes'
+    """).fetchone()[0]
+    if not exists:
+        pytest.skip("run scripts/run_exposure_analysis.py first")
+    ids = {row[0] for row in warehouse.execute(
+        "select analysis_id from main_gold.mart_exposure_outcomes"
+    ).fetchall()}
+    expected = {
+        "exposure_vs_investigative_interest_pearson",
+        "exposure_vs_technical_knowledge_pearson",
+        "automation_vs_conventional_interest_pearson",
+        "wage_vs_analytical_ability_pearson",
+    }
+    assert expected <= ids

@@ -21,6 +21,9 @@ features as (
 exposure as (
     select * from {{ ref('int_occupation_exposure') }}
 ),
+ability as (
+    select * from {{ ref('int_onet_ability_profile') }}
+),
 role_map as (
     select soc_code, role_id, measurement_note
     from {{ ref('occupation_soc') }}
@@ -62,9 +65,16 @@ select
     e.augmentation_index,
     e.exposure_band,
     e.aioe_percentile,
-    e.eloundou_gamma
+    e.eloundou_gamma,
+    ab.analytical_ability,
+    ab.communication_ability,
+    ab.technical_knowledge,
+    ab.investigative_interest,
+    ab.social_interest,
+    ab.conventional_interest
 from oews o
 left join projections p on o.soc_code = p.soc_code
 left join features f on o.soc_code = f.soc_code
 left join exposure e on o.soc_code = e.soc_code
+left join ability ab on o.soc_code = ab.soc_code
 left join role_map rm on o.soc_code_dashed = rm.soc_code

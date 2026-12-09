@@ -39,6 +39,9 @@ FILES: dict[str, tuple[str, list[str]]] = {
     "Alternate Titles.txt": ("alternate_titles", ["O*NET-SOC Code", "Alternate Title"]),
     "Tools Used.txt": ("tools_used", ["O*NET-SOC Code", "Example"]),
     "Job Zones.txt": ("job_zones", ["O*NET-SOC Code"]),
+    "Abilities.txt": ("abilities", ["O*NET-SOC Code", "Element ID", "Scale ID"]),
+    "Knowledge.txt": ("knowledge", ["O*NET-SOC Code", "Element ID", "Scale ID"]),
+    "Interests.txt": ("interests", ["O*NET-SOC Code", "Element ID", "Scale ID"]),
 }
 
 NUMERIC_COLUMNS = {

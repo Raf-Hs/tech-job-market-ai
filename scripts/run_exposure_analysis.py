@@ -65,7 +65,13 @@ def load_occupations(con: duckdb.DuckDBPyConnection) -> pd.DataFrame:
             routine_intensity,
             overall_exposure_index,
             automation_index,
-            augmentation_index
+            augmentation_index,
+            analytical_ability,
+            communication_ability,
+            technical_knowledge,
+            investigative_interest,
+            social_interest,
+            conventional_interest
         from main_gold.dim_occupation
         where occupation_level = 'detailed'
           and oews_employment_2025 is not null
@@ -90,6 +96,10 @@ def correlation_rows(frame: pd.DataFrame, n_boot: int) -> list[dict]:
         ("automation_vs_log_wage", "log_wage", "automation_index"),
         ("augmentation_vs_log_wage", "log_wage", "augmentation_index"),
         ("exposure_vs_openings_intensity", "openings_per_1000", "overall_exposure_index"),
+        ("exposure_vs_investigative_interest", "investigative_interest", "overall_exposure_index"),
+        ("exposure_vs_technical_knowledge", "technical_knowledge", "overall_exposure_index"),
+        ("automation_vs_conventional_interest", "conventional_interest", "automation_index"),
+        ("wage_vs_analytical_ability", "log_wage", "analytical_ability"),
     ]
     rows = []
     for analysis_id, outcome, predictor in analyses:

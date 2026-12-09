@@ -60,6 +60,15 @@ sources:
       - name: onet_job_zones
         meta:
           external_location: "read_parquet('data/bronze/onet/job_zones/latest/*.parquet')"
+      - name: onet_abilities
+        meta:
+          external_location: "read_parquet('data/bronze/onet/abilities/latest/*.parquet')"
+      - name: onet_knowledge
+        meta:
+          external_location: "read_parquet('data/bronze/onet/knowledge/latest/*.parquet')"
+      - name: onet_interests
+        meta:
+          external_location: "read_parquet('data/bronze/onet/interests/latest/*.parquet')"
       - name: eloundou_exposure
         meta:
           external_location: "read_parquet('data/bronze/eloundou_gpt_exposure/exposure/latest/*.parquet')"

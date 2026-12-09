@@ -37,3 +37,25 @@ models:
           - between_bounds:
               lower: 1
               upper: 1000000
+  - name: int_onet_ability_profile
+    description: SOC-level ability, knowledge and RIASEC interest features (0-1).
+    columns:
+      - name: soc_code
+        tests:
+          - not_null
+          - unique
+      - name: analytical_ability
+        tests:
+          - between_bounds:
+              lower: 0
+              upper: 1
+      - name: technical_knowledge
+        tests:
+          - between_bounds:
+              lower: 0
+              upper: 1
+      - name: investigative_interest
+        tests:
+          - between_bounds:
+              lower: 0
+              upper: 1
