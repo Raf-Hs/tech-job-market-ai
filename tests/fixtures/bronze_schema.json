@@ -1623,6 +1623,96 @@
       "type": "VARCHAR"
     }
   ],
+  "onet/abilities": [
+    {
+      "name": "O*NET-SOC Code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Element ID",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Element Name",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Scale ID",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Data Value",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "N",
+      "type": "BIGINT"
+    },
+    {
+      "name": "Standard Error",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Lower CI Bound",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Upper CI Bound",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Recommend Suppress",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Not Relevant",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Date",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Domain Source",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "soc_code_dashed",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "soc_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "onet_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
   "onet/alternate_titles": [
     {
       "name": "O*NET-SOC Code",
@@ -1751,6 +1841,72 @@
       "type": "VARCHAR"
     }
   ],
+  "onet/interests": [
+    {
+      "name": "O*NET-SOC Code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Element ID",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Element Name",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Scale ID",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Data Value",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Date",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Domain Source",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "soc_code_dashed",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "soc_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "onet_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
   "onet/job_zones": [
     {
       "name": "O*NET-SOC Code",
@@ -1759,6 +1915,96 @@
     {
       "name": "Job Zone",
       "type": "BIGINT"
+    },
+    {
+      "name": "Date",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Domain Source",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "soc_code_dashed",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "soc_code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "onet_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_ingested_at",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_source_url",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_batch_id",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_pipeline_version",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "_record_hash",
+      "type": "VARCHAR"
+    }
+  ],
+  "onet/knowledge": [
+    {
+      "name": "O*NET-SOC Code",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Element ID",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Element Name",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Scale ID",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Data Value",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "N",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Standard Error",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Lower CI Bound",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Upper CI Bound",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Recommend Suppress",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Not Relevant",
+      "type": "VARCHAR"
     },
     {
       "name": "Date",
