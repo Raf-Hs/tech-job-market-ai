@@ -8,6 +8,7 @@ semantic versioning.
 
 ### Added
 
+- Eight World Bank human-capital and technology indicators, plus country indicator context and a heuristic technology-readiness comparison (`mart_country_indicator_context`, `mart_country_tech_readiness`).
 - Demand-vs-employment comparison by role (`mart_role_demand_vs_employment`) with posting concentration and a dashboard view.
 - Reproducible analytical reports: `scripts/analytics.py` regenerates eight key findings with metric definitions, sources, filters, methodology, sample sizes and limitations into `docs/reports/`.
 - Skills intelligence: source-adjusted annual skill momentum, yearly skill-pair

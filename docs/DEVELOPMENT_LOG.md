@@ -46,3 +46,13 @@ One entry per completed development cycle.
 - **Results:** demand concentration is highest for other computer (3.39), cybersecurity (1.86), data engineering (1.72) and lowest for IT support (0.07) and systems analysis (0.00). ML/AI engineering has 11.3% of postings but no official SOC denominator.
 - **Remaining issues:** posting shares are sample-biased; data science's SOC includes statisticians and OR analysts.
 - **Next task:** dbt deprecation cleanup (roadmap item 5).
+
+## 2026-12-09 -- Cycle 4: World Bank human capital and technology readiness
+
+- **Commit:** `bf76ffb` (code) plus the documentation commit that adds this log.
+- **Objective:** add another official dataset and compare countries on technology capacity (Priority A).
+- **Files:** `src/tech_jobs/ingestion/worldbank.py`, `dbt_project/models/marts/mart_country_indicator_context.sql`, `mart_country_tech_readiness.sql`, `_marts_schema.yml`, `tests/test_warehouse.py`, `dashboard/app.py`, `scripts/generate_docs.py`, `docs/COMPARISONS.md`, `CHANGELOG.md`.
+- **Tests executed:** `dbt build` -> **246/246 pass**; `pytest -q` -> **148 pass**; `ruff` -> clean.
+- **Results:** World Bank Bronze grew to 1,920 indicator rows across 20 indicators. Readiness score: UK 0.767, US 0.733, Germany 0.667, Canada 0.500, Mexico 0.233, India 0.100. The US leads on R&D (3.45% of GDP) but Mexico has 438 researchers per million vs 4,937 in the US.
+- **Remaining issues:** the composite is an equal-weight heuristic over six countries; indicators are context, not AI-impact measures.
+- **Next task:** O*NET abilities/knowledge/interests expansion for richer occupational features.

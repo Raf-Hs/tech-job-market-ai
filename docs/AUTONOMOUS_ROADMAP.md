@@ -23,6 +23,7 @@ operational infrastructure.
 | 11 | Docker/Airflow/Spark execution | E | Operational evidence | Docker + Java environment | **Blocked** | Compose + DAG + Spark run | Documented blocker in `EVOLUTION_PHASE3.md` |
 | 12 | SCD2 for taxonomies | D | Historical dimension joins | Real taxonomy versions | **Deferred** | -- | No historical versions exist |
 | 13 | Incremental models beyond the two facts | D | Scale headroom | Measured benefit | **Deferred** | -- | No measured benefit at current scale |
+| 14 | World Bank human-capital expansion and tech-readiness comparison | A | Adds country context from official indicators | World Bank API | **Done** | Latest-year and bound tests | `mart_country_indicator_context`, `mart_country_tech_readiness` |
 
 ## Rules
 

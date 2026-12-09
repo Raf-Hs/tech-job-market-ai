@@ -118,7 +118,34 @@ data-scientist measure. Roles without a dedicated SOC (ML/AI engineering 11.3%
 of postings, data analysis 2.5%) have no official denominator and are kept out
 of the ratio rather than given an invented one.
 
-## 6. Skill intelligence
+## 6. Technology readiness and human capital
+
+`mart_country_tech_readiness` combines six latest World Bank indicators into an
+equal-weight percentile score (>= 4 components required). It ranks six countries
+descriptively; the weights are arbitrary and the sample is six.
+
+| Country | R&D % GDP | Researchers per M | Tertiary % | Internet % | Broadband /100 | High-tech exports % | Score | Rank |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| United Kingdom | 2.68 | 4,473 | 80.4 | 95.5 | 42.2 | 29.2 | **0.767** | 1 |
+| United States | 3.45 | 4,937 | 79.4 | 94.7 | 38.9 | 24.3 | 0.733 | 2 |
+| Germany | 3.15 | 5,926 | 76.7 | 93.5 | 45.6 | 18.0 | 0.667 | 3 |
+| Canada | 1.79 | 5,624 | 76.3 | 94.4 | 42.5 | 16.1 | 0.500 | 4 |
+| Mexico | 0.25 | 438 | 48.2 | 83.1 | 21.7 | 19.3 | 0.233 | 5 |
+| India | 0.65 | 259 | 34.4 | 70.0 | 3.2 | 18.6 | 0.100 | 6 |
+
+The United States leads on R&D spending but not on the composite: the UK and
+Germany score higher on broadband, internet penetration and researcher density.
+Mexico's internet access (83%) is close to the leaders while its R&D spending
+and researcher density are an order of magnitude lower; its high-tech export
+share is similar to Germany's. India combines the lowest broadband and tertiary
+enrolment.
+
+These are context indicators for the labour market, not measures of AI impact,
+and the ranking of six countries with equal weights should not be over-read.
+Full indicator detail, including rank and ratio to the US, is in
+`mart_country_indicator_context`.
+
+## 7. Skill intelligence
 
 `mart_skill_cooccurrence`, `mart_skill_salary` and `mart_skill_role_matrix`.
 
@@ -159,7 +186,7 @@ samples overlap, and medians are unadjusted for role, seniority and country. The
 low Snowflake and Azure medians, for example, likely reflect European and
 non-US postings rather than the value of those skills.
 
-## 7. What changed in the data
+## 8. What changed in the data
 
 - Added **Jobicy** (100 postings) and **Himalayas** (100 postings) as posting
   sources; the catalogue now has **24 sources**.

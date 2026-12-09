@@ -2,7 +2,7 @@
 
 > Generated from the live DuckDB Gold schema by `scripts/generate_docs.py`. Do not edit by hand.
 
-Warehouse: `data/warehouse/tech_jobs.duckdb` (built 2026-12-07).
+Warehouse: `data/warehouse/tech_jobs.duckdb` (built 2026-12-09).
 
 Schemas:
 
@@ -509,6 +509,27 @@ Postings, salaries, macro context, occupational structure and posting-weighted A
 | `mx_tech_median_income_mxn` | `DOUBLE` |
 | `mx_tech_median_income_usd` | `DOUBLE` |
 
+### `mart_country_indicator_context`
+
+**Purpose:** Country indicator context  
+**Grain:** One row per country, indicator and latest year.  
+**Rows in this build:** 120
+
+World Bank values with rank across the six countries and ratio to the US. country_key is ISO2; country_iso3 preserves the source code.
+
+| column | type |
+| --- | --- |
+| `country_key` | `VARCHAR` |
+| `country_iso3` | `VARCHAR` |
+| `country_name` | `VARCHAR` |
+| `indicator_code` | `VARCHAR` |
+| `indicator_name` | `VARCHAR` |
+| `year` | `INTEGER` |
+| `value` | `DOUBLE` |
+| `rank_desc` | `BIGINT` |
+| `ratio_to_us` | `DOUBLE` |
+| `is_readiness_component` | `BOOLEAN` |
+
 ### `mart_country_skill_specialization`
 
 **Purpose:** Country skill specialisation mart  
@@ -544,6 +565,28 @@ share_of_source is the country mix of a source; share_of_country is the source m
 | `tech_postings` | `HUGEINT` |
 | `share_of_source` | `DOUBLE` |
 | `share_of_country` | `DOUBLE` |
+
+### `mart_country_tech_readiness`
+
+**Purpose:** Technology readiness comparison  
+**Grain:** One row per country.  
+**Rows in this build:** 6
+
+Equal-weight percentile composite of R&D, researchers, tertiary enrolment, internet, broadband and high-tech exports (>= 4 components). A descriptive ranking of six countries, not an official index.
+
+| column | type |
+| --- | --- |
+| `country_key` | `VARCHAR` |
+| `country_name` | `VARCHAR` |
+| `rd_expenditure_pct_gdp` | `DOUBLE` |
+| `researchers_per_million` | `DOUBLE` |
+| `tertiary_enrollment_pct` | `DOUBLE` |
+| `internet_users_pct` | `DOUBLE` |
+| `broadband_per_100` | `DOUBLE` |
+| `high_tech_exports_pct` | `DOUBLE` |
+| `component_count` | `INTEGER` |
+| `tech_readiness_score` | `DOUBLE` |
+| `tech_readiness_rank` | `BIGINT` |
 
 ### `mart_data_quality`
 
@@ -1152,7 +1195,7 @@ Explainable alerts: type, severity, observed value, expected range, message and 
 
 **Purpose:** Dataset metrics  
 **Grain:** One row per run, source, dataset and batch.  
-**Rows in this build:** 58
+**Rows in this build:** 60
 
 Records, duplicates, nulls, columns, schema hash, freshness and write time.
 
@@ -1181,7 +1224,7 @@ Records, duplicates, nulls, columns, schema hash, freshness and write time.
 
 **Purpose:** Pipeline run registry  
 **Grain:** One row per run_id.  
-**Rows in this build:** 27
+**Rows in this build:** 28
 
 Status, timings, environment, git commit, source and row counts, error details. Imported history is marked imported-manifest.
 
@@ -1249,7 +1292,7 @@ Status, severity, failures, execution time and message from dbt artifacts.
 
 **Purpose:** Source execution events  
 **Grain:** One row per run_id and source.  
-**Rows in this build:** 26
+**Rows in this build:** 27
 
 Per-source attempt with status, duration, rows and error.
 
