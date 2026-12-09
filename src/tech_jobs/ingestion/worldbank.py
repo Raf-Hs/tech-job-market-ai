@@ -34,6 +34,15 @@ INDICATORS = {
     "SP.POP.TOTL": "Population, total",
     "NE.GDI.TOTL.ZS": "Gross capital formation (% of GDP)",
     "NV.IND.TOTL.ZS": "Industry value added (% of GDP)",
+    # Human capital and technology capacity (added for the country comparison).
+    "IT.NET.BBND.P2": "Fixed broadband subscriptions (per 100 people)",
+    "SE.XPD.TOTL.GD.ZS": "Government expenditure on education, total (% of GDP)",
+    "SP.POP.1564.TO": "Population ages 15-64, total",
+    "SL.EMP.TOTL.SP.ZS": "Employment to population ratio, 15+, total (%)",
+    "TX.VAL.TECH.MF.ZS": "High-technology exports (% of manufactured exports)",
+    "SP.POP.SCIE.RD.P6": "Researchers in R&D (per million people)",
+    "IP.PAT.RESD": "Patent applications, residents",
+    "IT.CEL.SETS.P2": "Mobile cellular subscriptions (per 100 people)",
 }
 
 

@@ -184,6 +184,8 @@ def main() -> None:
     skill_matrix = get_data("mart_skill_role_matrix")
     skill_momentum = get_data("mart_skill_momentum")
     demand_vs_employment = get_data("mart_role_demand_vs_employment")
+    country_indicators = get_data("mart_country_indicator_context")
+    country_readiness = get_data("mart_country_tech_readiness")
     source_scorecard = get_data("mart_source_quality_scorecard")
     posting_duplicates = get_data("mart_posting_duplicates")
     country_source = get_data("mart_country_source_coverage")
@@ -642,6 +644,41 @@ def main() -> None:
         st.subheader("United States vs Mexico")
         if not mexico_us.empty:
             st.dataframe(mexico_us, width='stretch', hide_index=True)
+
+        st.subheader("Technology readiness and human capital")
+        if not country_readiness.empty:
+            readiness = country_readiness[
+                country_readiness["country_key"].isin(selected_countries)
+            ]
+            bar_chart(readiness.sort_values("tech_readiness_score"),
+                      "tech_readiness_score", "country_key",
+                      "Heuristic tech-readiness score (equal-weight percentile)",
+                      orientation="h")
+            st.dataframe(
+                readiness[["country_key", "rd_expenditure_pct_gdp", "researchers_per_million",
+                           "tertiary_enrollment_pct", "internet_users_pct", "broadband_per_100",
+                           "high_tech_exports_pct", "component_count", "tech_readiness_score",
+                           "tech_readiness_rank"]].sort_values("tech_readiness_rank"),
+                width='stretch', hide_index=True,
+            )
+            st.caption(
+                "Equal-weight percentile index across six countries. It is a descriptive "
+                "ranking, not an official index; small rank differences are not meaningful."
+            )
+        if not country_indicators.empty:
+            available = country_indicators[
+                country_indicators["country_key"].isin(selected_countries)
+            ]
+            if not available.empty:
+                indicator_name = st.selectbox(
+                    "World Bank indicator", sorted(available["indicator_name"].unique())
+                )
+                subset = available[available["indicator_name"] == indicator_name].sort_values(
+                    "value", ascending=False
+                )
+                st.dataframe(subset[["country_key", "year", "value", "rank_desc", "ratio_to_us"]],
+                             width='stretch', hide_index=True)
+                st.caption("Latest available year per country. ratio_to_us compares with the US in the same year.")
 
         st.subheader("Industry AI exposure")
         ind = industry_exposure

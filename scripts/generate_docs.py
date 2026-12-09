@@ -142,6 +142,13 @@ TABLE_META = {    "dim_date": ("Date dimension", "One row per calendar day, 2019
                                        "Compares posting share with official employment share. "
                                        "demand_concentration > 1 means more posting demand than employment share. "
                                        "Roles without a dedicated SOC have no official denominator."),
+    "mart_country_indicator_context": ("Country indicator context", "One row per country, indicator and latest year.",
+                                       "World Bank values with rank across the six countries and ratio to the US. "
+                                       "country_key is ISO2; country_iso3 preserves the source code."),
+    "mart_country_tech_readiness": ("Technology readiness comparison", "One row per country.",
+                                     "Equal-weight percentile composite of R&D, researchers, tertiary enrolment, "
+                                     "internet, broadband and high-tech exports (>= 4 components). "
+                                     "A descriptive ranking of six countries, not an official index."),
     "mart_data_quality": ("Data quality mart", "One row per dataset and check.",
                           "Row counts, duplicate keys, null keys, freshness and coverage. "
                           "status is pass, warn, fail or info."),

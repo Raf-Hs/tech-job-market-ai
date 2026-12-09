@@ -201,6 +201,37 @@ def test_demand_vs_employment_shares_are_consistent(warehouse):
     assert bad == 0
 
 
+def test_country_indicator_context_uses_the_latest_year(warehouse):
+    bad = warehouse.execute("""
+        with expected as (
+            select country_code, indicator_code, max(year) as year
+            from main_silver.stg_worldbank
+            where value is not null
+            group by 1, 2
+        )
+        select count(*)
+        from main_gold.mart_country_indicator_context c
+        inner join expected e
+            on c.country_iso3 = e.country_code and c.indicator_code = e.indicator_code
+        where c.year <> e.year
+    """).fetchone()[0]
+    assert bad == 0
+
+
+def test_tech_readiness_covers_six_countries_and_is_bounded(warehouse):
+    countries = warehouse.execute("""
+        select count(*) from main_gold.mart_country_tech_readiness
+        where country_key in ('US', 'MX', 'CA', 'GB', 'DE', 'IN')
+    """).fetchone()[0]
+    assert countries == 6
+    bad = warehouse.execute("""
+        select count(*) from main_gold.mart_country_tech_readiness
+        where component_count < 4
+           or tech_readiness_score < 0 or tech_readiness_score > 1
+    """).fetchone()[0]
+    assert bad == 0
+
+
 def test_exposure_indices_are_bounded(warehouse):
     assert scalar(warehouse, """
         select count(*) from main_silver.int_occupation_exposure

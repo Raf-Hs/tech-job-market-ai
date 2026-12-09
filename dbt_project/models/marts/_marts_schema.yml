@@ -246,3 +246,28 @@ models:
           - between_bounds:
               lower: 0
               upper: 1000
+  - name: mart_country_indicator_context
+    tests:
+      - unique_combination_of_columns:
+          combination_of_columns: ['country_iso3', 'indicator_code', 'year']
+    columns:
+      - name: country_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_country')
+              field: country_code
+      - name: value
+        tests:
+          - not_null
+  - name: mart_country_tech_readiness
+    columns:
+      - name: country_key
+        tests:
+          - not_null
+          - unique
+      - name: tech_readiness_score
+        tests:
+          - between_bounds:
+              lower: 0
+              upper: 1
